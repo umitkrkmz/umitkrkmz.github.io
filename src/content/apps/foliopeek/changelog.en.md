@@ -4,8 +4,16 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-01"
 ---
+
+## v1.2.1 — 2026-12-01
+
+* **Images to PDF:** Make text inside images selectable, copyable, and searchable (requires a text recognition language installed in Windows). When Pro makes a scanned PDF searchable, the text layer stays invisible and aligns with the image text.
+* **Merge board:** Arranges decks in rows; use the **Output order** panel to search by file name, move decks, and check output page ranges. Unreadable files that could not be added are listed so you can continue with the readable ones.
+* **Text selection & permanent redaction:** Selection aligns more closely with small symbols, **Redact selected text** covers numbers within the selection, and links outside redacted areas remain clickable.
+* **Gradient backgrounds:** Fixed missing gradient backgrounds in some PDFs.
+* **Error log:** Open the local error log directly from *Settings → General*.
 
 ## v1.2.0 — 2026-11-24
 

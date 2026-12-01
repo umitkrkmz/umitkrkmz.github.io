@@ -4,8 +4,16 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-01"
 ---
+
+## v1.2.1 — 2026-12-01
+
+* **Görsellerden PDF:** Görseldeki yazıyı seçilebilir, kopyalanabilir ve aranabilir hâle getirebilirsiniz (Windows’ta yüklü bir yazı tanıma dili gerekir). Pro’da taranmış PDF’ye eklenen metin katmanı görünmez kalır ve görseldeki yazıyla hizalanır.
+* **Birleştirme tuvali:** Desteleri satırlara dizer; **Çıktı sırası** panelinde dosya adına göre arayabilir, desteleri taşıyabilir ve çıktıdaki sayfa aralıklarını görebilirsiniz. Birleştirmeye eklenemeyen dosyalar listelenir ve okunabilenlerle devam edebilirsiniz.
+* **Metin seçimi ve kalıcı karartma:** Seçim kısa sembollere daha hassas hizalanır, **Seçili metni karart** seçimdeki sayıları da kapsar ve karartılan alanın dışındaki bağlantılar tıklanabilir kalır.
+* **Renk geçişli arka planlar:** Bazı PDF’lerde eksik görünen renk geçişli arka planlar düzeltildi.
+* **Hata günlüğü:** Yerel hata günlüğü artık *Ayarlar → Genel* bölümünden doğrudan açılabiliyor.
 
 ## v1.2.0 — 2026-11-24
 

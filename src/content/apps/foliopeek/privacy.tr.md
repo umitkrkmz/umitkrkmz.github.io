@@ -4,7 +4,7 @@ docType: privacy
 lang: tr
 title: FolioPeek — Gizlilik Politikası
 description: FolioPeek tamamen çevrimdışı çalışır; ağ izni, hesap, reklam veya telemetri içermez.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-01"
 ---
 
 ## Kısaca
@@ -22,7 +22,7 @@ lastUpdated: "2026-11-24"
 * **Not yazarı:** Ayarlar’a bir ad yazarsanız, eklediğiniz notlara yazar olarak bu ad yazılır ve kaydettiğiniz belgeyle birlikte gider. Boş bırakabilirsiniz.
 * **Belge özellikleri:** Başlık, yazar gibi bilgiler belgenin kendisinden okunur. Pro ile düzenlediğiniz ya da temizlediğiniz bilgiler yalnızca sizin kaydettiğiniz yeni dosyaya yazılır.
 * **Pano:** *Kopyala* dediğinizde seçili metin ya da alan yalnızca Windows panosuna yazılır.
-* **Yazı tanıma:** Windows’ta yüklü yazı tanıma dil paketleri kullanılır. Eksik bir dil paketi için FolioPeek yalnızca Windows’un dil ayarlarını açar.
+* **Yazı tanıma:** Bilgisayarınızda, Windows’ta yüklü dil paketleriyle çalışır. Görsellerden PDF oluştururken yazı tanımayı açtığınızda veya taranmış bir PDF’yi aranabilir yaptığınızda, tanınan yazı seçtiğiniz çıktı dosyasına görünmez bir metin katmanı olarak eklenir. Yüklü dilleri FolioPeek ayarlarından kontrol edebilir ve eksik dilleri Windows ayarlarından ekleyebilirsiniz.
 * **Web’de ara:** Seçili metne sağ tıklayıp *Bing / Google / DuckDuckGo ile ara*’yı seçtiğinizde, seçili metnin başı (en fazla 200 karakter) arama adresine yazılıp varsayılan tarayıcınızda açılır. Aramayı yalnızca siz tıkladığınızda tarayıcınız ve seçtiğiniz arama motoru yapar; FolioPeek’in kendisi yine internete bağlanmaz.
 * **Notlarım:** *Notlarıma kaydet* ile kaydettiğiniz alıntılar, dosya yolu, sayfa numarası ve yorumlarınız yalnızca bu bilgisayarda tutulur. Dışa aktardığınızda yalnızca sizin seçtiğiniz dosyaya yazılır.
 
@@ -33,7 +33,7 @@ Hepsi `%LOCALAPPDATA%\FolioPeek` klasöründe, yalnızca bu bilgisayardadır:
 * **`settings.json` — ayarlar:** Dil, tema ve vurgu rengi, okuma modu, yakınlaştırma, not renkleri, not yazarı adı ve seçtiğiniz arama motoru; son açılan belgelerin yolları ve açılma zamanları; isterseniz son kalınan sayfalar ve açık sekmeler; uygulamayı değerlendirmenizin bir kez sorulması için kaç işin başarıyla bittiğini ve sorulup sorulmadığını tutan küçük bir sayaç.
 * **`license.dat` — Pro lisans önbelleği:** Pro eklentisini satın aldıysanız, uygulamanın çevrimdışı da Pro olarak açılabilmesi için lisans durumu Windows Veri Koruma API’si (DPAPI) ile şifrelenerek saklanır.
 * **`notebook.json` — Notlarım:** Kaydettiğiniz alıntılar, yorumlarınız, alıntının geldiği dosyanın yolu ve sayfası. Notlarım penceresinden tek tek silebilirsiniz.
-* **`error.log` — hata günlüğü:** Beklenmeyen bir hata olursa yalnızca teknik hata ayrıntıları yazılır; belge içeriği asla yazılmaz.
+* **`error.log` — hata günlüğü:** Beklenmeyen hataların teknik ayrıntılarını tutar ve belge içeriğini kaydetmez. Günlüğü *Ayarlar → Genel* bölümünden açabilirsiniz.
 
 Son açılanlar listesini Ayarlar’dan temizleyebilirsiniz. Microsoft Store sürümünde bu klasör uygulamaya özeldir ve uygulamayı kaldırdığınızda Windows tarafından silinir.
 

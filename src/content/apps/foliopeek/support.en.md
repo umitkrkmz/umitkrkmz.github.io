@@ -4,7 +4,7 @@ docType: support
 lang: en
 title: FolioPeek — Support & User Guide
 description: Contact channels, getting started, My notes, live-preview printing, Pro features, and keyboard shortcuts for FolioPeek.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-01"
 ---
 
 ## Contact
@@ -17,7 +17,7 @@ FolioPeek is built by an independent developer; I read every message and reply a
 | Public issue reports | [github.com/umitkrkmz/FolioPeek/issues](https://github.com/umitkrkmz/FolioPeek/issues) |
 | Security disclosures | Please report privately by email rather than opening a public issue |
 
-When writing, it helps to include your Windows version, FolioPeek version (*Settings → About*), what you did, what happened, and a screenshot if helpful. **Please do not attach personal PDF documents.**
+When writing, it helps to include your Windows version, FolioPeek version (*Settings → About*), what you did, what happened, and a screenshot if helpful. To view technical error details, use **Open log** in the *Settings → General → Error log* row. **Please do not attach personal PDF documents.**
 
 ## Getting started & reading
 
@@ -31,8 +31,9 @@ When writing, it helps to include your Windows version, FolioPeek version (*Sett
 * **Notes:** Highlights, freehand ink, and text notes are saved as standard PDF annotations visible in other viewers such as Edge and Acrobat. **Right-clicking a highlight** opens a menu with *Delete highlight* and *Save to my notes*; freehand ink and text notes delete immediately on right-click (`Ctrl + Z` restores them).
 * **My notes (`Ctrl + Shift + N`):** Collects quotes from your PDFs with their file path and page number in one local notebook (adding quotes is Pro; reading, opening, deleting, and exporting saved notes are always free). Open from *Tools → My notes* or the **My notes** home card—notes are grouped by document, searchable, support personal comments, jump back and glow on the page with **Go to page**, and export to Markdown (`.md`) or TXT (`.txt`). Notes stay on this PC only and are removed if FolioPeek is uninstalled; export them to keep or move to another PC.
 * **Fill and sign:** Draw your signature, type it, or insert it from a photo/scan. *Use last signature* lives in memory only until the app exits.
-* **Merge board:** Each PDF appears as a deck; drag pages across decks and wire decks to the **Result** card to define the final order. Bookmarks, internal links, form fields, and annotations are preserved.
-* **Pro tools (one-time):** Verified permanent redaction, offline OCR and searchable PDFs, My notes quote notebook, AES-128 password protection, metadata editing/clearing, watermarks, and page numbers.
+* **Merge board:** Each PDF appears as a deck; drag pages across decks and wire decks to the **Result** card to define the final order. **Tidy up** arranges decks in rows, and the **Output order** panel lets you search by file name, inspect output page ranges, and move decks to a target position (unreadable files are listed). Bookmarks, internal links, form fields, and annotations are preserved.
+* **Images to PDF:** Use *File → Images to PDF…* to create a PDF from PNG, JPEG, and BMP images. When a Windows text recognition language is installed, **Make text selectable and searchable** is enabled by default so you can select, copy (`Ctrl + C`), and search (`Ctrl + F`) text directly on the image.
+* **Pro tools (one-time):** Use **Redact** to mark areas or right-click selected text → **Redact selected text** (outside text stays searchable and links remain clickable); offline text recognition (OCR) adds an invisible, selectable text layer while keeping page appearance intact (see installed languages under *Settings → Text recognition*); My notes quote notebook, AES-128 password protection, metadata editing/clearing, watermarks, and page numbers.
 
 ## Printing
 

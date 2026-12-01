@@ -2,8 +2,8 @@
   "slug": "foliopeek",
   "name": "FolioPeek",
   "order": 1,
-  "version": "1.2.0",
-  "releaseDate": "2026-11-24",
+  "version": "1.2.1",
+  "releaseDate": "2026-12-01",
   "storeId": "9N345C2XQVXB",
   "storeUrl": "https://apps.microsoft.com/detail/9N345C2XQVXB",
   "githubUrl": "https://github.com/umitkrkmz/FolioPeek",
@@ -51,14 +51,14 @@
       "Sekmeli hızlı okuma, içindekiler, Ctrl + F arama; Özgün, Koyu ve Sepya okuma modları",
       "Vurgulama, serbest çizim ve gerçek PDF metin notları; renk kapsülü sayfanın hemen üstünde",
       "Form doldurma; çizilen, yazılan veya görselden eklenen imza ve bugünün tarihi",
-      "Görsel birleştirme tuvali: PDF’leri deste deste yerleştirin, sayfaları sürükleyin, sırayı kablolarla kurun",
+      "Görsel birleştirme tuvali: PDF destelerini satırlara dizin, sayfaları sürükleyin, Çıktı sırası panelinden dosyaları bulup taşıyın ve sırayı kablolarla kurun",
       "Sayfa döndürme, sıralama, silme, ayırma ve başka PDF’lerden sayfa ekleme",
-      "Görsellerden PDF oluşturma ve PDF sayfalarını PNG / JPEG (150 veya 300 DPI) olarak kaydetme",
+      "Görsellerden seçilebilir ve aranabilir yazılı PDF oluşturma (Windows yazı tanıma diliyle) ve PDF sayfalarını PNG / JPEG (150 veya 300 DPI) olarak kaydetme",
       "Canlı önizlemeli yeni yazdırma penceresi (Ctrl + P): otomatik yön, kitap/takvim çift taraflı baskı, yaprak başına 1–9 sayfa, özel ölçek ve yazıcı başına ayar hatırlama",
       "Web’de ara: seçili metne sağ tıklayıp varsayılan tarayıcınızda Bing, Google veya DuckDuckGo’da arama (FolioPeek yine internete bağlanmaz)",
       "Pro: Notlarım (Ctrl + Shift + N) — PDF’lerden alıntıları sayfasıyla yerel not defterinde toplama, yorum ekleme, Sayfaya git ile parlatma ve Markdown/TXT dışa aktarma",
-      "Pro: Doğrulanmış kalıcı karartma (altındaki metin ve görseller gerçekten silinir)",
-      "Pro: Windows’un yerleşik yazı tanımasıyla çevrimdışı OCR ve aranabilir PDF, AES-128 parola, meta veri temizleme ve filigran"
+      "Pro: Doğrulanmış kalıcı karartma — alan işaretleyerek veya Seçili metni karart ile altındaki içeriği gerçekten siler; dışındaki bağlantılar tıklanabilir kalır",
+      "Pro: Windows’un yerleşik yazı tanımasıyla çevrimdışı OCR ve görünmez metin katmanlı aranabilir PDF, AES-128 parola, meta veri temizleme ve filigran"
     ],
     "privacyHighlights": [
       "İnternete hiç bağlanmaz; uygulama paketinde internetClient izni bulunmaz.",
@@ -113,7 +113,7 @@
       },
       {
         "question": "Yazı tanıma (OCR) çalışmıyor veya yüklü dil yok uyarısı veriyor.",
-        "answer": "FolioPeek, Windows’un yerleşik çevrimdışı OCR bileşenini kullanır. Windows Ayarları → Saat ve dil → Dil ve bölge bölümünden ilgili dil paketini ekledikten sonra FolioPeek içinde Ayarlar → Yazı tanıma menüsünden seçebilirsiniz."
+        "answer": "Windows’un yazı tanıması için belgenin dilini Windows Ayarları → Saat ve dil → Dil ve bölge bölümünden yazı tanıma özelliğiyle birlikte ekleyin. Kurulumu FolioPeek içinde Ayarlar → Yazı tanıma bölümünden kontrol edebilirsiniz."
       },
       {
         "question": "Yazıcı kenardaki çizgileri ya da yazıları kesiyor, ne yapmalıyım?",
@@ -153,14 +153,14 @@
       "Fast tabbed reading, bookmarks, Ctrl + F search; Original, Dark, and Sepia reading modes",
       "Highlights, freehand ink, and standard PDF text notes with a floating colour pill above the page",
       "Form filling plus drawn, typed, or image-based signatures and quick date stamps",
-      "Visual merge board: lay out PDFs as decks, drag pages between them, and wire the order with cables",
+      "Visual merge board: arrange PDF decks in rows, drag pages between them, search and reorder files from the Output order panel, and wire the order with cables",
       "Rotate, reorder, delete, extract, and insert pages from other PDF documents",
-      "Images to PDF and export PDF pages to PNG / JPEG at 150 or 300 DPI",
+      "Images to PDF with selectable, searchable text (via installed Windows OCR languages) and export PDF pages to PNG / JPEG at 150 or 300 DPI",
       "Live-preview print window (Ctrl + P): automatic orientation, book/calendar two-sided printing, 1–9 pages per sheet, custom scale, and per-printer remembered settings",
       "Search the web: right-click selected text to search on Bing, Google, or DuckDuckGo in your browser (FolioPeek itself still never goes online)",
       "Pro: My notes (Ctrl + Shift + N) — collect PDF quotes with page links in a local notebook, add comments, jump & highlight on the page, and export to Markdown/TXT",
-      "Pro: Verified permanent redaction that removes underlying text, drawings, and images",
-      "Pro: Offline Windows OCR and searchable PDFs, AES-128 encryption, metadata editing, and watermarks"
+      "Pro: Verified permanent redaction — mark regions or use Redact selected text to remove underlying content while keeping outside links clickable",
+      "Pro: Offline Windows OCR with an invisible aligned text layer for searchable PDFs, AES-128 encryption, metadata editing, and watermarks"
     ],
     "privacyHighlights": [
       "Never connects to the internet; declares no internetClient capability.",
@@ -215,7 +215,7 @@
       },
       {
         "question": "Text recognition does not work or says no language is installed.",
-        "answer": "FolioPeek uses Windows built-in offline OCR. Add the document’s language pack under Windows Settings → Time & language → Language & region, then select it in FolioPeek under Settings → Text recognition."
+        "answer": "Install the document’s language with text recognition under Windows Settings → Time & language → Language & region, then check installed languages under Settings → Text recognition in FolioPeek."
       },
       {
         "question": "The printer cuts off lines or text at the edges.",

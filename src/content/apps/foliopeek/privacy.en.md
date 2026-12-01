@@ -4,7 +4,7 @@ docType: privacy
 lang: en
 title: FolioPeek — Privacy Policy
 description: FolioPeek runs strictly offline with no network capability, no accounts, no ads, and no telemetry.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-01"
 ---
 
 ## In short
@@ -22,7 +22,7 @@ lastUpdated: "2026-11-24"
 * **Note author:** If you enter a name in Settings, it is written as the author of the notes you add and travels with the document you save. You can leave it empty.
 * **Document properties:** Information such as title and author is read from the document itself. Values you edit or clear with Pro are written only to the new file you save.
 * **Clipboard:** When you copy, the selected text or region goes only to the Windows clipboard.
-* **Text recognition:** The text recognition language packs installed in Windows are used. For a missing pack, FolioPeek only opens Windows language settings.
+* **Text recognition:** Runs on your PC using the language packs installed in Windows. When you enable text recognition for image-to-PDF conversion or make a scanned PDF searchable, recognized text is added as an invisible text layer in the output file you choose. Check installed languages in FolioPeek and add missing languages in Windows Settings.
 * **Search the web:** When you right-click selected text and choose *Search Bing / Google / DuckDuckGo for…*, the start of the selection (at most 200 characters) is placed into the search URL and opened in your default browser. Your browser and chosen search engine run the search only when you click; FolioPeek itself still never goes online.
 * **My notes:** Quotes you save with *Save to my notes*, along with the file path, page number, and your comments, stay strictly on this PC. When you export them, they are written only to the file you choose.
 
@@ -33,7 +33,7 @@ All of it lives in `%LOCALAPPDATA%\FolioPeek`, on this PC only:
 * **`settings.json` — settings:** Language, theme and accent colour, reading mode, zoom, note colours, note author name, and chosen search engine; paths of recently opened documents and timestamps; optionally last page read and open tabs; a small counter of completed jobs and whether you have been asked, so rating the app is requested at most once.
 * **`license.dat` — Pro license cache:** If you bought the Pro add-on, its status is encrypted with the Windows Data Protection API (DPAPI) so the app can open as Pro offline too.
 * **`notebook.json` — My notes:** The quotes you saved, your comments, and the source file path and page number. You can delete them individually in the My notes window.
-* **`error.log` — error log:** If an unexpected error occurs, only technical error details are written; document content is never logged.
+* **`error.log` — error log:** Stores technical details about unexpected errors and excludes document content. You can open the log under *Settings → General*.
 
 You can clear the recent documents list in Settings. In the Microsoft Store version this folder belongs to the app and Windows removes it when you uninstall FolioPeek.
 

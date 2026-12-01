@@ -4,7 +4,7 @@ docType: support
 lang: tr
 title: FolioPeek — Destek ve Kullanım Kılavuzu
 description: FolioPeek iletişim kanalları, temel kullanım adımları, Notlarım, canlı önizlemeli yazdırma, Pro araçları ve klavye kısayolları.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-01"
 ---
 
 ## Bize ulaşın
@@ -17,7 +17,7 @@ FolioPeek bağımsız bir geliştiricinin işidir; her mesajı okuyorum ve en k�
 | Herkese açık sorun bildirimi | [github.com/umitkrkmz/FolioPeek/issues](https://github.com/umitkrkmz/FolioPeek/issues) |
 | Güvenlik açığı | Herkese açık kayıt açmadan doğrudan e-posta ile bildirin |
 
-Yazarken şunları eklemeniz çözümü hızlandırır: Windows sürümünüz, FolioPeek sürümünüz (*Ayarlar → Hakkında*), ne yaptığınız, ne olduğu ve varsa ekran görüntüsü. **Kişisel veri içerebileceği için PDF belgenizi göndermeyin.**
+Yazarken şunları eklemeniz çözümü hızlandırır: Windows sürümünüz, FolioPeek sürümünüz (*Ayarlar → Hakkında*), ne yaptığınız, ne olduğu ve varsa ekran görüntüsü. Teknik hata kayıtlarını görmek için *Ayarlar → Genel → Hata günlüğü* satırındaki **Günlüğü aç** düğmesini kullanabilirsiniz. **Kişisel veri içerebileceği için PDF belgenizi göndermeyin.**
 
 ## Başlarken ve okuma
 
@@ -31,8 +31,9 @@ Yazarken şunları eklemeniz çözümü hızlandırır: Windows sürümünüz, F
 * **Notlar:** Vurgulama, serbest çizim ve metin notları standart PDF notu olarak kaydedilir; Edge ve Acrobat gibi uygulamalarda da görünür. Bir **vurguya sağ tıklayınca** *Vurguyu sil* veya *Notlarıma kaydet* seçenekli menü açılır; serbest çizim ve metin notları sağ tıkla hemen silinir (`Ctrl + Z` geri getirir).
 * **Notlarım (`Ctrl + Shift + N`):** Belgelerden alıntıları dosya yolu ve sayfa numarasıyla tek bir yerel not defterinde toplar (alıntı eklemek Pro’dadır; kaydedilmiş notları okumak, açmak, silmek ve dışa aktarmak her zaman ücretsizdir). *Araçlar → Notlarım* veya giriş ekranındaki **Notlarım** kartından açılır; belgeye göre grupludur, her alıntıya yorum eklenebilir, **Sayfaya git** belgeyi açıp alıntıyı parlatır ve Markdown (`.md`) / metin (`.txt`) dışa aktarılır. Notlar yalnızca bu bilgisayarda tutulur ve FolioPeek kaldırılınca silinir; saklamak veya taşımak için dışa aktarın.
 * **Form ve imza:** İmzayı çizebilir, yazabilir veya görselden ekleyebilirsiniz. *Son imzayı kullan* yalnızca uygulama açıkken bellekte tutulur.
-* **Birleştirme tuvali:** Her PDF ayrı bir deste olarak görünür; sayfaları sürükleyip desteleri kablolarla **Sonuç** kartına bağlayarak sırayı belirleyebilirsiniz. İçindekiler, bağlantılar, form alanları ve notlar korunur.
-* **Pro araçlar (tek seferlik):** Kalıcı karartma, çevrimdışı yazı tanıma (OCR) ve aranabilir PDF, Notlarım alıntı defteri, AES-128 parola, meta veri düzenleme/temizleme, filigran ve sayfa numarası.
+* **Birleştirme tuvali:** Her PDF ayrı bir deste olarak görünür; sayfaları sürükleyip desteleri kablolarla **Sonuç** kartına bağlayarak sırayı belirleyebilirsiniz. **Otomatik dizilim** desteleri satırlara dizer; araç çubuğundaki **Çıktı sırası** paneliyle dosya adına göre arayabilir, çıktı sayfalarını kontrol edip desteleri hedef sıraya taşıyabilirsiniz (eklenemeyen dosyalar listelenir). İçindekiler, bağlantılar, form alanları ve notlar korunur.
+* **Görsellerden PDF:** *Dosya → Görsellerden PDF…* ile PNG, JPEG ve BMP görsellerden PDF oluşturabilirsiniz. Windows’ta bir yazı tanıma dili yüklüyse **Yazıları seçilebilir ve aranabilir yap** varsayılan olarak açıktır (`Ctrl + C` ve `Ctrl + F` ile doğrudan çalışır).
+* **Pro araçlar (tek seferlik):** **Karart** aracıyla alan işaretleyebilir ya da metni seçip sağ tık → **Seçili metni karart** kullanabilirsiniz (karartılan alan dışındaki metin aranabilir, bağlantılar tıklanabilir kalır); çevrimdışı yazı tanıma (OCR) görünümü koruyarak görünmez ve seçilebilir bir metin katmanı ekler (yüklü diller *Ayarlar → Yazı tanıma* bölümünde görünür); Notlarım alıntı defteri, AES-128 parola, meta veri düzenleme/temizleme, filigran ve sayfa numarası.
 
 ## Yazdırma
 
