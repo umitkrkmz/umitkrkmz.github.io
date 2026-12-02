@@ -1,0 +1,213 @@
+---
+interface Props {
+  kind: 'corporate-knowledge-base' | 'chaotic-audio-steganography';
+}
+
+const { kind } = Astro.props;
+
+// Sculpted symmetric PCM audio waveform heights (43 bars, realistic chaotic modulation)
+const waveformBars: number[] = [
+  4, 6, 5, 9, 13, 10, 17, 22, 15, 26, 20, 14, 18, 28, 34, 24, 38, 44, 32, 48,
+  54, 46, 52, 40, 34, 42, 30, 22, 27, 19, 15, 24, 20, 14, 18, 12, 9, 11, 7, 6,
+  5, 4, 3,
+];
+---
+
+{kind === 'corporate-knowledge-base' ? (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 220 156"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="h-auto w-full max-w-[230px] select-none"
+  >
+    <defs>
+      <pattern id="ckb-grid" width="14" height="14" patternUnits="userSpaceOnUse">
+        <path d="M 14 0 L 0 0 0 14" fill="none" stroke="#cbd5e1" stroke-width="0.6" stroke-opacity="0.45" />
+      </pattern>
+      <radialGradient id="ckb-fade" cx="50%" cy="50%" r="54%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+        <stop offset="70%" stop-color="#ffffff" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+      <mask id="ckb-grid-mask">
+        <rect width="220" height="156" fill="url(#ckb-fade)" />
+      </mask>
+    </defs>
+
+    <!-- Subtle architectural blueprint grid -->
+    <rect width="220" height="156" fill="url(#ckb-grid)" mask="url(#ckb-grid-mask)" />
+
+    <!-- Orthogonal CQRS / Clean Architecture connector bus -->
+    <g
+      stroke="#8da4cf"
+      stroke-width="1.35"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="transition-colors duration-300 group-hover:stroke-[#4a7bd0]"
+    >
+      <path d="M40 50 V69 H180 V50" />
+      <path d="M110 50 V69" />
+      <path d="M68 69 V91" />
+      <path d="M154 69 V93" />
+      <path d="M92 117 H121" stroke-dasharray="2.5 2.5" />
+    </g>
+
+    <!-- Bus junction nodes -->
+    <g fill="#4f7ad1" class="transition-colors duration-300 group-hover:fill-[#0071e3]">
+      <circle cx="110" cy="69" r="2.5" />
+      <circle cx="68" cy="69" r="2.2" />
+      <circle cx="154" cy="69" r="2.2" />
+    </g>
+
+    <!-- Top Row: 3 Application / CQRS Layer Nodes -->
+    <g>
+      <!-- Web / MVC Node -->
+      <rect x="14" y="16" width="52" height="34" rx="6" fill="#ffffff" stroke="#5b82d6" stroke-width="1.3" />
+      <path d="M14 25 H66" stroke="#dbe7fb" stroke-width="1" />
+      <circle cx="21" cy="20.5" r="1.4" fill="#93b4f5" />
+      <circle cx="26" cy="20.5" r="1.4" fill="#cbd5e1" />
+      <rect x="21" y="31" width="24" height="3" rx="1.5" fill="#93b4f5" />
+      <rect x="21" y="38" width="34" height="3" rx="1.5" fill="#dbe7fb" />
+
+      <!-- Central CQRS / Application Hub (accent tinted) -->
+      <rect
+        x="84"
+        y="16"
+        width="52"
+        height="34"
+        rx="6"
+        fill="#eff5ff"
+        stroke="#3b73d6"
+        stroke-width="1.4"
+        class="transition-colors duration-300 group-hover:stroke-[#0071e3]"
+      />
+      <path d="M84 25 H136" stroke="#cde0ff" stroke-width="1" />
+      <circle cx="91" cy="20.5" r="1.4" fill="#3b73d6" />
+      <circle cx="96" cy="20.5" r="1.4" fill="#93b4f5" />
+      <rect x="91" y="31" width="30" height="3" rx="1.5" fill="#4f82e0" />
+      <rect x="91" y="38" width="22" height="3" rx="1.5" fill="#9fc0f7" />
+
+      <!-- Domain / RBAC Node -->
+      <rect x="154" y="16" width="52" height="34" rx="6" fill="#ffffff" stroke="#5b82d6" stroke-width="1.3" />
+      <path d="M154 25 H206" stroke="#dbe7fb" stroke-width="1" />
+      <circle cx="161" cy="20.5" r="1.4" fill="#93b4f5" />
+      <circle cx="166" cy="20.5" r="1.4" fill="#cbd5e1" />
+      <rect x="161" y="31" width="28" height="3" rx="1.5" fill="#93b4f5" />
+      <rect x="161" y="38" width="20" height="3" rx="1.5" fill="#dbe7fb" />
+    </g>
+
+    <!-- Bottom Left: Database Cylinder -->
+    <g>
+      <path
+        d="M46 99 V131 C46 135.4 55.8 139 68 139 C80.2 139 90 135.4 90 131 V99"
+        fill="#f2f7ff"
+        stroke="#4b75cf"
+        stroke-width="1.35"
+      />
+      <ellipse cx="68" cy="99" rx="22" ry="7.2" fill="#e6f0ff" stroke="#4b75cf" stroke-width="1.35" />
+      <path
+        d="M46 110 C46 114.2 55.8 117.5 68 117.5 C80.2 117.5 90 114.2 90 110"
+        stroke="#8eb1ec"
+        stroke-width="1.15"
+      />
+      <path
+        d="M46 121 C46 125.2 55.8 128.5 68 128.5 C80.2 128.5 90 125.2 90 121"
+        stroke="#8eb1ec"
+        stroke-width="1.15"
+      />
+    </g>
+
+    <!-- Bottom Right: Local Ollama RAG Document Engine -->
+    <g>
+      <rect
+        x="122"
+        y="94"
+        width="64"
+        height="45"
+        rx="7"
+        fill="#ffffff"
+        stroke="#4b75cf"
+        stroke-width="1.35"
+      />
+      <rect x="131" y="104" width="26" height="3.2" rx="1.6" fill="#4b75cf" />
+      <rect x="131" y="112.5" width="44" height="3" rx="1.5" fill="#b7cff7" />
+      <rect x="131" y="120.5" width="38" height="3" rx="1.5" fill="#d7e6fc" />
+      <rect x="131" y="128.5" width="28" height="3" rx="1.5" fill="#d7e6fc" />
+      <!-- Subtle RAG semantic pulse dot -->
+      <circle cx="174" cy="105.5" r="4" fill="#dbeafe" />
+      <circle cx="174" cy="105.5" r="2" fill="#0071e3" />
+    </g>
+  </svg>
+) : (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 240 156"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    class="h-auto w-full max-w-[244px] select-none"
+  >
+    <defs>
+      <linearGradient id="wave-bar-grad" x1="12" y1="78" x2="228" y2="78" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.55" />
+        <stop offset="22%" stop-color="#60a5fa" stop-opacity="0.88" />
+        <stop offset="48%" stop-color="#2563eb" stop-opacity="1" />
+        <stop offset="76%" stop-color="#60a5fa" stop-opacity="0.88" />
+        <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.5" />
+      </linearGradient>
+      <radialGradient id="wave-glow" cx="48%" cy="50%" r="48%">
+        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.11" />
+        <stop offset="68%" stop-color="#60a5fa" stop-opacity="0.03" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+      <pattern id="wave-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+        <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#cbd5e1" stroke-width="0.55" stroke-opacity="0.4" />
+      </pattern>
+      <radialGradient id="wave-grid-fade" cx="50%" cy="50%" r="52%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+        <stop offset="72%" stop-color="#ffffff" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+      <mask id="wave-grid-mask">
+        <rect width="240" height="156" fill="url(#wave-grid-fade)" />
+      </mask>
+    </defs>
+
+    <!-- Subtle acoustic plot grid & soft cobalt focal glow -->
+    <rect width="240" height="156" fill="url(#wave-grid)" mask="url(#wave-grid-mask)" />
+    <ellipse cx="116" cy="78" rx="108" ry="56" fill="url(#wave-glow)" />
+
+    <!-- Zero-amplitude axis hairline -->
+    <line x1="8" y1="78" x2="232" y2="78" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" />
+
+    <!-- Subtle damped chaotic carrier curve nested inside the waveform envelope -->
+    <path
+      d="M14 78 C36 73, 52 84, 72 72 C90 61, 102 44, 114 54 C126 64, 134 102, 148 92 C164 81, 180 68, 198 76 C210 81, 220 77, 228 78"
+      stroke="#0071e3"
+      stroke-opacity="0.22"
+      stroke-width="1.15"
+      stroke-linecap="round"
+      fill="none"
+    />
+
+    <!-- Symmetric PCM Audio Waveform Bars -->
+    <g fill="url(#wave-bar-grad)" class="transition-opacity duration-300 group-hover:opacity-100 opacity-95">
+      {waveformBars.map((halfH, idx) => {
+        const x = 14 + idx * 5;
+        return (
+          <rect
+            x={x}
+            y={78 - halfH}
+            width="2.4"
+            height={halfH * 2}
+            rx="1.2"
+          />
+        );
+      })}
+    </g>
+
+    <!-- Subtle LSB peak indicator markers -->
+    <circle cx="114.2" cy="24" r="2.2" fill="#2563eb" fill-opacity="0.85" />
+    <circle cx="114.2" cy="132" r="2.2" fill="#2563eb" fill-opacity="0.85" />
+  </svg>
+)}
