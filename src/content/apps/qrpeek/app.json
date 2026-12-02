@@ -62,7 +62,7 @@
       "Telefonla aktarım yalnızca yerel ağda, 10 dakika geçerli tek kullanımlık adres ve onayınızla çalışır.",
       "Hesap, reklam, analiz veya telemetri bulunmaz."
     ],
-    "cardImage": "/images/apps/qrpeek/tr-1.webp",
+    "cardImage": "/images/apps/qrpeek/tr-catalog.webp",
     "cardImageAlt": "QRPeek ile ekrandan tek kısayolla QR okuma ve bağlantı güvenlik kartı",
     "heroImage": "/images/apps/qrpeek/tr-1.webp",
     "heroAlt": "QRPeek ekrandan QR okuma ve şüpheli bağlantı uyarı kartı",
@@ -162,7 +162,7 @@
       "Phone transfers stay strictly on your local network via 10-minute one-off URLs with explicit PC approval.",
       "No account, ads, analytics, or telemetry."
     ],
-    "cardImage": "/images/apps/qrpeek/en-1.webp",
+    "cardImage": "/images/apps/qrpeek/en-catalog.webp",
     "cardImageAlt": "QRPeek scanning a QR code on screen with link safety warnings",
     "heroImage": "/images/apps/qrpeek/en-1.webp",
     "heroAlt": "QRPeek link card and suspicious URL warnings",

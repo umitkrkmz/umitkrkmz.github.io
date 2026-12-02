@@ -62,7 +62,7 @@
       "Yazı tanıma yalnızca bu bilgisayarda Windows OCR bileşeniyle yapılır.",
       "Hesap, reklam, analiz veya telemetri bulunmaz."
     ],
-    "cardImage": "/images/apps/tablepeek/tr-1.webp",
+    "cardImage": "/images/apps/tablepeek/tr-catalog.webp",
     "cardImageAlt": "TablePeek ile ekrandan tablo seçme ve Stüdyo görünümü",
     "heroImage": "/images/apps/tablepeek/tr-1.webp",
     "heroAlt": "TablePeek Stüdyo ekran görüntüsü ve sütun sınırları",
@@ -147,7 +147,7 @@
       "Text recognition runs exclusively on your device via Windows OCR.",
       "No accounts, ads, analytics, or telemetry."
     ],
-    "cardImage": "/images/apps/tablepeek/en-1.webp",
+    "cardImage": "/images/apps/tablepeek/en-catalog.webp",
     "cardImageAlt": "Selecting a table on screen and editing it in TablePeek Studio",
     "heroImage": "/images/apps/tablepeek/en-1.webp",
     "heroAlt": "TablePeek Studio window with adjustable column borders",
