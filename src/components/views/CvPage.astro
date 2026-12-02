@@ -12,7 +12,16 @@ interface Props {
 const { locale } = Astro.props;
 const data = SITE_DATA[locale];
 const apps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const allProjects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+
+// Separate peer-reviewed paper repo (featured in Publication box) from the 4 left-column projects
+const stegoProject = allProjects.find((p) => p.data.slug === 'chaotic-audio-steganography')?.data;
+const cvProjects = allProjects
+  .filter((p) => p.data.slug !== 'chaotic-audio-steganography')
+  .map((p) => p.data);
+
+const projectAccents = ['#d97706', '#059669', '#2563eb', '#4f7ec2'];
+const pubWaveBars = [3, 6, 4, 9, 13, 8, 15, 11, 7, 10, 5, 3];
 
 const title =
   locale === 'tr'
@@ -26,72 +35,82 @@ const copy =
         printCta: 'Yazdır / PDF Kaydet',
         roleLine: 'Bilgisayar Mühendisi · Ankara, Türkiye',
         summary:
-          'Günlük işleri gerçekten kolaylaştıran, veriyi cihazda tutan sade Windows uygulamaları ve doğrulanabilir mühendislik araçları geliştiriyorum. Microsoft Store’da yayımladığım masaüstü ürünlerinin yanında; .NET, Python, yazılım mimarisi, yerel yapay zekâ ve ajan güvenilirliği üzerine açık kaynak çalışmalar yürütüyorum.',
-        appsHeading: 'Yayımlanan Windows Uygulamaları',
+          'Microsoft Store’da dört Windows uygulaması yayımladım. Yazılım mimarisi, yerel yapay zekâ ve doğrulanabilir mühendislik araçları üzerine açık kaynak projeler geliştiriyorum.',
+        appsHeading: 'Windows Uygulamaları',
         appsSub: 'Microsoft Store · Windows 10 & 11',
         appDetailLabel: 'Detay',
-        projectsHeading: 'Seçilmiş Mühendislik Projeleri',
+        appBlurbs: {
+          foliopeek: 'PDF’lerde okuma, not alma, imzalama ve görsel birleştirme.',
+          tablepeek: 'Ekrandaki tabloları okuyup gerçek değerlerle Excel’e aktarma.',
+          qrpeek: 'Ekrandaki QR kodlarını ve e-Fatura / makbuz verilerini okuma.',
+          mediagrab: '1700+ siteden çok dilli video, ses ve altyazı arşivleme.',
+        } as Record<string, string>,
+        projectsHeading: 'Seçilmiş Projeler',
+        publicationHeading: 'Hakemli Yayın',
+        codeLabel: 'Kod (GitHub)',
         educationHeading: 'Eğitim',
         educationSchool: 'Kırıkkale Üniversitesi',
-        educationDegree: 'Bilgisayar Mühendisliği (Lisans)',
-        educationMeta: '2020–2025 · Kırıkkale, Türkiye',
-        publicationHeading: 'Hakemli Yayın',
-        approachHeading: 'Odak & Çalışma Yaklaşımı',
-        approachItems: [
+        educationDegree: 'Bilgisayar Mühendisliği (Lisans) · 2020–2025',
+        stackHeading: 'Teknik Yığın',
+        stackRows: [
           {
-            title: 'Yerel ve Sade Ürünler',
-            detail: '.NET / WPF · MSIX · Hesapsız ve çevrimdışı araçlar',
+            label: '.NET & Masaüstü',
+            value: 'C#, ASP.NET Core, WPF, MSIX, Clean Architecture, CQRS',
           },
           {
-            title: 'Temiz ve Sürdürülebilir Mimari',
-            detail: 'ASP.NET Core · Clean Architecture · CQRS',
+            label: 'Python & AI',
+            value: 'Python, NumPy, PySide6, Yerel RAG (Ollama), MCP, AST',
           },
           {
-            title: 'Doğrulanabilir Mühendislik ve AI',
-            detail: 'Python · Yerel RAG · AST analizi ve test',
+            label: 'Veri & Web',
+            value: 'SQL, EF Core, SignalR, Hangfire, TypeScript, Astro, Docker',
           },
         ],
         languagesHeading: 'Diller',
-        languages: [
-          { name: 'Türkçe', level: 'Ana dil' },
-          { name: 'İngilizce', level: 'Profesyonel çalışma düzeyi' },
-        ],
+        turkishLabel: 'Türkçe',
+        turkishLevel: 'Ana dil',
+        englishLabel: 'İngilizce',
       }
     : {
         backToAbout: 'About',
         printCta: 'Print / Save PDF',
         roleLine: 'Computer Engineer · Ankara, Turkey',
         summary:
-          'I build simple, local-first Windows applications and verifiable engineering tools designed to make everyday tasks easier. Alongside my desktop apps on the Microsoft Store, I work on open-source projects across .NET, Python, software architecture, local AI, and agent reliability.',
-        appsHeading: 'Published Windows Applications',
+          'I published four Windows desktop applications on the Microsoft Store and build open-source projects across software architecture, local AI, and verifiable engineering tooling.',
+        appsHeading: 'Windows Applications',
         appsSub: 'Microsoft Store · Windows 10 & 11',
         appDetailLabel: 'Details',
-        projectsHeading: 'Selected Engineering Projects',
+        appBlurbs: {
+          foliopeek: 'Offline PDF reading, annotations, signing, and visual merging.',
+          tablepeek: 'Capture tables off your screen and send real values to Excel.',
+          qrpeek: 'Scan on-screen QR codes, inspect links, and parse receipts.',
+          mediagrab: 'Archive multi-track video, audio, and subtitles from 1700+ sites.',
+        } as Record<string, string>,
+        projectsHeading: 'Selected Projects',
+        publicationHeading: 'Peer-Reviewed Publication',
+        codeLabel: 'Code (GitHub)',
         educationHeading: 'Education',
         educationSchool: 'Kırıkkale University',
-        educationDegree: 'B.S. Computer Engineering',
-        educationMeta: '2020–2025 · Kırıkkale, Türkiye',
-        publicationHeading: 'Peer-Reviewed Publication',
-        approachHeading: 'Focus & Approach',
-        approachItems: [
+        educationDegree: 'B.Sc. Computer Engineering · 2020–2025',
+        stackHeading: 'Technical Stack',
+        stackRows: [
           {
-            title: 'Local & Lightweight Utilities',
-            detail: '.NET / WPF · MSIX · Account-free local tools',
+            label: '.NET & Desktop',
+            value: 'C#, ASP.NET Core, WPF, MSIX, Clean Architecture, CQRS',
           },
           {
-            title: 'Clean & Maintainable Architecture',
-            detail: 'ASP.NET Core · Clean Architecture · CQRS',
+            label: 'Python & AI',
+            value: 'Python, NumPy, PySide6, Local RAG (Ollama), MCP, AST',
           },
           {
-            title: 'Mindful AI & Verification',
-            detail: 'Python · Local RAG · AST checks & testing',
+            label: 'Data & Web',
+            value: 'SQL, EF Core, SignalR, Hangfire, TypeScript, Astro, Docker',
           },
         ],
         languagesHeading: 'Languages',
-        languages: [
-          { name: 'Turkish', level: 'Native' },
-          { name: 'English', level: 'Professional working proficiency' },
-        ],
+        turkishLabel: 'Turkish',
+        turkishLevel: 'Native',
+        englishLabel: 'English',
       };
 ---
 
@@ -103,7 +122,7 @@ const copy =
   robots="noindex, follow"
   showClosingCard={false}
 >
-  <section class="cv-page mx-auto max-w-[940px] px-4 pt-8 pb-16 sm:px-6 sm:pt-10 lg:px-8">
+  <section class="cv-page mx-auto max-w-[880px] px-4 pt-8 pb-12 sm:px-6 sm:pt-10 lg:px-8">
     <!-- Top Utility Bar (Hidden in @media print) -->
     <div class="cv-no-print mb-5 flex flex-wrap items-center justify-between gap-3">
       <a
@@ -138,235 +157,268 @@ const copy =
       </button>
     </div>
 
-    <!-- Human-Centric Single-Page Editorial CV Sheet -->
-    <article class="cv-sheet overflow-hidden rounded-3xl border border-border-subtle bg-white shadow-[0_1px_3px_rgba(0,0,0,0.03)]">
-      <!-- Subtle 4-App Color Accent Hairline -->
-      <div aria-hidden="true" class="cv-accent-bar grid h-[3px] w-full grid-cols-4">
-        <span class="bg-[#ea7b24]"></span>
-        <span class="bg-[#10b981]"></span>
-        <span class="bg-[#3b82f6]"></span>
-        <span class="bg-[#4f7ec2]"></span>
-      </div>
-
+    <!-- Single-Page A4 Editorial Dossier Sheet -->
+    <article class="cv-sheet overflow-hidden rounded-3xl border border-border-subtle bg-white shadow-[0_2px_16px_-6px_rgba(15,23,42,0.06)]">
       <div class="cv-sheet-inner p-6 sm:p-9 lg:p-10">
-        <!-- Header: Identity + Public Contact Strip -->
-        <header class="cv-header border-b border-border-subtle pb-5">
-          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-            <h1 class="cv-name text-2xl font-semibold tracking-[-0.03em] text-ink-primary sm:text-[30px]">
-              {SITE_OWNER.fullName}
-            </h1>
-            <p class="cv-role text-sm font-medium text-ink-secondary">
-              {copy.roleLine}
-            </p>
+        <!-- Header: Identity + Contact Links Left · Subtle Vector Frosted-Glass Mark Right -->
+        <header class="cv-header">
+          <div class="flex items-start justify-between gap-6">
+            <div class="min-w-0 flex-1">
+              <h1 class="cv-name text-2xl font-semibold tracking-[-0.03em] text-ink-primary sm:text-[34px] sm:leading-[1.1]">
+                {SITE_OWNER.fullName}
+              </h1>
+              <p class="cv-role mt-1.5 text-sm font-medium text-ink-secondary sm:text-[15px]">
+                {copy.roleLine}
+              </p>
+              <p class="cv-summary mt-3 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+                {copy.summary}
+              </p>
+            </div>
+
+            <!-- Subtle Isometric Frosted-Glass Prism Mark (Print-Safe Vector Echo of Home Hero) -->
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 132 94"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="cv-prism-mark hidden h-auto w-[114px] shrink-0 sm:block"
+            >
+              <defs>
+                <linearGradient id="cv-glass-blue" x1="22" y1="54" x2="122" y2="86" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#dbeafe" stop-opacity="0.72" />
+                  <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.45" />
+                </linearGradient>
+                <linearGradient id="cv-glass-emerald" x1="14" y1="34" x2="114" y2="66" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#d1fae5" stop-opacity="0.78" />
+                  <stop offset="100%" stop-color="#34d399" stop-opacity="0.46" />
+                </linearGradient>
+                <linearGradient id="cv-glass-amber" x1="6" y1="14" x2="106" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.48" />
+                </linearGradient>
+              </defs>
+
+              <!-- Bottom Cobalt Glass Plane -->
+              <polygon points="28,69 78,45 124,61 74,85" fill="url(#cv-glass-blue)" stroke="#3b82f6" stroke-width="1.2" stroke-linejoin="round" />
+              <polyline points="28,69 74,85 124,61" fill="none" stroke="#2563eb" stroke-width="1.4" stroke-opacity="0.65" stroke-linejoin="round" />
+
+              <!-- Middle Emerald Glass Plane -->
+              <polygon points="18,50 68,26 114,42 64,66" fill="url(#cv-glass-emerald)" stroke="#10b981" stroke-width="1.2" stroke-linejoin="round" />
+              <polyline points="18,50 64,66 114,42" fill="none" stroke="#059669" stroke-width="1.4" stroke-opacity="0.65" stroke-linejoin="round" />
+
+              <!-- Top Amber Glass Plane -->
+              <polygon points="8,31 58,7 104,23 54,47" fill="url(#cv-glass-amber)" stroke="#d97706" stroke-width="1.2" stroke-linejoin="round" />
+              <polyline points="8,31 54,47 104,23" fill="none" stroke="#b45309" stroke-width="1.4" stroke-opacity="0.7" stroke-linejoin="round" />
+            </svg>
           </div>
 
-          <div class="cv-contacts mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs font-medium text-ink-secondary">
+          <!-- Full-Width Single-Row Public Contact Strip for Instant Recruiter Scan -->
+          <div class="cv-contacts mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-ink-secondary">
             <a
               href={`mailto:${SITE_OWNER.email}`}
-              class="inline-flex items-center gap-1.5 text-ink-primary transition-colors hover:text-accent-link"
+              class="text-ink-primary transition-colors hover:text-accent-link"
             >
-              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="opacity-70">
-                <rect x="2" y="4" width="20" height="16" rx="2.5" />
-                <path d="m3 7 9 6 9-6" />
-              </svg>
-              <span>{SITE_OWNER.email}</span>
+              {SITE_OWNER.email}
             </a>
-
+            <span aria-hidden="true" class="opacity-35">·</span>
             <a
               href={SITE_OWNER.siteUrl}
-              class="inline-flex items-center gap-1.5 transition-colors hover:text-accent-link"
+              class="transition-colors hover:text-accent-link"
             >
-              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="opacity-70">
-                <circle cx="12" cy="12" r="9.5" />
-                <path d="M2.5 12h19" />
-                <path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z" />
-              </svg>
-              <span>umitkrkmz.github.io</span>
+              umitkrkmz.github.io
             </a>
-
+            <span aria-hidden="true" class="opacity-35">·</span>
             <a
               href={SITE_OWNER.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 transition-colors hover:text-accent-link"
+              class="transition-colors hover:text-accent-link"
             >
-              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="opacity-70">
-                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4" />
-                <path d="M9 18c-4.51 2-5-2-7-2" />
-              </svg>
-              <span>github.com/umitkrkmz</span>
+              github.com/umitkrkmz
             </a>
-
+            <span aria-hidden="true" class="opacity-35">·</span>
             <a
               href={SITE_OWNER.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 transition-colors hover:text-accent-link"
+              class="transition-colors hover:text-accent-link"
             >
-              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="opacity-70">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-              <span>linkedin.com/in/zeynel-umit-korkmaz</span>
+              linkedin.com/in/zeynel-umit-korkmaz
             </a>
           </div>
 
-          <p class="cv-summary mt-3.5 text-sm leading-relaxed text-ink-secondary">
-            {copy.summary}
-          </p>
+          <!-- Signature 4-Color Accent Bar + Full-Width Thin Rule -->
+          <div aria-hidden="true" class="cv-accent-rule mt-5 flex items-center">
+            <div class="grid h-[3px] w-28 shrink-0 grid-cols-4 overflow-hidden rounded-full">
+              <span class="bg-[#ea7b24]"></span>
+              <span class="bg-[#10b981]"></span>
+              <span class="bg-[#2563eb]"></span>
+              <span class="bg-[#5b83cf]"></span>
+            </div>
+            <div class="h-px flex-1 bg-border-subtle"></div>
+          </div>
         </header>
 
-        <!-- Two-Column Body: Main (Apps + Projects) & Side (Education, Publication, Approach, Languages) -->
-        <div class="cv-grid mt-6 grid grid-cols-1 gap-7 lg:grid-cols-[1.52fr_1fr] lg:gap-8">
-          <!-- Main Column -->
-          <div class="cv-main space-y-6">
-            <!-- Published Windows Applications (Live from src/content/apps/) -->
-            <section>
-              <div class="flex items-baseline justify-between gap-2">
-                <h2 class="cv-section-title text-[11px] font-semibold tracking-wider text-ink-secondary uppercase">
-                  {copy.appsHeading}
-                </h2>
-                <span class="text-[11px] text-ink-secondary">{copy.appsSub}</span>
-              </div>
-
-              <div class="cv-apps-list mt-3 space-y-2.5">
-                {apps.map(({ data: app }) => {
-                  const localized = app[locale];
-                  return (
-                    <div class="cv-app-card relative overflow-hidden rounded-2xl border border-border-subtle bg-surface-google/70 px-3.5 py-3">
-                      <span
-                        aria-hidden="true"
-                        style={`background-color: ${app.theme.accent};`}
-                        class="absolute inset-y-2.5 left-0 w-[3px] rounded-r-full"
-                      />
-                      <div class="flex items-start gap-3 pl-1">
-                        <img
-                          src={app.icon}
-                          alt=""
-                          width="22"
-                          height="22"
-                          loading="eager"
-                          decoding="async"
-                          aria-hidden="true"
-                          class="mt-0.5 h-[22px] w-[22px] shrink-0 rounded-[5px]"
-                        />
-                        <div class="min-w-0 flex-1">
-                          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5">
-                            <div class="flex items-center gap-2">
-                              <h3 class="text-sm font-semibold tracking-[-0.015em] text-ink-primary">
-                                {app.name}
-                              </h3>
-                              <span
-                                style={`background-color: ${app.theme.badgeBg}; color: ${app.theme.badgeText};`}
-                                class="rounded-md px-1.5 py-0.5 text-[10px] font-semibold"
-                              >
-                                v{app.version}
-                              </span>
-                            </div>
-
-                            <div class="flex items-center gap-2.5 text-[11px] font-medium">
-                              <a
-                                href={getLocalePath(locale, `/apps/${app.slug}/`)}
-                                class="text-accent-link hover:underline"
-                              >
-                                {copy.appDetailLabel} →
-                              </a>
-                              <a
-                                href={app.storeUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="text-ink-secondary transition-colors hover:text-ink-primary"
-                              >
-                                Store ↗
-                              </a>
-                            </div>
-                          </div>
-                          <p class="mt-1 text-xs leading-snug text-ink-secondary">
-                            {localized.tagline}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            <!-- Selected Engineering Projects (Live from src/content/projects/) -->
-            <section>
-              <h2 class="cv-section-title text-[11px] font-semibold tracking-wider text-ink-secondary uppercase">
-                {copy.projectsHeading}
-              </h2>
-
-              <ul class="cv-projects-list mt-3 divide-y divide-border-subtle/80 rounded-2xl border border-border-subtle bg-white px-4">
-                {projects.map(({ data: proj }) => {
-                  const localized = proj[locale];
-                  return (
-                    <li class="cv-project-row py-2.5">
-                      <div class="flex items-baseline justify-between gap-3">
-                        <h3 class="text-[13px] font-semibold tracking-[-0.01em] text-ink-primary">
-                          {localized.title}
-                        </h3>
-                        <a
-                          href={proj.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="shrink-0 text-[11px] font-medium text-accent-link hover:underline"
-                        >
-                          GitHub ↗
-                        </a>
-                      </div>
-                      <p class="mt-0.5 text-xs leading-snug text-ink-secondary">
-                        {localized.subtitle}
-                      </p>
-                      <p class="mt-1 text-[10.5px] font-medium text-ink-secondary/80">
-                        {proj.tags.slice(0, 3).join(' · ')}
-                      </p>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
+        <!-- Section 1: Full-Width 2×2 Hairline-Divided Windows Applications Grid -->
+        <section class="cv-apps-section mt-6">
+          <div class="flex items-baseline justify-between gap-2">
+            <h2 class="cv-section-heading text-base font-semibold tracking-[-0.02em] text-ink-primary sm:text-[17px]">
+              {copy.appsHeading}
+            </h2>
+            <span class="text-[11px] font-medium text-ink-secondary">{copy.appsSub}</span>
           </div>
 
-          <!-- Side Column -->
-          <aside class="cv-side space-y-5">
-            <!-- Education -->
-            <section class="cv-side-card rounded-2xl border border-border-subtle bg-surface-google/70 p-4">
-              <h2 class="cv-section-title text-[11px] font-semibold tracking-wider text-ink-secondary uppercase">
-                {copy.educationHeading}
-              </h2>
-              <p class="mt-2 text-sm font-semibold tracking-[-0.01em] text-ink-primary">
-                {copy.educationSchool}
-              </p>
-              <p class="mt-0.5 text-xs font-medium text-ink-primary/90">
-                {copy.educationDegree}
-              </p>
-              <p class="mt-1 text-[11px] text-ink-secondary">
-                {copy.educationMeta}
-              </p>
-            </section>
+          <div class="cv-apps-grid mt-3.5 grid grid-cols-1 sm:grid-cols-2">
+            {apps.map(({ data: app }, idx) => {
+              const blurb = copy.appBlurbs[app.slug] ?? app[locale].tagline;
+              return (
+                <div
+                  class:list={[
+                    'cv-app-cell flex items-start gap-3.5 py-3',
+                    idx > 0 && 'border-t border-border-subtle',
+                    idx === 1 && 'sm:border-t-0',
+                    idx % 2 === 0 ? 'sm:pr-6' : 'sm:border-l sm:border-border-subtle sm:pl-6',
+                    idx < 2 ? 'sm:pt-1 sm:pb-3.5' : 'sm:pt-3.5 sm:pb-1',
+                  ]}
+                >
+                  <img
+                    src={app.icon}
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="eager"
+                    decoding="async"
+                    aria-hidden="true"
+                    class="cv-app-icon mt-0.5 h-8 w-8 shrink-0 rounded-[7px] [filter:drop-shadow(0_2px_4px_rgba(0,0,0,0.1))]"
+                  />
 
-            <!-- Peer-Reviewed Publication -->
-            <section class="cv-side-card rounded-2xl border border-border-subtle bg-surface-google/70 p-4">
-              <h2 class="cv-section-title text-[11px] font-semibold tracking-wider text-ink-secondary uppercase">
-                {copy.publicationHeading}
-              </h2>
-              <p class="mt-2 text-xs font-semibold leading-snug text-ink-primary">
+                  <div class="min-w-0 flex-1 border-l border-border-subtle/80 pl-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                      <div class="flex items-baseline gap-2">
+                        <h3 class="text-sm font-semibold tracking-[-0.015em] text-ink-primary">
+                          {app.name}
+                        </h3>
+                        <span
+                          style={`background-color: ${app.theme.badgeBg}; color: ${app.theme.badgeText};`}
+                          class="rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                        >
+                          v{app.version}
+                        </span>
+                      </div>
+
+                      <div class="flex items-center gap-2 text-[11px] font-medium">
+                        <a
+                          href={getLocalePath(locale, `/apps/${app.slug}/`)}
+                          class="text-accent-link hover:underline"
+                        >
+                          {copy.appDetailLabel} →
+                        </a>
+                        <a
+                          href={app.storeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="text-ink-secondary transition-colors hover:text-ink-primary"
+                        >
+                          Store ↗
+                        </a>
+                      </div>
+                    </div>
+
+                    <p class="mt-1 text-xs leading-snug text-ink-secondary">
+                      {blurb}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        <!-- Section 2: Lower 2-Column Editorial Split (Selected Projects Left · Publication + Credentials Right) -->
+        <div class="cv-lower-grid mt-6 grid grid-cols-1 gap-7 border-t border-border-subtle pt-6 md:grid-cols-[1.16fr_1fr] md:gap-0">
+          <!-- Left Column: Selected Open-Source Projects -->
+          <section class="cv-projects-col md:pr-7">
+            <h2 class="cv-section-heading text-base font-semibold tracking-[-0.02em] text-ink-primary sm:text-[17px]">
+              {copy.projectsHeading}
+            </h2>
+
+            <ul class="cv-projects-list mt-4 space-y-4">
+              {cvProjects.map((proj, pIdx) => {
+                const localized = proj[locale];
+                const barColor = projectAccents[pIdx % projectAccents.length];
+                return (
+                  <li class="cv-project-item relative pl-3.5">
+                    <span
+                      aria-hidden="true"
+                      style={`background-color: ${barColor};`}
+                      class="absolute top-0.5 bottom-0.5 left-0 w-[3px] rounded-full"
+                    ></span>
+                    <div class="flex items-baseline justify-between gap-2">
+                      <h3 class="text-[13.5px] font-semibold tracking-[-0.015em] text-ink-primary">
+                        {localized.title}
+                      </h3>
+                      <a
+                        href={proj.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="shrink-0 text-[11px] font-medium text-accent-link hover:underline"
+                      >
+                        GitHub ↗
+                      </a>
+                    </div>
+                    <p class="mt-0.5 text-xs leading-snug text-ink-secondary">
+                      {localized.subtitle}
+                    </p>
+                    <p class="mt-1 text-[10.5px] font-medium text-ink-secondary/80">
+                      {proj.tags.slice(0, 4).join(' · ')}
+                    </p>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <!-- Right Column: Dedicated Peer-Reviewed Publication + Education + Technical Stack + Languages -->
+          <aside class="cv-right-col space-y-4 border-t border-border-subtle pt-6 md:border-t-0 md:border-l md:pt-0 md:pl-7">
+            <!-- Dedicated Warm-Tinted Peer-Reviewed Publication Card -->
+            <section class="cv-pub-card rounded-2xl border border-[#ece5d9] bg-[#f9f6f0] p-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm font-semibold tracking-[-0.015em] text-ink-primary">
+                  {copy.publicationHeading}
+                </h2>
+                <!-- Subtle Warm Acoustic Waveform Accent -->
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 60 32"
+                  fill="none"
+                  class="h-5 w-11 shrink-0"
+                >
+                  <g fill="#b45309" fill-opacity="0.72">
+                    {pubWaveBars.map((h, i) => (
+                      <rect x={2 + i * 5} y={16 - h} width="2" height={h * 2} rx="1" />
+                    ))}
+                  </g>
+                </svg>
+              </div>
+
+              <p lang="en" class="mt-2 text-xs font-semibold leading-snug text-ink-primary">
                 {data.publication.title}
               </p>
-              <p class="mt-1 text-[11px] italic text-ink-secondary">
-                {data.publication.journal}, {data.publication.year} ({data.publication.volumeIssuePages})
+              <p class="mt-1 text-[11px] leading-snug text-ink-secondary">
+                {data.publication.authors}
               </p>
-              <div class="mt-2 flex flex-wrap items-center gap-3 text-[11px] font-medium">
+              <p lang="en" class="mt-0.5 text-[11px] italic text-ink-secondary">
+                {data.publication.journal} · {data.publication.year}, <span class="whitespace-nowrap">{data.publication.volumeIssuePages}</span>
+              </p>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium">
                 <a
                   href={data.publication.doiUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="text-accent-link hover:underline"
                 >
-                  DOI: {data.publication.doi} ↗
+                  DOI {data.publication.doi} ↗
                 </a>
                 <a
                   href={SITE_OWNER.links.orcid}
@@ -376,37 +428,57 @@ const copy =
                 >
                   ORCID ↗
                 </a>
+                {stegoProject && (
+                  <a
+                    href={stegoProject.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-ink-secondary transition-colors hover:text-ink-primary"
+                  >
+                    {copy.codeLabel} ↗
+                  </a>
+                )}
               </div>
             </section>
 
-            <!-- Focus & Working Approach (3 Concise Points) -->
-            <section class="cv-side-card rounded-2xl border border-border-subtle bg-surface-google/70 p-4">
-              <h2 class="cv-section-title text-[11px] font-semibold tracking-wider text-ink-secondary uppercase">
-                {copy.approachHeading}
+            <!-- Education -->
+            <section class="cv-side-block border-t border-border-subtle pt-3.5">
+              <h2 class="text-sm font-semibold tracking-[-0.015em] text-ink-primary">
+                {copy.educationHeading}
               </h2>
-              <ul class="mt-2.5 space-y-2.5">
-                {copy.approachItems.map((item) => (
-                  <li>
-                    <p class="text-xs font-semibold text-ink-primary">{item.title}</p>
-                    <p class="mt-0.5 text-[11px] leading-snug text-ink-secondary">{item.detail}</p>
-                  </li>
-                ))}
-              </ul>
+              <p class="mt-1.5 text-xs font-semibold text-ink-primary">
+                {copy.educationSchool}
+              </p>
+              <p class="mt-0.5 text-xs text-ink-secondary">
+                {copy.educationDegree}
+              </p>
             </section>
 
-            <!-- Languages -->
-            <section class="cv-side-card rounded-2xl border border-border-subtle bg-surface-google/70 p-4">
-              <h2 class="cv-section-title text-[11px] font-semibold tracking-wider text-ink-secondary uppercase">
-                {copy.languagesHeading}
+            <!-- Compact Technical Stack (Preserves Key ATS / Engineering Signals) -->
+            <section class="cv-side-block border-t border-border-subtle pt-3.5">
+              <h2 class="text-sm font-semibold tracking-[-0.015em] text-ink-primary">
+                {copy.stackHeading}
               </h2>
-              <dl class="mt-2 space-y-1.5 text-xs">
-                {copy.languages.map((lang) => (
-                  <div class="flex items-baseline justify-between gap-2">
-                    <dt class="font-semibold text-ink-primary">{lang.name}</dt>
-                    <dd class="text-right text-[11px] text-ink-secondary">{lang.level}</dd>
+              <dl class="mt-2 space-y-1.5 text-[11.5px]">
+                {copy.stackRows.map((row) => (
+                  <div>
+                    <dt class="inline font-semibold text-ink-primary">{row.label}:</dt>{' '}
+                    <dd class="inline text-ink-secondary">{row.value}</dd>
                   </div>
                 ))}
               </dl>
+            </section>
+
+            <!-- Languages (Honest: Turkish · Native, English standalone without uncertified level) -->
+            <section class="cv-side-block border-t border-border-subtle pt-3.5">
+              <h2 class="text-sm font-semibold tracking-[-0.015em] text-ink-primary">
+                {copy.languagesHeading}
+              </h2>
+              <p class="mt-1.5 text-xs text-ink-secondary">
+                <span class="font-semibold text-ink-primary">{copy.turkishLabel}</span> · {copy.turkishLevel}
+                <span aria-hidden="true" class="mx-2 opacity-40">|</span>
+                <span class="font-semibold text-ink-primary">{copy.englishLabel}</span>
+              </p>
             </section>
           </aside>
         </div>
