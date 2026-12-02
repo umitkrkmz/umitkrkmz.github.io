@@ -23,10 +23,10 @@ const isProjectsActive = pathname.includes('/projects/');
 const isAboutActive = pathname.includes('/about/');
 
 const navItems = [
-  { label: ui.nav.apps, href: appsHref, active: isAppsActive },
-  { label: ui.nav.projects, href: projectsHref, active: isProjectsActive },
-  { label: ui.nav.about, href: aboutHref, active: isAboutActive },
-  { label: ui.nav.contact, href: contactHref, active: false },
+  { key: 'apps', label: ui.nav.apps, href: appsHref, active: isAppsActive },
+  { key: 'projects', label: ui.nav.projects, href: projectsHref, active: isProjectsActive },
+  { key: 'about', label: ui.nav.about, href: aboutHref, active: isAboutActive },
+  { key: 'contact', label: ui.nav.contact, href: contactHref, active: false },
 ];
 ---
 
@@ -44,6 +44,8 @@ const navItems = [
       {navItems.map((item) => (
         <a
           href={item.href}
+          data-nav-key={item.key}
+          data-nav-scope="desktop"
           aria-current={item.active ? 'page' : undefined}
           class:list={[
             'text-sm transition-colors',
@@ -61,7 +63,7 @@ const navItems = [
       <LanguageSwitch locale={locale} />
 
       <!-- Zero-JS Accessible Mobile Menu -->
-      <details class="relative md:hidden">
+      <details data-mobile-nav class="relative md:hidden">
         <summary
           aria-label={ui.nav.menuOpen}
           class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-full border border-border-subtle bg-white text-ink-primary transition-colors hover:bg-surface-apple [&::-webkit-details-marker]:hidden"
@@ -86,6 +88,8 @@ const navItems = [
             {navItems.map((item) => (
               <a
                 href={item.href}
+                data-nav-key={item.key}
+                data-nav-scope="mobile"
                 aria-current={item.active ? 'page' : undefined}
                 class:list={[
                   'rounded-xl px-3.5 py-2.5 text-sm transition-colors',
