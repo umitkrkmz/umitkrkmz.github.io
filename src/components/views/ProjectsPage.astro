@@ -4,7 +4,6 @@ import type { Locale } from '../../data/site';
 import { SITE_OWNER } from '../../data/site';
 import { UI_STRINGS } from '../../data/ui';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectShowcaseCard from '../ProjectShowcaseCard.astro';
 
 interface Props {
   locale: Locale;
@@ -13,65 +12,565 @@ interface Props {
 const { locale } = Astro.props;
 const ui = UI_STRINGS[locale];
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const engineeringProjects = projects.filter((p) => p.data.category === 'engineering');
-const aiProjects = projects.filter((p) => p.data.category === 'ai');
+
+const bySlug = new Map(projects.map((p) => [p.data.slug, p.data]));
+const ckb = bySlug.get('corporate-knowledge-base')!;
+const stego = bySlug.get('chaotic-audio-steganography')!;
+const sqlSchema = bySlug.get('sqlschema')!;
+const aiProjects = projects.filter((p) => p.data.category === 'ai').map((p) => p.data);
 
 const title =
   locale === 'tr'
     ? `Mühendislik ve Yapay Zekâ Projeleri · ${SITE_OWNER.fullName}`
     : `Engineering & AI Projects · ${SITE_OWNER.fullName}`;
 const description = ui.sections.projectsSubtitle;
+
+// Crisp sculpted acoustic waveform bars for Chaotic Audio Steganography paper strip
+const miniWaveBars: number[] = [
+  4, 7, 5, 11, 16, 12, 22, 18, 28, 20, 32, 26, 34, 24, 18, 26, 19, 13, 17, 11, 8, 10, 6, 4,
+];
+
+const copy =
+  locale === 'tr'
+    ? {
+        inspectCode: 'Kodu incele',
+        readGuide: 'Rehberi incele',
+        readPaper: 'Makaleyi oku (DOI)',
+        ckbLead:
+          'Kurum içi dokümanları, duyuruları ve teknik yazıları tek merkezde toplar; içeriklerinde yerel yapay zekâyla semantik arama yapar. Onay iş akışı, sürümleme ve rol tabanlı erişim denetimiyle birlikte çalışır.',
+        ckbTags: ['Clean Architecture', 'MediatR CQRS', 'SignalR', 'Hangfire', 'RBAC'],
+        ragTitle: 'Yerel RAG Asistanı',
+        ragRuntime: 'Ollama · Llama 3.2',
+        ragQuery: 'İçerik onay akışı ve denetim kayıtları nasıl işliyor?',
+        ragHits: [
+          {
+            doc: 'Yönetişim & Onay Politikası v2.4',
+            score: '%96 eşleşme',
+            excerpt:
+              'Taslak belgeler yayınlanmadan önce RBAC rol onayından geçer; her sürüm değişikliği zaman damgalı denetim günlüğüne yazılır.',
+          },
+          {
+            doc: 'Mimari Kılavuz — CQRS & Bildirimler',
+            score: '%91 eşleşme',
+            excerpt:
+              'MediatR komutları onay durumunu günceller, SignalR ekibe anlık bildirim gönderir ve Hangfire arama indeksini yeniler.',
+          },
+        ],
+        ragFootnote: '4 katmanlı Clean Architecture · Belgeler kurum sunucusundan çıkmaz',
+        stegoLead: 'Hakemli dergi makalesinin resmi Python, NumPy ve PySide6 uygulaması.',
+        stegoAbstract:
+          'Logistic, Lorenz, PWLCM, Tent, Hénon, Chua ve Chebyshev haritalarıyla deterministik anahtar üretir; PSNR, SSIM ve BER kıyaslama verileriyle masaüstü arayüzü sunar.',
+        stegoMetrics: ['7 kaotik harita', 'Vektörleştirilmiş LSB', 'PSNR > 100 dB'],
+        sqlLead:
+          'SQL tabloları arasındaki ilişkileri kurulumsuz ve tamamen yerel olarak tarayıcıda yıldız haritası biçiminde keşfedin.',
+        sqlMeta: '8 veritabanı · 2 900+ tablo · 0 bağımlılık',
+        aiSummaries: {
+          'ai-context-mapping':
+            'Claude Code, Cursor ve Copilot gibi kodlama ajanlarının bağlamdan kopmasını ve koruyucu kodu bozmasını önler. Mimari kuralları AST ile denetler, regresyon testlerinin hataları gerçekten yakaladığını mutasyon testiyle sınar.',
+          'how-ai-actually-works':
+            'BPE tokenizasyon, embedding, RAG, MCP, decoding ve INT8 quantization mekanizmalarını harici çerçeve olmadan ilk ilkelerden açıklar. 15 bağımsız standart Python betiği ve tüm örnekleri doğrulayan test koşucusu içerir.',
+        } as Record<string, string>,
+        aiCta: {
+          'ai-context-mapping': 'Kodu incele',
+          'how-ai-actually-works': 'Rehberi incele',
+        } as Record<string, string>,
+        githubNote:
+          'Diğer açık kaynak çalışmalarımı ve katkı geçmişimi GitHub profilimde inceleyebilirsiniz.',
+      }
+    : {
+        inspectCode: 'Inspect code',
+        readGuide: 'Read the guide',
+        readPaper: 'Read paper (DOI)',
+        ckbLead:
+          'Centralizes internal documents, announcements, and technical articles with local semantic search. Built for enterprise teams with approval workflows, versioning, and role-based access control.',
+        ckbTags: ['Clean Architecture', 'MediatR CQRS', 'SignalR', 'Hangfire', 'RBAC'],
+        ragTitle: 'Local RAG Assistant',
+        ragRuntime: 'Ollama · Llama 3.2',
+        ragQuery: 'How do document approval workflows and audit logs work?',
+        ragHits: [
+          {
+            doc: 'Governance & Approval Policy v2.4',
+            score: '96% match',
+            excerpt:
+              'Draft documents require RBAC reviewer sign-off before publishing; every version change is recorded in a timestamped audit log.',
+          },
+          {
+            doc: 'Architecture Guide — CQRS & Notifications',
+            score: '91% match',
+            excerpt:
+              'MediatR handlers update approval state, SignalR notifies reviewers in real time, and Hangfire refreshes search indexes.',
+          },
+        ],
+        ragFootnote: '4-layer Clean Architecture · Documents stay strictly on-premise',
+        stegoLead: 'Official Python, NumPy, and PySide6 implementation of the peer-reviewed paper.',
+        stegoAbstract:
+          'Deterministic composite keys across Logistic, Lorenz, PWLCM, Tent, Hénon, Chua, and Chebyshev maps, bundled with a PySide6 GUI and reproducible PSNR, SSIM, and BER benchmarks.',
+        stegoMetrics: ['7 chaotic maps', 'Vectorized LSB', 'PSNR > 100 dB'],
+        sqlLead:
+          'Explore SQL table relationships locally in your browser as a galaxy star map—no server, no build step.',
+        sqlMeta: '8 engines · 2,900+ tables · Zero-dependency',
+        aiSummaries: {
+          'ai-context-mapping':
+            'Prevents coding agents like Claude Code, Cursor, and Copilot from drifting or breaking protective logic. Enforces architectural invariants via AST checks and proves regression tests catch failures with mutation testing.',
+          'how-ai-actually-works':
+            'Explains BPE tokenization, embeddings, RAG, MCP, decoding, and INT8 quantization from first principles without frameworks. Ships with 15 standalone standard-library Python scripts and an automated verification runner.',
+        } as Record<string, string>,
+        aiCta: {
+          'ai-context-mapping': 'Inspect code',
+          'how-ai-actually-works': 'Read the guide',
+        } as Record<string, string>,
+        githubNote:
+          'Explore additional open-source repositories and commit history on GitHub.',
+      };
 ---
 
-<BaseLayout locale={locale} title={title} description={description}>
-  <section class="mx-auto max-w-6xl px-5 pt-14 pb-8 sm:px-6 sm:pt-16 lg:px-8">
-    <div class="max-w-2xl">
-      <p class="text-xs font-semibold tracking-wide text-ink-secondary">
-        {ui.sections.projectsEyebrow}
-      </p>
-      <h1 class="mt-2.5 text-balance text-3xl font-semibold tracking-[-0.03em] text-ink-primary sm:text-4xl">
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  showClosingCard={false}
+>
+  <!-- Compact Editorial Header -->
+  <section class="mx-auto max-w-6xl px-5 pt-10 pb-6 sm:px-6 sm:pt-12 sm:pb-7 lg:px-8">
+    <div class="max-w-3xl">
+      <h1 class="text-balance text-3xl font-semibold tracking-[-0.03em] text-ink-primary sm:text-[38px]">
         {ui.sections.projectsTitle}
       </h1>
-      <p class="mt-3 text-base leading-relaxed text-ink-secondary">
+      <p class="mt-2 text-base leading-relaxed text-ink-secondary sm:text-[17px]">
         {ui.sections.projectsSubtitle}
       </p>
     </div>
   </section>
 
-  <!-- Engineering & Academic (3 projects) -->
-  <section class="mx-auto max-w-6xl px-5 py-8 sm:px-6 lg:px-8">
-    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary">
-      {ui.sections.engineeringCategory}
-    </h2>
-    <div class="mt-6 space-y-6">
-      {engineeringProjects.map(({ data: project }) => (
-        <ProjectShowcaseCard project={project} locale={locale} variant="card" />
-      ))}
+  <!-- Engineering & Academic Bento: 1 Wide Flagship + 2 Balanced Cards -->
+  <section class="mx-auto max-w-6xl px-5 pb-4 sm:px-6 lg:px-8">
+    <!-- 1. Wide Flagship: Corporate Knowledge Base + Concrete Local RAG Query Preview -->
+    <article
+      id={ckb.slug}
+      class="group scroll-mt-20 overflow-hidden rounded-3xl border border-border-subtle bg-surface-google p-6 transition-colors hover:border-black/[0.12] sm:p-8 lg:p-9"
+    >
+      <div class="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Narrative -->
+        <div class="flex flex-col justify-between lg:col-span-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
+              <span class="font-medium">{ui.sections.engineeringCategory}</span>
+              {ckb[locale].badge && (
+                <span class="rounded-full border border-border-subtle bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">
+                  {ckb[locale].badge}
+                </span>
+              )}
+            </div>
+
+            <h2 class="mt-3 text-2xl font-semibold tracking-[-0.025em] text-ink-primary sm:text-[28px]">
+              <a
+                href={ckb.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:underline decoration-1 underline-offset-4"
+              >
+                {ckb[locale].title}
+              </a>
+            </h2>
+
+            <p class="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+              {copy.ckbLead}
+            </p>
+          </div>
+
+          <div class="mt-6">
+            <div class="flex flex-wrap gap-1.5">
+              {copy.ckbTags.map((tag) => (
+                <span class="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-ink-secondary ring-1 ring-border-subtle">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div class="mt-6">
+              <a
+                href={ckb.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full bg-ink-primary px-5 py-2.5 text-xs font-medium text-white transition-opacity hover:opacity-85 sm:text-sm"
+              >
+                <span>{copy.inspectCode}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Concrete Local Ollama RAG Query & Document Match Preview (Pure HTML/CSS, 0 KB JS) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-border-subtle bg-white p-4 shadow-[0_14px_34px_-22px_rgba(15,23,42,0.14)] sm:p-5">
+            <!-- Panel Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+              <div class="flex items-center gap-2 text-xs font-semibold text-ink-primary">
+                <span aria-hidden="true" class="h-2 w-2 rounded-full bg-[#10b981]"></span>
+                <span>{copy.ragTitle}</span>
+              </div>
+              <span class="rounded-full border border-border-subtle bg-surface-google px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">
+                {copy.ragRuntime}
+              </span>
+            </div>
+
+            <!-- Sample Enterprise Query -->
+            <div class="flex items-center gap-2.5 rounded-xl border border-[#0071e3]/20 bg-[#f5f9ff] px-3.5 py-2.5">
+              <svg
+                aria-hidden="true"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="shrink-0 text-accent"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <p class="text-xs font-medium text-ink-primary sm:text-[13px]">
+                {copy.ragQuery}
+              </p>
+            </div>
+
+            <!-- Retrieved Grounded Snippets -->
+            <div class="mt-3 space-y-2.5">
+              {copy.ragHits.map((hit, idx) => (
+                <div
+                  class:list={[
+                    'rounded-xl border p-3 sm:p-3.5',
+                    idx === 0
+                      ? 'border-[#0071e3]/18 bg-[#fafcff]'
+                      : 'border-border-subtle bg-surface-google/70',
+                  ]}
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-primary">
+                      <svg
+                        aria-hidden="true"
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="shrink-0 text-accent"
+                      >
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                        <path d="M14 2v6h6" />
+                      </svg>
+                      <span>{hit.doc}</span>
+                    </span>
+                    <span class="rounded-md bg-[#e8f1ff] px-1.5 py-0.5 text-[11px] font-semibold text-accent-link">
+                      {hit.score}
+                    </span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                    {hit.excerpt}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p class="mt-3 flex items-center gap-1.5 px-0.5 text-[11px] font-medium text-ink-secondary/85">
+              <svg
+                aria-hidden="true"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="shrink-0"
+              >
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>{copy.ragFootnote}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Middle Row: Chaotic Audio Steganography + sqlSchema Side by Side -->
+    <div class="mt-5 grid grid-cols-1 gap-5 lg:mt-6 lg:grid-cols-2 lg:gap-6">
+      <!-- Left: Chaotic Audio Steganography (Peer-Reviewed Paper + Waveform) -->
+      <article
+        id={stego.slug}
+        class="group flex scroll-mt-20 flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 transition-colors hover:border-black/[0.12] sm:p-7"
+      >
+        <div class="flex flex-1 flex-col">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
+            <span class="font-medium">{ui.sections.engineeringCategory}</span>
+            {stego[locale].badge && (
+              <span class="rounded-full border border-border-subtle bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">
+                {stego[locale].badge}
+              </span>
+            )}
+          </div>
+
+          <h2 class="mt-3 text-xl font-semibold tracking-[-0.025em] text-ink-primary sm:text-[23px]">
+            <a
+              href={stego.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:underline decoration-1 underline-offset-4"
+            >
+              {stego[locale].title}
+            </a>
+          </h2>
+
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            {copy.stegoLead}
+          </p>
+
+          <!-- Scholarly Paper Excerpt + Cobalt Acoustic Waveform -->
+          {stego.paper && (
+            <div class="mt-5 flex flex-1 flex-col justify-between rounded-2xl border border-border-subtle bg-white p-4 sm:p-5">
+              <div>
+                <div class="flex items-start justify-between gap-4">
+                  <div class="min-w-0">
+                    <p lang="en" class="text-xs font-semibold text-ink-secondary">
+                      {stego.paper.journal} · {stego.paper.year}
+                    </p>
+                    <p lang="en" class="mt-1.5 text-[15px] font-semibold leading-snug text-ink-primary sm:text-base">
+                      {stego.paper.title}
+                    </p>
+                    <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+                      {stego.paper.authors} — {stego.paper.volumeIssuePages}
+                    </p>
+                  </div>
+
+                  <!-- Compact Cobalt Waveform Accent -->
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 124 72"
+                    fill="none"
+                    class="hidden h-[66px] w-[114px] shrink-0 sm:block"
+                  >
+                    <defs>
+                      <linearGradient id="proj-stego-wave" x1="0" y1="36" x2="124" y2="36" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.65" />
+                        <stop offset="50%" stop-color="#2563eb" stop-opacity="1" />
+                        <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.65" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="2" y1="36" x2="122" y2="36" stroke="#dbe7fb" stroke-width="1" />
+                    <g fill="url(#proj-stego-wave)">
+                      {miniWaveBars.map((h, i) => (
+                        <rect x={4 + i * 5} y={36 - h} width="2.4" height={h * 2} rx="1.2" />
+                      ))}
+                    </g>
+                  </svg>
+                </div>
+
+                <p class="mt-3.5 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
+                  {copy.stegoAbstract}
+                </p>
+              </div>
+
+              <!-- Real Factual Metrics -->
+              <div class="mt-4 flex flex-wrap gap-1.5 border-t border-border-subtle/80 pt-3.5">
+                {copy.stegoMetrics.map((metric) => (
+                  <span class="rounded-md bg-surface-google px-2.5 py-1 text-xs font-medium text-ink-secondary ring-1 ring-border-subtle">
+                    {metric}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-black/[0.06] pt-4 text-sm">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            {stego.paper && (
+              <a
+                href={stego.paper.doiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 font-medium text-accent-link transition-opacity hover:opacity-80"
+              >
+                <span>{copy.readPaper}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            <span aria-hidden="true" class="h-3.5 w-px bg-black/12"></span>
+            <a
+              href={stego.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-medium text-ink-primary transition-colors hover:text-accent-link"
+            >
+              <span>{copy.inspectCode}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          {stego.paper && (
+            <span class="text-xs font-medium text-ink-secondary/80">
+              DOI {stego.paper.doi}
+            </span>
+          )}
+        </div>
+      </article>
+
+      <!-- Right: sqlSchema (Real Dark Star-Map UI Preview) -->
+      <article
+        id={sqlSchema.slug}
+        class="group flex scroll-mt-20 flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 transition-colors hover:border-black/[0.12] sm:p-7"
+      >
+        <div>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-ink-secondary">
+            <span class="font-medium">{ui.sections.engineeringCategory}</span>
+            {sqlSchema[locale].badge && (
+              <span class="rounded-full border border-border-subtle bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">
+                {sqlSchema[locale].badge}
+              </span>
+            )}
+          </div>
+
+          <h2 class="mt-3 text-xl font-semibold tracking-[-0.025em] text-ink-primary sm:text-[23px]">
+            <a
+              href={sqlSchema.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:underline decoration-1 underline-offset-4"
+            >
+              {sqlSchema[locale].title}
+            </a>
+          </h2>
+
+          <p class="mt-2 text-sm leading-relaxed text-ink-secondary">
+            {copy.sqlLead}
+          </p>
+
+          <!-- Real In-Browser Star-Map Screenshot -->
+          {sqlSchema[locale].previewImage && (
+            <a
+              href={sqlSchema.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${sqlSchema[locale].title} — ${copy.inspectCode}`}
+              class="mt-5 block overflow-hidden rounded-2xl border border-black/10 bg-[#0d1117] shadow-[0_18px_36px_-22px_rgba(13,17,23,0.45)]"
+            >
+              <img
+                src={sqlSchema[locale].previewImage}
+                alt={sqlSchema[locale].previewAlt ?? sqlSchema[locale].title}
+                width="1440"
+                height="900"
+                loading="eager"
+                decoding="async"
+                class="aspect-16/10 w-full object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+              />
+            </a>
+          )}
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-black/[0.06] pt-4 text-sm">
+          <a
+            href={sqlSchema.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full bg-ink-primary px-4 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-85 sm:text-[13px]"
+          >
+            <span>{copy.inspectCode}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <span class="text-xs font-medium text-ink-secondary/85">
+            {copy.sqlMeta}
+          </span>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- AI Research & Engineering (2 projects) -->
-  <section class="mx-auto max-w-6xl px-5 py-10 sm:px-6 lg:px-8">
-    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary">
+  <!-- AI Engineering Section: 2 Calm Side-by-Side Technical Cards -->
+  <section class="mx-auto max-w-6xl px-5 pt-8 pb-0 sm:px-6 sm:pt-10 lg:px-8">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-[22px]">
       {ui.sections.aiCategory}
     </h2>
-    <div class="mt-6 space-y-6">
-      {aiProjects.map(({ data: project }) => (
-        <ProjectShowcaseCard project={project} locale={locale} variant="card" />
-      ))}
+
+    <div class="mt-4 grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+      {aiProjects.map((project) => {
+        const loc = project[locale];
+        const summary = copy.aiSummaries[project.slug] ?? loc.summary;
+        const ctaLabel = copy.aiCta[project.slug] ?? copy.inspectCode;
+
+        return (
+          <article
+            id={project.slug}
+            class="group flex scroll-mt-20 flex-col justify-between rounded-3xl border border-border-subtle bg-white p-6 transition-all duration-200 hover:border-black/[0.14] hover:shadow-[0_14px_34px_-18px_rgba(0,0,0,0.08)] sm:p-7"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-lg font-semibold tracking-[-0.02em] text-ink-primary sm:text-[20px]">
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:underline decoration-1 underline-offset-4"
+                  >
+                    {loc.title}
+                  </a>
+                </h3>
+                {loc.badge && (
+                  <span class="rounded-full border border-border-subtle bg-surface-google px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">
+                    {loc.badge}
+                  </span>
+                )}
+              </div>
+
+              <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">
+                {summary}
+              </p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle/80 pt-4">
+              <div class="flex flex-wrap gap-1.5">
+                {project.tags.slice(0, 4).map((tag) => (
+                  <span class="rounded-md bg-surface-google px-2 py-0.5 text-[11px] font-medium text-ink-secondary ring-1 ring-border-subtle">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-accent-link transition-opacity hover:opacity-80"
+              >
+                <span>{ctaLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        );
+      })}
     </div>
 
-    <div class="mt-12 rounded-2xl border border-border-subtle bg-surface-google p-6 sm:flex sm:items-center sm:justify-between">
-      <p class="text-sm text-ink-secondary">
-        {locale === 'tr'
-          ? 'Diğer açık kaynak çalışmalarımı ve katkı geçmişimi GitHub profilimde inceleyebilirsiniz.'
-          : 'Explore additional open-source repositories and commit history on GitHub.'}
+    <!-- Quiet GitHub Footer Strip -->
+    <div class="mt-6 flex flex-col gap-2.5 border-t border-border-subtle/75 pt-5 text-sm sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs text-ink-secondary sm:text-sm">
+        {copy.githubNote}
       </p>
       <a
         href={SITE_OWNER.links.github}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-3 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border-subtle bg-white px-4 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-apple sm:mt-0"
+        class="inline-flex shrink-0 items-center gap-1 font-medium text-accent-link transition-opacity hover:opacity-80"
       >
         <span>{ui.actions.allProjectsOnGithub}</span>
         <span aria-hidden="true">↗</span>
