@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { Locale } from '../../data/site';
 import { UI_STRINGS, getLocalePath } from '../../data/ui';
 import AppLayout from '../../layouts/AppLayout.astro';
+import StoreBadge from '../StoreBadge.astro';
 
 interface Props {
   app: CollectionEntry<'apps'>['data'];
@@ -17,12 +18,21 @@ const { theme } = app;
 const allApps = (await getCollection('apps')).sort((a, b) => a.data.order - b.data.order);
 const otherApps = allApps.filter((entry) => entry.data.slug !== app.slug);
 
-const shots =
+const rawShots =
   localized.screenshots.length > 0
     ? localized.screenshots
     : [{ src: localized.heroImage, alt: localized.heroAlt, caption: '' }];
 
+// Use clean text-free cardImage for the lead gallery slide so headline copy never duplicates inside the frame
+const shots = rawShots.map((shot, idx) =>
+  idx === 0 ? { ...shot, src: localized.cardImage, alt: localized.cardImageAlt } : shot
+);
+
 const hasTierComparison = app.slug === 'foliopeek' || app.sourceModel === 'open-source';
+const isOpenSource = app.sourceModel === 'open-source';
+
+const networkBadge =
+  app.networkModel === 'offline' ? ui.badges.offline : ui.badges.localFirst;
 
 const networkDetail =
   app.networkModel === 'offline'
@@ -36,7 +46,7 @@ const networkDetail =
 const sourceDetail =
   locale === 'tr'
     ? app.licenseLabel
-    : app.sourceModel === 'open-source'
+    : isOpenSource
       ? 'GPL-3.0-or-later (Open Source)'
       : 'Closed Source · Open Documentation (CC BY 4.0)';
 
@@ -80,8 +90,9 @@ const copy =
         prevImage: 'Önceki ekran görüntüsü',
         nextImage: 'Sonraki ekran görüntüsü',
         thumbsLabel: 'Ekran görüntüsü önizlemeleri',
+        freeOnGithub: 'GitHub’da ücretsiz',
         howItWorksTitle: 'Nasıl Çalışır?',
-        pricingHeading: 'Fiyat ve Sürüm Özeti',
+        pricingHeading: app.slug === 'foliopeek' ? 'Ücretsiz ve Pro' : 'Microsoft Store ve GitHub',
         privacyHeading: 'Gizlilik Özeti',
         fullPrivacyLink: 'Gizlilik politikasının tamamı',
         techHeading: 'Teknik Bilgiler',
@@ -94,6 +105,7 @@ const copy =
         allAppsLink: 'Tümünü incele',
         inspectApp: 'İncele',
         fullSupportGuide: 'Tüm destek kılavuzu',
+        githubRepoLink: isOpenSource ? 'GitHub deposu' : 'GitHub belgeleri',
       }
     : {
         zoomLabel: 'Enlarge screenshot',
@@ -102,8 +114,9 @@ const copy =
         prevImage: 'Previous screenshot',
         nextImage: 'Next screenshot',
         thumbsLabel: 'Screenshot thumbnails',
+        freeOnGithub: 'Free on GitHub',
         howItWorksTitle: 'How It Works',
-        pricingHeading: 'Pricing & Editions',
+        pricingHeading: app.slug === 'foliopeek' ? 'Free and Pro' : 'Microsoft Store and GitHub',
         privacyHeading: 'Privacy at a Glance',
         fullPrivacyLink: 'Read full privacy policy',
         techHeading: 'Technical Details',
@@ -116,29 +129,86 @@ const copy =
         allAppsLink: 'Explore all',
         inspectApp: 'Explore',
         fullSupportGuide: 'Full support guide',
+        githubRepoLink: isOpenSource ? 'GitHub repository' : 'GitHub docs',
       };
 ---
 
 <AppLayout app={app} locale={locale} activeTab="overview">
-  <!-- 1. Interactive Screenshot Gallery + Native <dialog> Lightbox -->
-  <section aria-label={ui.sections.screenshotsTitle} data-app-gallery>
-    <div
-      style={`background: linear-gradient(160deg, ${theme.surfaceFrom} 0%, ${theme.surfaceTo} 100%); border-color: ${theme.borderTint};`}
-      class="relative overflow-hidden rounded-3xl border p-4 sm:p-7 lg:p-8"
-    >
-      <div
-        aria-hidden="true"
-        style={`background: radial-gradient(65% 55% at 50% 85%, ${theme.backdropTone}24 0%, transparent 75%);`}
-        class="pointer-events-none absolute inset-x-4 bottom-0 top-8"
-      ></div>
+  <!-- 1. Split Product Hero (Left Value + StoreBadge/Mascot) & Interactive Gallery (Right) -->
+  <section
+    aria-label={ui.sections.screenshotsTitle}
+    data-app-gallery
+    class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+  >
+    <!-- Left Column: Crisp Summary, StoreBadge (with Pixel Mascot Peek) & Key Facts -->
+    <div class="lg:col-span-5 lg:pt-1">
+      <h2 class="text-balance text-2xl font-semibold tracking-[-0.025em] text-ink-primary sm:text-[28px] sm:leading-[1.2]">
+        {localized.tagline}
+      </h2>
 
-      <!-- Main Stage Image Button (Opens Native Lightbox) -->
-      <div class="relative mx-auto max-w-4xl">
+      <p class="mt-3.5 text-[15px] leading-relaxed text-ink-secondary">
+        {localized.shortDescription}
+      </p>
+
+      <!-- Primary Store Download CTA (with Signature Pixel Mascot Peek) + Direct Free GitHub Option -->
+      <div class="mt-8 flex flex-wrap items-center gap-3 pt-3">
+        <StoreBadge
+          href={app.storeUrl}
+          locale={locale}
+          slug={app.slug}
+          accentColor={theme.accent}
+          showMascot={true}
+        />
+
+        {isOpenSource && (
+          <a
+            href={app.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-[48px] items-center justify-center gap-1.5 rounded-[14px] border border-border-subtle bg-white px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-apple"
+          >
+            <span>{copy.freeOnGithub}</span>
+            <span aria-hidden="true" class="text-xs text-ink-secondary">↗</span>
+          </a>
+        )}
+      </div>
+
+      <!-- Compact Fact Strip -->
+      <div class="mt-5 space-y-1.5 text-xs text-ink-secondary sm:text-[13px]">
+        <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="font-semibold text-ink-primary">{localized.priceBadge}</span>
+          <span aria-hidden="true" class="opacity-45">·</span>
+          <span>{networkBadge}</span>
+        </p>
+        <p class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span>Windows 10 &amp; 11</span>
+          <span aria-hidden="true" class="opacity-45">·</span>
+          <span>v{app.version} ({app.releaseDate})</span>
+        </p>
+      </div>
+
+      <p class="mt-5 border-t border-border-subtle pt-4 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
+        {localized.description}
+      </p>
+    </div>
+
+    <!-- Right Column: Interactive Screenshot Gallery + Native <dialog> Lightbox -->
+    <div class="lg:col-span-7">
+      <div
+        style={`background: linear-gradient(160deg, ${theme.surfaceFrom} 0%, ${theme.surfaceTo} 100%); border-color: ${theme.borderTint};`}
+        class="relative overflow-hidden rounded-3xl border p-3.5 sm:p-5"
+      >
+        <div
+          aria-hidden="true"
+          style={`background: radial-gradient(65% 55% at 50% 85%, ${theme.backdropTone}22 0%, transparent 75%);`}
+          class="pointer-events-none absolute inset-x-3 bottom-0 top-6"
+        ></div>
+
         <button
           type="button"
           data-gallery-zoom
           aria-label={`${app.name} — ${copy.zoomLabel}`}
-          style={`background-color: ${theme.backdropTone}; box-shadow: 0 28px 54px -22px ${theme.shadowTint}, 0 8px 18px -6px rgba(0, 0, 0, 0.14);`}
+          style={`background-color: ${theme.backdropTone}; box-shadow: 0 22px 44px -20px ${theme.shadowTint}, 0 6px 14px -6px rgba(0, 0, 0, 0.14);`}
           class="group relative block w-full cursor-zoom-in overflow-hidden rounded-2xl p-[1.5px] text-left ring-1 ring-black/10 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <div class="relative overflow-hidden rounded-[14.5px]">
@@ -157,7 +227,7 @@ const copy =
               aria-hidden="true"
               class="pointer-events-none absolute inset-0 rounded-[14.5px] ring-1 ring-inset ring-white/12"
             ></div>
-            <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition-opacity sm:opacity-85 sm:group-hover:opacity-100">
+            <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-black/72 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm transition-opacity sm:opacity-85 sm:group-hover:opacity-100">
               <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="11" cy="11" r="7" />
                 <path d="m21 21-4.3-4.3" />
@@ -171,7 +241,7 @@ const copy =
 
         <!-- Active Caption + Counter -->
         {(shots[0].caption || shots.length > 1) && (
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-ink-secondary sm:text-sm">
+          <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-ink-secondary">
             <p data-gallery-caption class="min-w-0 flex-1 leading-relaxed">
               {shots[0].caption ?? ''}
             </p>
@@ -183,14 +253,18 @@ const copy =
           </div>
         )}
 
-        <!-- Clickable Thumbnail Strip (Hidden automatically when only 1 screenshot exists) -->
+        <!-- Clickable Thumbnail Strip -->
         {shots.length > 1 && (
           <div
             role="group"
             aria-label={copy.thumbsLabel}
             class:list={[
-              'mt-4 flex gap-2.5 overflow-x-auto p-1 [scrollbar-width:none] sm:grid [&::-webkit-scrollbar]:hidden',
-              shots.length <= 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-4 md:grid-cols-6',
+              'mt-3 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] sm:grid [&::-webkit-scrollbar]:hidden',
+              shots.length <= 4
+                ? 'sm:grid-cols-4'
+                : shots.length === 7
+                  ? 'sm:grid-cols-7'
+                  : 'sm:grid-cols-6',
             ]}
           >
             {shots.map((shot, idx) => (
@@ -204,7 +278,7 @@ const copy =
                 aria-label={shot.caption || shot.alt}
                 style={`--thumb-ring: ${theme.accent};`}
                 class:list={[
-                  'w-28 shrink-0 cursor-pointer overflow-hidden rounded-xl border bg-white/80 p-1 transition-all sm:w-auto',
+                  'w-24 shrink-0 cursor-pointer overflow-hidden rounded-xl border bg-white/85 p-0.5 transition-all sm:w-auto',
                   idx === 0
                     ? 'border-transparent ring-2 ring-[var(--thumb-ring)] opacity-100'
                     : 'border-black/10 opacity-70 hover:opacity-100',
@@ -218,20 +292,20 @@ const copy =
                   loading="lazy"
                   decoding="async"
                   aria-hidden="true"
-                  class="aspect-video w-full rounded-lg object-cover"
+                  class="aspect-video w-full rounded-[9px] object-cover"
                 />
               </button>
             ))}
           </div>
         )}
       </div>
-    </div>
 
-    {localized.mediaCredit && (
-      <p class="mt-3 text-xs leading-relaxed text-ink-secondary">
-        {localized.mediaCredit}
-      </p>
-    )}
+      {localized.mediaCredit && (
+        <p class="mt-2.5 text-xs leading-relaxed text-ink-secondary">
+          {localized.mediaCredit}
+        </p>
+      )}
+    </div>
 
     <!-- Native <dialog> Lightbox -->
     <dialog
@@ -302,24 +376,123 @@ const copy =
     </dialog>
   </section>
 
-  <!-- 2. Editorial Summary -->
-  <section class="mt-12 max-w-[68ch]">
-    <p class="text-base leading-relaxed text-ink-primary sm:text-lg sm:leading-relaxed">
-      {localized.description}
-    </p>
-    <p class="mt-3.5 text-[15px] leading-relaxed text-ink-secondary">
-      {localized.shortDescription}
-    </p>
+  <!-- 2. Immediate Pricing / Editions Comparison (or TablePeek 3-Step Flow) Right Under Hero -->
+  <section class="mt-12 border-t border-border-subtle pt-10">
+    {hasTierComparison ? (
+      <div>
+        <div class="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between">
+          <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
+            {copy.pricingHeading}
+          </h2>
+          <p class="max-w-xl text-xs leading-relaxed text-ink-secondary sm:text-right sm:text-sm">
+            {localized.pricingSummary}
+          </p>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {localized.pricingTiers.map((tier, tIdx) => {
+            const isHighlighted = app.slug === 'foliopeek' ? tIdx === 1 : tIdx === 0;
+            return (
+              <div
+                style={
+                  isHighlighted
+                    ? `background: linear-gradient(155deg, ${theme.surfaceFrom} 0%, ${theme.surfaceTo} 100%); border-color: ${theme.borderTint};`
+                    : undefined
+                }
+                class:list={[
+                  'flex flex-col justify-between rounded-2xl border p-5 sm:p-6',
+                  !isHighlighted && 'border-border-subtle bg-surface-google',
+                ]}
+              >
+                <div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="text-base font-semibold text-ink-primary">{tier.label}</h3>
+                    <span
+                      style={
+                        isHighlighted
+                          ? `background-color: ${theme.badgeBg}; color: ${theme.badgeText};`
+                          : undefined
+                      }
+                      class:list={[
+                        'rounded-full px-3 py-0.5 text-xs font-semibold',
+                        !isHighlighted && 'bg-white text-ink-primary ring-1 ring-border-subtle',
+                      ]}
+                    >
+                      {tier.price}
+                    </span>
+                  </div>
+                  {tier.note && (
+                    <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">{tier.note}</p>
+                  )}
+                </div>
+
+                {isOpenSource && tIdx === 1 && (
+                  <div class="mt-4">
+                    <a
+                      href={app.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-accent-link hover:underline sm:text-sm"
+                    >
+                      <span>{copy.freeOnGithub}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ) : (
+      <div>
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
+              {copy.howItWorksTitle}
+            </h2>
+            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-secondary">
+              {localized.pricingSummary}
+            </p>
+          </div>
+          <span
+            style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText};`}
+            class="inline-flex w-fit shrink-0 rounded-full px-3 py-1 text-xs font-semibold"
+          >
+            {localized.priceBadge}
+          </span>
+        </div>
+
+        <ol class="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+          {tablePeekSteps.map((step, sIdx) => (
+            <li class="rounded-2xl border border-border-subtle bg-surface-google p-5">
+              <span
+                style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText};`}
+                class="inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold"
+              >
+                {sIdx + 1}
+              </span>
+              <h3 class="mt-3.5 text-sm font-semibold text-ink-primary sm:text-[15px]">
+                {step.title}
+              </h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+                {step.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )}
   </section>
 
-  <!-- 3. Key Features (2-Column Readable Grid) -->
-  <section class="mt-14 border-t border-border-subtle pt-12">
-    <h2 class="text-2xl font-semibold tracking-[-0.02em] text-ink-primary">
+  <!-- 3. Key Features (Open, Clean, Scannable 2-Column Checklist) -->
+  <section class="mt-12 border-t border-border-subtle pt-10">
+    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
       {ui.sections.featuresTitle}
     </h2>
-    <ul class="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+    <ul class="mt-5 grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2">
       {localized.features.map((feat) => (
-        <li class="flex gap-3 rounded-2xl border border-border-subtle bg-white p-4 text-sm leading-relaxed text-ink-secondary">
+        <li class="flex gap-3 text-sm leading-relaxed text-ink-secondary">
           <svg
             aria-hidden="true"
             width="16"
@@ -341,90 +514,15 @@ const copy =
     </ul>
   </section>
 
-  <!-- 4. Pricing / Editions Summary (Multi-Tier Apps) OR How It Works (Single-Tier App: TablePeek) -->
-  <section class="mt-14 border-t border-border-subtle pt-12">
-    {hasTierComparison ? (
-      <div class="rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-8">
-        <div class="max-w-2xl">
-          <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
-            {copy.pricingHeading}
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
-            {localized.pricingSummary}
-          </p>
-        </div>
-
-        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {localized.pricingTiers.map((tier) => (
-            <div class="flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-5 sm:p-6">
-              <div>
-                <div class="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 class="text-base font-semibold text-ink-primary">{tier.label}</h3>
-                  <span
-                    style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText};`}
-                    class="rounded-full px-3 py-0.5 text-xs font-semibold"
-                  >
-                    {tier.price}
-                  </span>
-                </div>
-                {tier.note && (
-                  <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">{tier.note}</p>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    ) : (
-      <div class="rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-8">
-        <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
-              {copy.howItWorksTitle}
-            </h2>
-            <p class="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-secondary">
-              {localized.pricingSummary}
-            </p>
-          </div>
-          <span
-            style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText};`}
-            class="inline-flex w-fit shrink-0 rounded-full px-3 py-1 text-xs font-semibold"
-          >
-            {localized.priceBadge}
-          </span>
-        </div>
-
-        <ol class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {tablePeekSteps.map((step, sIdx) => (
-            <li class="rounded-2xl border border-border-subtle bg-white p-5">
-              <span
-                style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText};`}
-                class="inline-flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold"
-              >
-                {sIdx + 1}
-              </span>
-              <h3 class="mt-3.5 text-sm font-semibold text-ink-primary sm:text-[15px]">
-                {step.title}
-              </h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
-                {step.body}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    )}
-  </section>
-
-  <!-- 5. Privacy Summary + Technical Details (Balanced Equal-Height 2 Columns) -->
-  <section class="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2">
+  <!-- 4. Privacy at a Glance + Technical Details (Equal-Height 2 Columns) -->
+  <section class="mt-12 grid grid-cols-1 gap-6 border-t border-border-subtle pt-10 lg:grid-cols-2">
     <!-- Left Card: Privacy at a Glance -->
-    <div class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-8">
+    <div class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-7">
       <div>
         <h2 class="text-lg font-semibold tracking-[-0.015em] text-ink-primary">
           {copy.privacyHeading}
         </h2>
-        <ul class="mt-5 space-y-3 rounded-2xl border border-border-subtle bg-white p-5 text-sm leading-relaxed text-ink-secondary">
+        <ul class="mt-4 space-y-2.5 rounded-2xl border border-border-subtle bg-white p-5 text-sm leading-relaxed text-ink-secondary">
           {localized.privacyHighlights.map((item) => (
             <li class="flex gap-2.5">
               <span
@@ -438,7 +536,7 @@ const copy =
         </ul>
       </div>
 
-      <div class="mt-6 pt-1">
+      <div class="mt-5 pt-1">
         <a
           href={getLocalePath(locale, `/apps/${app.slug}/privacy/`)}
           style={`color: ${theme.accent};`}
@@ -450,31 +548,31 @@ const copy =
       </div>
     </div>
 
-    <!-- Right Card: Technical Details (Houses Source/License, Platform, Version, Network) -->
-    <div class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-8">
+    <!-- Right Card: Technical Details -->
+    <div class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-7">
       <div>
         <h2 class="text-lg font-semibold tracking-[-0.015em] text-ink-primary">
           {copy.techHeading}
         </h2>
-        <dl class="mt-5 divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-white px-5 text-sm">
-          <div class="py-3">
+        <dl class="mt-4 divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-white px-5 text-sm">
+          <div class="py-2.5">
             <dt class="text-xs font-medium text-ink-secondary">{copy.platformLabel}</dt>
             <dd class="mt-0.5 font-medium text-ink-primary">{localized.requirements[0]}</dd>
           </div>
-          <div class="py-3">
+          <div class="py-2.5">
             <dt class="text-xs font-medium text-ink-secondary">{copy.versionLabel}</dt>
             <dd class="mt-0.5 font-medium text-ink-primary">v{app.version} · {app.releaseDate}</dd>
           </div>
-          <div class="py-3">
+          <div class="py-2.5">
             <dt class="text-xs font-medium text-ink-secondary">{copy.networkLabel}</dt>
             <dd class="mt-0.5 font-medium text-ink-primary">{networkDetail}</dd>
           </div>
-          <div class="py-3">
+          <div class="py-2.5">
             <dt class="text-xs font-medium text-ink-secondary">{copy.sourceLabel}</dt>
             <dd class="mt-0.5 font-medium text-ink-primary">{sourceDetail}</dd>
           </div>
           {localized.requirements.length > 1 && (
-            <div class="py-3">
+            <div class="py-2.5">
               <dt class="text-xs font-medium text-ink-secondary">{copy.requirementsLabel}</dt>
               <dd class="mt-0.5 text-xs leading-relaxed text-ink-secondary">
                 {localized.requirements.slice(1).join(' · ')}
@@ -484,7 +582,7 @@ const copy =
         </dl>
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center gap-3 pt-1 text-sm">
+      <div class="mt-5 flex flex-wrap items-center gap-3 pt-1 text-sm">
         <a
           href={getLocalePath(locale, `/apps/${app.slug}/changelog/`)}
           class="font-medium text-accent-link hover:underline"
@@ -493,19 +591,21 @@ const copy =
         </a>
         <span aria-hidden="true" class="text-border-subtle">·</span>
         <a
-          href={getLocalePath(locale, `/apps/${app.slug}/support/`)}
+          href={app.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           class="text-ink-secondary transition-colors hover:text-ink-primary"
         >
-          {ui.appTabs.support} →
+          {copy.githubRepoLink} ↗
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 6. Zero-JS FAQ Accordion -->
-  <section class="mt-14 border-t border-border-subtle pt-12">
+  <!-- 5. Zero-JS FAQ Accordion -->
+  <section class="mt-12 border-t border-border-subtle pt-10">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 class="text-2xl font-semibold tracking-[-0.02em] text-ink-primary">
+      <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
         {ui.sections.faqTitle}
       </h2>
       <a
@@ -516,7 +616,7 @@ const copy =
       </a>
     </div>
 
-    <div class="mt-6 max-w-3xl divide-y divide-border-subtle rounded-3xl border border-border-subtle bg-white">
+    <div class="mt-5 max-w-3xl divide-y divide-border-subtle rounded-3xl border border-border-subtle bg-white">
       {localized.faqs.map((faq) => (
         <details class="group p-5 sm:px-6">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink-primary sm:text-[15px] [&::-webkit-details-marker]:hidden">
@@ -536,9 +636,9 @@ const copy =
     </div>
   </section>
 
-  <!-- 7. Cross-Discovery Strip: Other Windows Applications (Dynamic for 5+ Apps) -->
+  <!-- 6. Cross-Discovery Strip: Other Windows Applications -->
   {otherApps.length > 0 && (
-    <section class="mt-14 border-t border-border-subtle pt-12">
+    <section class="mt-12 border-t border-border-subtle pt-10">
       <div class="flex flex-wrap items-baseline justify-between gap-2">
         <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
           {copy.otherAppsTitle}
@@ -551,7 +651,7 @@ const copy =
         </a>
       </div>
 
-      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {otherApps.map(({ data: other }) => {
           const oLoc = other[locale];
           const oTheme = other.theme;

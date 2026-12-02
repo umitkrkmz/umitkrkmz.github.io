@@ -107,6 +107,29 @@
   display: block;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.doc-prose :where(thead th):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  background-color: var(--color-surface-google);
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-ink-primary);
+}
+
+.doc-prose :where(thead th:first-child):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  min-width: 9.5rem;
+}
+
+.doc-prose :where(tbody td):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: 0.65rem 0.85rem;
+  vertical-align: top;
 }
 
 /* Spotlight autoplay progress hairline animation */
