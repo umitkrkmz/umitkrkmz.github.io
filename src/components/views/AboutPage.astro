@@ -369,18 +369,16 @@ const description = copy.intro;
             const isMobile = link.getAttribute('data-nav-scope') === 'mobile';
             if (isActive) {
               link.setAttribute('aria-current', 'page');
-              link.classList.remove('text-ink-secondary', 'hover:text-ink-primary');
-              link.classList.add('font-medium', 'text-ink-primary');
+              link.classList.remove('border-transparent', 'text-ink-secondary', 'hover:text-ink-primary');
+              link.classList.add('border-accent', 'font-semibold', 'text-ink-primary');
               if (isMobile) {
                 link.classList.remove('hover:bg-surface-apple');
-                link.classList.add('bg-surface-apple');
               }
             } else {
               link.removeAttribute('aria-current');
-              link.classList.remove('font-medium', 'text-ink-primary');
-              link.classList.add('text-ink-secondary', 'hover:text-ink-primary');
+              link.classList.remove('border-accent', 'font-semibold', 'text-ink-primary');
+              link.classList.add('border-transparent', 'text-ink-secondary', 'hover:text-ink-primary');
               if (isMobile) {
-                link.classList.remove('bg-surface-apple');
                 link.classList.add('hover:bg-surface-apple');
               }
             }
