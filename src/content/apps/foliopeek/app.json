@@ -2,8 +2,8 @@
   "slug": "foliopeek",
   "name": "FolioPeek",
   "order": 1,
-  "version": "1.2.1",
-  "releaseDate": "2026-12-01",
+  "version": "1.3.0",
+  "releaseDate": "2026-12-03",
   "storeId": "9N345C2XQVXB",
   "storeUrl": "https://apps.microsoft.com/detail/9N345C2XQVXB",
   "githubUrl": "https://github.com/umitkrkmz/FolioPeek",
@@ -48,7 +48,7 @@
       "Türkçe ve İngilizce arayüz · Açık ve koyu tema"
     ],
     "features": [
-      "Sekmeli hızlı okuma, içindekiler, Ctrl + F arama; Özgün, Koyu ve Sepya okuma modları",
+      "Sekmeli hızlı okuma, içindekiler, Özgün, Koyu ve Sepya okuma modları; Ctrl + F ile tek belgede veya açık olan tüm PDF’lerde arama",
       "Vurgulama, serbest çizim ve gerçek PDF metin notları; renk kapsülü sayfanın hemen üstünde",
       "Form doldurma; çizilen, yazılan veya görselden eklenen imza ve bugünün tarihi",
       "Görsel birleştirme tuvali: PDF destelerini satırlara dizin, sayfaları sürükleyin, Çıktı sırası panelinden dosyaları bulup taşıyın ve sırayı kablolarla kurun",
@@ -150,7 +150,7 @@
       "English and Turkish interface · Light and dark themes"
     ],
     "features": [
-      "Fast tabbed reading, bookmarks, Ctrl + F search; Original, Dark, and Sepia reading modes",
+      "Fast tabbed reading, bookmarks, and Original, Dark, and Sepia reading modes; press Ctrl + F to search one document or all open PDFs",
       "Highlights, freehand ink, and standard PDF text notes with a floating colour pill above the page",
       "Form filling plus drawn, typed, or image-based signatures and quick date stamps",
       "Visual merge board: arrange PDF decks in rows, drag pages between them, search and reorder files from the Output order panel, and wire the order with cables",

@@ -4,8 +4,13 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-12-01"
+lastUpdated: "2026-12-03"
 ---
+
+## v1.3.0 — 2026-12-03
+
+* **Açık PDF’lerde arama:** `Ctrl + F` veya büyüteçle aramayı açın; **Bu belge** ve **Açık olan tüm belgeler** seçenekleri arasında geçiş yapın. Sonuçlarda dosya adı, sayfa numarası ve kısa bir metin parçası görünür; bir sonucu seçtiğinizde ilgili sekmeye ve sayfaya gidilir.
+* **Bağlantı onay penceresi:** Web bağlantılarında hedef alan adı kalın, tam adres kopyalanabilir olarak gösterilir; e-posta bağlantılarında varsayılan e-posta uygulamasında yeni bir ileti açılacağı belirtilir. Pencere açık ve koyu temaya uyar, varsayılan seçim **Vazgeç** olur.
 
 ## v1.2.1 — 2026-12-01
 

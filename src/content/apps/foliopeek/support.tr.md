@@ -4,7 +4,7 @@ docType: support
 lang: tr
 title: FolioPeek — Destek ve Kullanım Kılavuzu
 description: FolioPeek iletişim kanalları, temel kullanım adımları, Notlarım, canlı önizlemeli yazdırma, Pro araçları ve klavye kısayolları.
-lastUpdated: "2026-12-01"
+lastUpdated: "2026-12-03"
 ---
 
 ## Bize ulaşın
@@ -24,6 +24,8 @@ Yazarken şunları eklemeniz çözümü hızlandırır: Windows sürümünüz, F
 * **PDF açma:** *Dosya → PDF aç…* (`Ctrl + O`), giriş ekranındaki **PDF aç** düğmesi ya da sürükle-bırak. Her belge kendi sekmesinde açılır (`Ctrl + W` kapatır).
 * **Kaydetme:** `Ctrl + S` aynı dosyaya, `Ctrl + Shift + S` yeni bir dosyaya kaydeder. Kaydedilmemiş değişiklik varken sekme adının başında `*` görünür.
 * **Okuma modları:** Durum çubuğundan veya *Görünüm → Okuma modu* menüsünden **Özgün**, **Koyu** ve **Sepya** arasında geçiş yapabilirsiniz; belge dosyasına yazılmaz.
+* **Arama:** `Ctrl + F` tuşuna basın veya büyütece tıklayın. Varsayılan kapsam **Bu belge**’dir; **Açık olan tüm belgeler** seçeneği sonuçları dosya adı ve sayfa numarasıyla listeler ve sonucu seçince ilgili sekmeye ve sayfaya gider (`F3` sonraki, `Shift + F3` önceki eşleşme, `Esc` kapatır).
+* **PDF bağlantıları:** Onay penceresinde web bağlantısının alan adı ve kopyalanabilir tam adresi, basit e-posta bağlantılarında ise alıcı gösterilir; **Tarayıcıda aç** veya **E-posta uygulamasını aç** ile devam edebilirsiniz. Onay ayarını *Ayarlar → Okuma → Web bağlantılarını açmadan önce sor* bölümünden yönetebilirsiniz.
 * **Web’de arama:** Seçili metne sağ tıklayıp *Bing ile ara: "…"* seçeneğini kullanabilirsiniz; arama motoru *Ayarlar → Okuma → Web’de arama* bölümünden seçilir (Bing, Google, DuckDuckGo; en fazla ilk 200 karakter). Arama varsayılan tarayıcınızda açılır, FolioPeek yine internete bağlanmaz.
 
 ## Notlar, Notlarım, imza ve Pro

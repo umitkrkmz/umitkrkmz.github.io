@@ -4,8 +4,13 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-12-01"
+lastUpdated: "2026-12-03"
 ---
+
+## v1.3.0 — 2026-12-03
+
+* **Search across open PDFs:** Press `Ctrl + F` or click the magnifier to open Find, and switch between **This document** and **All open documents**. Each result shows the file name, page number, and a short excerpt; selecting a result jumps directly to its tab and page.
+* **Link confirmation dialog:** Web links display the destination domain in bold above the full, copyable address, while email prompts explain that a new message will open in your default email app. The dialog follows the light or dark theme and defaults to **Cancel**.
 
 ## v1.2.1 — 2026-12-01
 

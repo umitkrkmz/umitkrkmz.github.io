@@ -4,7 +4,7 @@ docType: support
 lang: en
 title: FolioPeek — Support & User Guide
 description: Contact channels, getting started, My notes, live-preview printing, Pro features, and keyboard shortcuts for FolioPeek.
-lastUpdated: "2026-12-01"
+lastUpdated: "2026-12-03"
 ---
 
 ## Contact
@@ -24,6 +24,8 @@ When writing, it helps to include your Windows version, FolioPeek version (*Sett
 * **Opening PDFs:** Use *File → Open PDF…* (`Ctrl + O`), the **Open PDF** button on the home screen, or drag and drop onto the window. Each document opens in its own tab (`Ctrl + W` closes it).
 * **Saving:** `Ctrl + S` saves to the same file, `Ctrl + Shift + S` saves a new copy. A `*` prefix on the tab title marks unsaved changes.
 * **Reading modes:** Switch between **Original**, **Dark**, and **Sepia** from the status bar or *View → Reading mode*. The mode affects screen display only.
+* **Searching:** Press `Ctrl + F` or click the magnifier. **This document** is the default scope; choose **All open documents** to list results with file names and page numbers and jump straight to the matching tab and page (`F3` next match, `Shift + F3` previous match, `Esc` closes Find).
+* **Links in PDFs:** The confirmation dialog shows the domain and full copyable address for web links, and the recipient for simple email links; continue with **Open in browser** or **Open email app**. Configure the prompt under *Settings → Reading → Ask before opening web links*.
 * **Searching the web:** Right-click selected text → *Search Bing for "…"* (pick Bing, Google, or DuckDuckGo under *Settings → Reading → Web search*; up to the first 200 characters). The search opens in your default browser; FolioPeek itself still never goes online.
 
 ## Notes, My notes, signing, and Pro
