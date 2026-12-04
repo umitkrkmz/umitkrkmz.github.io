@@ -4,7 +4,7 @@ docType: support
 lang: en
 title: FolioPeek — Support & User Guide
 description: Contact channels, getting started, My notes, live-preview printing, Pro features, and keyboard shortcuts for FolioPeek.
-lastUpdated: "2026-12-03"
+lastUpdated: "2026-12-04"
 ---
 
 ## Contact
@@ -24,13 +24,14 @@ When writing, it helps to include your Windows version, FolioPeek version (*Sett
 * **Opening PDFs:** Use *File → Open PDF…* (`Ctrl + O`), the **Open PDF** button on the home screen, or drag and drop onto the window. Each document opens in its own tab (`Ctrl + W` closes it).
 * **Saving:** `Ctrl + S` saves to the same file, `Ctrl + Shift + S` saves a new copy. A `*` prefix on the tab title marks unsaved changes.
 * **Reading modes:** Switch between **Original**, **Dark**, and **Sepia** from the status bar or *View → Reading mode*. The mode affects screen display only.
-* **Searching:** Press `Ctrl + F` or click the magnifier. **This document** is the default scope; choose **All open documents** to list results with file names and page numbers and jump straight to the matching tab and page (`F3` next match, `Shift + F3` previous match, `Esc` closes Find).
+* **Page layout:** Enable facing pages via *View → Page layout → Two pages side by side*, and use **Show cover page alone** to give the first page its own row. **Adjust pages per row automatically** adapts how many pages fit to zoom and window width while keeping the page you are reading in view.
+* **Searching & match navigation:** Press `Ctrl + F` or click the magnifier. With two or more PDFs open, choose **This document** (default) or **All open documents** to list results with file names and page numbers (if only one PDF remains, your query carries over). Jump to matching text with the arrows in Find, the result list, Down / Up arrows while the find box has focus, or `F3` / `Shift + F3` (`Esc` closes Find).
 * **Links in PDFs:** The confirmation dialog shows the domain and full copyable address for web links, and the recipient for simple email links; continue with **Open in browser** or **Open email app**. Configure the prompt under *Settings → Reading → Ask before opening web links*.
 * **Searching the web:** Right-click selected text → *Search Bing for "…"* (pick Bing, Google, or DuckDuckGo under *Settings → Reading → Web search*; up to the first 200 characters). The search opens in your default browser; FolioPeek itself still never goes online.
 
 ## Notes, My notes, signing, and Pro
 
-* **Notes:** Highlights, freehand ink, and text notes are saved as standard PDF annotations visible in other viewers such as Edge and Acrobat. **Right-clicking a highlight** opens a menu with *Delete highlight* and *Save to my notes*; freehand ink and text notes delete immediately on right-click (`Ctrl + Z` restores them).
+* **Notes, pen, and eraser:** The toolbar and *Tools* menu include **Highlight**, **Freehand ink**, **Eraser**, **Text note**, and **Copy region to clipboard**. With **Freehand ink**, pick a colour above the page and open **Thickness and tip** to set the slider and choose a round or flat tip. With **Eraser**, **Whole stroke** removes a stroke you touch while **Area** mode erases the region covered by your chosen eraser size—including FolioPeek ink saved and reopened later. `Ctrl + Z` undoes one erase gesture at a time, **Redo** (`Ctrl + Y`) appears in the drawing toolbar whenever an edit can be reapplied, and saving clears the edit history. Notes are saved as standard PDF annotations; **right-clicking a highlight** opens a menu with *Delete highlight* and *Save to my notes*.
 * **My notes (`Ctrl + Shift + N`):** Collects quotes from your PDFs with their file path and page number in one local notebook (adding quotes is Pro; reading, opening, deleting, and exporting saved notes are always free). Open from *Tools → My notes* or the **My notes** home card—notes are grouped by document, searchable, support personal comments, jump back and glow on the page with **Go to page**, and export to Markdown (`.md`) or TXT (`.txt`). Notes stay on this PC only and are removed if FolioPeek is uninstalled; export them to keep or move to another PC.
 * **Fill and sign:** Draw your signature, type it, or insert it from a photo/scan. *Use last signature* lives in memory only until the app exits.
 * **Merge board:** Each PDF appears as a deck; drag pages across decks and wire decks to the **Result** card to define the final order. **Tidy up** arranges decks in rows, and the **Output order** panel lets you search by file name, inspect output page ranges, and move decks to a target position (unreadable files are listed). Bookmarks, internal links, form fields, and annotations are preserved.

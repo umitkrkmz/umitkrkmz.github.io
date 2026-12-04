@@ -4,8 +4,14 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-12-03"
+lastUpdated: "2026-12-04"
 ---
+
+## v1.4.0 — 2026-12-04
+
+* **Pen and eraser:** Choose pen colour, thickness, and tip (round or flat). Erase a whole FolioPeek stroke or the region covered by the resizable area eraser; ink remains editable after saving and reopening the PDF. **Redo** appears in the drawing toolbar whenever an edit can be reapplied.
+* **Find and match navigation:** Find stays compact with one PDF and shows a scope selector when two or more are open. Use the arrows or select a result to jump directly to matching text; if only one PDF remains during an all-document search, the query carries over to that document.
+* **Side-by-side reading:** Under *View → Page layout*, enable facing pages and optionally keep the cover on its own. Automatic layout adapts pages per row to your zoom level and window width while keeping the page you are reading in view.
 
 ## v1.3.0 — 2026-12-03
 

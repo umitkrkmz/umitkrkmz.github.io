@@ -4,8 +4,14 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-12-03"
+lastUpdated: "2026-12-04"
 ---
+
+## v1.4.0 — 2026-12-04
+
+* **Kalem ve silgi:** Kalem rengini, kalınlığını ve ucunu (yuvarlak veya düz) seçebilirsiniz. Silgi, FolioPeek çizgisinin tamamını ya da ayarladığınız boyuttaki alanı siler; PDF’yi kaydedip yeniden açtığınızda da çizimleri düzenleyebilirsiniz. Geri alınmış bir işlem varken çizim çubuğunda **Yinele** görünür.
+* **Arama ve sonuçlara gitme:** Tek PDF açıkken sade arama kutusu, iki veya daha fazla PDF açıkken kapsam seçici görünür. Ok tuşlarıyla veya sonuç listesine tıklayarak eşleşen metne gidebilirsiniz; tüm belgelerde ararken tek PDF kalırsa arama metni korunur ve kalan belgede devam eder.
+* **Yan yana okuma:** *Görünüm → Sayfa düzeni* menüsünde iki sayfayı yan yana açabilir ve kapağı tek gösterebilirsiniz. Otomatik düzen, sıraya sığan sayfa sayısını yakınlaştırmaya ve pencere genişliğine göre değiştirirken okuduğunuz sayfayı görünürde tutar.
 
 ## v1.3.0 — 2026-12-03
 

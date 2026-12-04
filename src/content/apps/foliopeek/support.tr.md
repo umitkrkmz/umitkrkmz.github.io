@@ -4,7 +4,7 @@ docType: support
 lang: tr
 title: FolioPeek — Destek ve Kullanım Kılavuzu
 description: FolioPeek iletişim kanalları, temel kullanım adımları, Notlarım, canlı önizlemeli yazdırma, Pro araçları ve klavye kısayolları.
-lastUpdated: "2026-12-03"
+lastUpdated: "2026-12-04"
 ---
 
 ## Bize ulaşın
@@ -24,13 +24,14 @@ Yazarken şunları eklemeniz çözümü hızlandırır: Windows sürümünüz, F
 * **PDF açma:** *Dosya → PDF aç…* (`Ctrl + O`), giriş ekranındaki **PDF aç** düğmesi ya da sürükle-bırak. Her belge kendi sekmesinde açılır (`Ctrl + W` kapatır).
 * **Kaydetme:** `Ctrl + S` aynı dosyaya, `Ctrl + Shift + S` yeni bir dosyaya kaydeder. Kaydedilmemiş değişiklik varken sekme adının başında `*` görünür.
 * **Okuma modları:** Durum çubuğundan veya *Görünüm → Okuma modu* menüsünden **Özgün**, **Koyu** ve **Sepya** arasında geçiş yapabilirsiniz; belge dosyasına yazılmaz.
-* **Arama:** `Ctrl + F` tuşuna basın veya büyütece tıklayın. Varsayılan kapsam **Bu belge**’dir; **Açık olan tüm belgeler** seçeneği sonuçları dosya adı ve sayfa numarasıyla listeler ve sonucu seçince ilgili sekmeye ve sayfaya gider (`F3` sonraki, `Shift + F3` önceki eşleşme, `Esc` kapatır).
+* **Sayfa düzeni:** *Görünüm → Sayfa düzeni → İki sayfa yan yana* seçeneğini açabilir, **Kapağı tek göster** ile ilk sayfayı ayrı tutabilirsiniz. **Sayfa sayısını otomatik ayarla** seçeneği yakınlaştırma ve pencere genişliğine göre bir sıraya sığan sayfa sayısını değiştirirken okuduğunuz sayfayı görünürde tutar.
+* **Arama ve eşleşmeye gitme:** `Ctrl + F` tuşuna basın veya büyütece tıklayın. İki veya daha fazla PDF açıkken **Bu belge** (varsayılan) ve **Açık olan tüm belgeler** seçenekleri görünür; tüm belgelerde ararken sonuçlar dosya adı ve sayfa numarasıyla listelenir (tek PDF kalırsa arama metni korunur). Eşleşen metne gitmek için arama kutusundaki okları, sonuç listesini, arama alanındaki Aşağı / Yukarı oklarını veya `F3` / `Shift + F3` kısayollarını kullanabilirsiniz (`Esc` aramayı kapatır).
 * **PDF bağlantıları:** Onay penceresinde web bağlantısının alan adı ve kopyalanabilir tam adresi, basit e-posta bağlantılarında ise alıcı gösterilir; **Tarayıcıda aç** veya **E-posta uygulamasını aç** ile devam edebilirsiniz. Onay ayarını *Ayarlar → Okuma → Web bağlantılarını açmadan önce sor* bölümünden yönetebilirsiniz.
 * **Web’de arama:** Seçili metne sağ tıklayıp *Bing ile ara: "…"* seçeneğini kullanabilirsiniz; arama motoru *Ayarlar → Okuma → Web’de arama* bölümünden seçilir (Bing, Google, DuckDuckGo; en fazla ilk 200 karakter). Arama varsayılan tarayıcınızda açılır, FolioPeek yine internete bağlanmaz.
 
 ## Notlar, Notlarım, imza ve Pro
 
-* **Notlar:** Vurgulama, serbest çizim ve metin notları standart PDF notu olarak kaydedilir; Edge ve Acrobat gibi uygulamalarda da görünür. Bir **vurguya sağ tıklayınca** *Vurguyu sil* veya *Notlarıma kaydet* seçenekli menü açılır; serbest çizim ve metin notları sağ tıkla hemen silinir (`Ctrl + Z` geri getirir).
+* **Notlar, kalem ve silgi:** Araç çubuğunda ve *Araçlar* menüsünde **Vurgula**, **Serbest çizim**, **Silgi**, **Metin notu** ve **Bölgeyi panoya kopyala** bulunur. **Serbest çizim** aracında renk çubuğunu ve **Kalınlık ve uç** menüsünü (kaydırıcı + yuvarlak veya düz uç) kullanabilirsiniz. **Silgi** aracında **Çizginin tamamı** dokunduğunuz çizgiyi kaldırır, **Alan** modu ise ayarladığınız boyuttaki bölümü siler (FolioPeek’te kaydedip yeniden açtığınız çizgiler de düzenlenebilir). Her silme adımı `Ctrl + Z` ile geri alınır; geri alınmış işlem varken çizim çubuğunda **Yinele** (`Ctrl + Y`) görünür ve PDF kaydedildiğinde düzenleme geçmişi sıfırlanır. Notlar PDF açıklaması olarak kaydedilir; bir **vurguya sağ tıklayınca** *Vurguyu sil* veya *Notlarıma kaydet* menüsü açılır.
 * **Notlarım (`Ctrl + Shift + N`):** Belgelerden alıntıları dosya yolu ve sayfa numarasıyla tek bir yerel not defterinde toplar (alıntı eklemek Pro’dadır; kaydedilmiş notları okumak, açmak, silmek ve dışa aktarmak her zaman ücretsizdir). *Araçlar → Notlarım* veya giriş ekranındaki **Notlarım** kartından açılır; belgeye göre grupludur, her alıntıya yorum eklenebilir, **Sayfaya git** belgeyi açıp alıntıyı parlatır ve Markdown (`.md`) / metin (`.txt`) dışa aktarılır. Notlar yalnızca bu bilgisayarda tutulur ve FolioPeek kaldırılınca silinir; saklamak veya taşımak için dışa aktarın.
 * **Form ve imza:** İmzayı çizebilir, yazabilir veya görselden ekleyebilirsiniz. *Son imzayı kullan* yalnızca uygulama açıkken bellekte tutulur.
 * **Birleştirme tuvali:** Her PDF ayrı bir deste olarak görünür; sayfaları sürükleyip desteleri kablolarla **Sonuç** kartına bağlayarak sırayı belirleyebilirsiniz. **Otomatik dizilim** desteleri satırlara dizer; araç çubuğundaki **Çıktı sırası** paneliyle dosya adına göre arayabilir, çıktı sayfalarını kontrol edip desteleri hedef sıraya taşıyabilirsiniz (eklenemeyen dosyalar listelenir). İçindekiler, bağlantılar, form alanları ve notlar korunur.

@@ -4,7 +4,7 @@ docType: privacy
 lang: en
 title: FolioPeek — Privacy Policy
 description: FolioPeek runs strictly offline with no network capability, no accounts, no ads, and no telemetry.
-lastUpdated: "2026-12-01"
+lastUpdated: "2026-12-04"
 ---
 
 ## In short
@@ -16,13 +16,15 @@ lastUpdated: "2026-12-01"
 
 ## Your documents
 
-* The PDFs you open are processed only on your PC, using Windows’ own PDF and text recognition components along with the libraries inside the app. No document content ever leaves your device.
+* The PDFs you open are processed only on your PC, using Windows’ own PDF and text recognition components along with the libraries inside the app. FolioPeek does not upload your documents.
 * The open file is not changed unless you save. Files you save or export are written only where you choose. To prevent data loss, a temporary file is written first and replaces the target only after verification.
 * **Signature:** A signature you create is not stored on your PC; it is kept in memory only while the app is open (*Use last signature*) and is cleared when you close the app. Once you place it in a document and save, it becomes part of that document.
 * **Note author:** If you enter a name in Settings, it is written as the author of the notes you add and travels with the document you save. You can leave it empty.
+* **Pen strokes:** Written as editable annotations in the PDF when you save it.
 * **Document properties:** Information such as title and author is read from the document itself. Values you edit or clear with Pro are written only to the new file you save.
 * **Clipboard:** When you copy, the selected text or region goes only to the Windows clipboard.
 * **Text recognition:** Runs on your PC using the language packs installed in Windows. When you enable text recognition for image-to-PDF conversion or make a scanned PDF searchable, recognized text is added as an invisible text layer in the output file you choose. Check installed languages in FolioPeek and add missing languages in Windows Settings.
+* **Find in PDFs:** `Ctrl + F` searches the selected open PDFs on your PC. Queries and results stay in memory for the search session.
 * **Search the web:** When you right-click selected text and choose *Search Bing / Google / DuckDuckGo for…*, the start of the selection (at most 200 characters) is placed into the search URL and opened in your default browser. Your browser and chosen search engine run the search only when you click; FolioPeek itself still never goes online.
 * **My notes:** Quotes you save with *Save to my notes*, along with the file path, page number, and your comments, stay strictly on this PC. When you export them, they are written only to the file you choose.
 
@@ -30,7 +32,7 @@ lastUpdated: "2026-12-01"
 
 All of it lives in `%LOCALAPPDATA%\FolioPeek`, on this PC only:
 
-* **`settings.json` — settings:** Language, theme and accent colour, reading mode, zoom, note colours, note author name, and chosen search engine; paths of recently opened documents and timestamps; optionally last page read and open tabs; a small counter of completed jobs and whether you have been asked, so rating the app is requested at most once.
+* **`settings.json` — settings:** Stores language, theme and accent colour, reading mode, zoom, note colours, note author name, search engine preference, pen colour, thickness and tip, and eraser mode and size. It also stores recent document paths and timestamps, along with the paths of tabs open when you close the app; Settings lets you choose whether to reopen those tabs and remember the last page read. A small counter records finished jobs and whether you have already been asked to rate the app.
 * **`license.dat` — Pro license cache:** If you bought the Pro add-on, its status is encrypted with the Windows Data Protection API (DPAPI) so the app can open as Pro offline too.
 * **`notebook.json` — My notes:** The quotes you saved, your comments, and the source file path and page number. You can delete them individually in the My notes window.
 * **`error.log` — error log:** Stores technical details about unexpected errors and excludes document content. You can open the log under *Settings → General*.
@@ -43,11 +45,11 @@ The one-time **Pro** add-on is purchased entirely through the Microsoft Store. P
 
 ## Links
 
-After a few jobs finish successfully, FolioPeek may display Microsoft Store’s own rating window once; that window and any rating you submit are handled by Microsoft Store. The privacy policy and issue links in the app open in your default browser; links to Windows settings open in Windows Settings. A web link inside a PDF opens in your browser when you click it (after asking first, depending on your setting). External pages are governed by their own policies.
+After a few jobs finish successfully, FolioPeek may display Microsoft Store’s own rating window once; that window and any rating you submit are handled by Microsoft Store. The privacy policy and issue links in the app open in your default browser; links to Windows settings open in Windows Settings. A web link inside a PDF opens in your browser when you click it (after asking first, depending on your setting). When you open an email link from a PDF, Windows passes the link to your default email app. External pages and services are governed by their own policies.
 
 ## Sharing and children
 
-Because FolioPeek collects no data, no user or document data is shared with third parties. FolioPeek does not collect personal information from anyone, including children under 13.
+FolioPeek sends no document content or personal data to the developer. Web searches, external links, and Store actions described above use the relevant app or service. FolioPeek does not collect personal information from anyone, including children under 13.
 
 ## Changes and contact
 
