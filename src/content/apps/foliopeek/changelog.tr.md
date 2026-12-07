@@ -7,6 +7,13 @@ description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
 lastUpdated: "2026-12-07"
 ---
 
+## v1.5.1 — 2026-12-07
+
+* **PDF yorumları:** Dosyaya gömülü simgeli yorumları tıklayarak okuyun. Yorum ekleyin, metnini düzenleyin, simgeyi aynı sayfada sürükleyin veya yorumu silin. Mevcut simge rengi korunur; **Görünüm** menüsünden rengi ve simgeyi seçebilirsiniz.
+* **Metin notları ve düzeltme önerileri:** **Not ve yorum** menüsünden sayfaya görünür bir metin notu ekleyin; not kutusu metne göre boyutlanır. **Seçili metni değiştir** ve **Metin ekle** önerileri PDF açıklaması olarak kaydedilir; öneriyi silince ona bağlı işaret de kalkar ve sayfanın asıl metni korunur.
+* **Sayfaya dosya ekleme:** Dosyayı PDF sayfasına iliştirin. Ek simgesine tıklayıp **Farklı kaydet** ile bir kopyasını alın veya eki sağ tık menüsünden PDF’den kaldırın.
+* **Kaydedilmemiş değişiklikler:** FolioPeek’in temasıyla gösterilen uyarı, sekme kapatırken dosya adını ve uygulamadan çıkarken kaydedilmemiş belge sayısını gösterir.
+
 ## v1.5.0 — 2026-12-07
 
 * **Sesli okuma (ücretsiz):** Geçerli sayfayı veya seçili metni Windows’un yüklü sesleriyle çevrimdışı dinleyin. Okunan kelimeyi ekranda takip edin, oynatmayı duraklatın ve hızı veya ses yüksekliğini ayarlayın.

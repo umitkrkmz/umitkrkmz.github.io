@@ -2,7 +2,7 @@
   "slug": "foliopeek",
   "name": "FolioPeek",
   "order": 1,
-  "version": "1.5.0",
+  "version": "1.5.1",
   "releaseDate": "2026-12-07",
   "storeId": "9N345C2XQVXB",
   "storeUrl": "https://apps.microsoft.com/detail/9N345C2XQVXB",
@@ -33,7 +33,7 @@
       {
         "label": "FolioPeek (Microsoft Store)",
         "price": "Ücretsiz",
-        "note": "Sekmeli ve sesli okuma, not alma, form doldurma & imza, birleştirme tuvali, sayfa düzenleme, görsel dönüşümleri ve canlı önizlemeli yazdırma sınırsız."
+        "note": "Sekmeli ve sesli okuma, not alma, PDF yorumları ve dosya ekleme, form doldurma & imza, birleştirme tuvali, sayfa düzenleme, görsel dönüşümleri ve canlı önizlemeli yazdırma sınırsız."
       },
       {
         "label": "FolioPeek Pro (Tek Seferlik)",
@@ -43,7 +43,7 @@
     ],
     "requirements": [
       "Windows 10 (sürüm 2004 / 19041) veya Windows 11",
-      "Yaklaşık 3 MB disk alanı",
+      "Hafif ve hızlı",
       "İnternet bağlantısı gerekmez (paket ağ izni istemez)",
       "Türkçe ve İngilizce arayüz · Açık ve koyu tema"
     ],
@@ -52,6 +52,7 @@
       "Yan yana okuma: çift sayfa görünümü, kapağı tek gösterme ve yakınlaştırmaya göre sıraya sığan sayfa sayısını otomatik ayarlama",
       "Sesli okuma: geçerli sayfayı veya seçili metni Windows’un yüklü sesleriyle çevrimdışı dinleme, okunan kelimeyi takip etme ve hız/ses ayarı",
       "Vurgulama, gerçek PDF metin notları ve ayarlanabilir kalem (renk, kalınlık, yuvarlak/düz uç) ile tüm çizgiyi veya seçili alanı silen silgi",
+      "PDF inceleme: dosyaya gömülü yorumları okuma, düzenleme ve görünümünü (renk/simge) ayarlama; metin düzeltme önerileri (Seçili metni değiştir, Metin ekle) ve sayfalara dosya iliştirme",
       "Form doldurma; çizilen, yazılan veya görselden eklenen imza ve bugünün tarihi",
       "Görsel birleştirme tuvali: PDF destelerini satırlara dizin, sayfaları sürükleyin, Çıktı sırası panelinden dosyaları bulup taşıyın ve sırayı kablolarla kurun",
       "Sayfa döndürme, sıralama, silme, ayırma ve başka PDF’lerden sayfa ekleme",
@@ -142,7 +143,7 @@
       {
         "label": "FolioPeek (Microsoft Store)",
         "price": "Free",
-        "note": "Tabbed reading and read aloud, annotations, fill & sign, visual merge board, page editing, image conversion, and live-preview printing without limits."
+        "note": "Tabbed reading and read aloud, annotations, PDF comments & attachments, fill & sign, visual merge board, page editing, image conversion, and live-preview printing without limits."
       },
       {
         "label": "FolioPeek Pro (One-Time)",
@@ -152,7 +153,7 @@
     ],
     "requirements": [
       "Windows 10 (version 2004 / 19041) or Windows 11",
-      "About 3 MB of disk space",
+      "Lightweight and fast",
       "No internet connection needed (no network capability declared)",
       "English and Turkish interface · Light and dark themes"
     ],
@@ -161,6 +162,7 @@
       "Side-by-side reading: facing pages with an optional standalone cover and an automatic layout that adapts pages per row to zoom and window width",
       "Read aloud: listen to the current page or selected text offline with installed Windows voices, follow the highlighted word, and adjust speed or volume",
       "Highlights, standard PDF text notes, and an adjustable pen (colour, thickness, round/flat tip) paired with a whole-stroke or area eraser",
+      "PDF review: read, edit, and style embedded comments (colour and icon); leave proofreading suggestions (Replace selected text, Insert text) and attach files to pages",
       "Form filling plus drawn, typed, or image-based signatures and quick date stamps",
       "Visual merge board: arrange PDF decks in rows, drag pages between them, search and reorder files from the Output order panel, and wire the order with cables",
       "Rotate, reorder, delete, extract, and insert pages from other PDF documents",

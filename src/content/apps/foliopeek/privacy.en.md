@@ -19,8 +19,10 @@ lastUpdated: "2026-12-07"
 * The PDFs you open are processed only on your PC, using Windows’ own PDF and text recognition components along with the libraries inside the app. FolioPeek does not upload your documents.
 * The open file is not changed unless you save. Files you save or export are written only where you choose. To prevent data loss, a temporary file is written first and replaces the target only after verification.
 * **Signature:** A signature you create is not stored on your PC; it is kept in memory only while the app is open (*Use last signature*) and is cleared when you close the app. Once you place it in a document and save, it becomes part of that document.
-* **Note author:** If you enter a name in Settings, it is written as the author of the notes you add and travels with the document you save. You can leave it empty.
+* **Note author:** If you enter a name in Settings, it is written as the author of the notes and PDF comments you add and travels with the document you save. You can leave it empty.
 * **Pen strokes:** Written as editable annotations in the PDF when you save it.
+* **PDF comments and proofreading suggestions:** Stored in the PDF you save. These annotations travel with the document when you share it.
+* **Files you attach to pages:** Embedded in the PDF you save. An extracted copy is written only to the location you choose with **Save as**.
 * **Document properties:** Information such as title and author is read from the document itself. Values you edit or clear with Pro are written only to the new file you save.
 * **Clipboard:** When you copy, the selected text or region goes only to the Windows clipboard.
 * **Text recognition:** Runs on your PC using the language packs installed in Windows. When you enable text recognition for image-to-PDF conversion or make a scanned PDF searchable, recognized text is added as an invisible text layer in the output file you choose. Check installed languages in FolioPeek and add missing languages in Windows Settings.

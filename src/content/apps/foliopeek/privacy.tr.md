@@ -19,8 +19,10 @@ lastUpdated: "2026-12-07"
 * Açtığınız PDF’ler yalnızca bilgisayarınızda, Windows’un kendi PDF ve yazı tanıma bileşenleriyle ve uygulamanın içindeki kütüphanelerle işlenir. FolioPeek belgelerinizi sunucuya yüklemez.
 * Siz kaydetmedikçe açık dosyada değişiklik yapılmaz. Kaydettiğiniz ya da dışa aktardığınız dosyalar yalnızca sizin seçtiğiniz yere yazılır. Kayıt sırasında veri kaybını önlemek için önce geçici bir dosya yazılır, doğrulandıktan sonra hedef dosyayla değiştirilir.
 * **İmza:** Oluşturduğunuz imza bilgisayarda saklanmaz; yalnızca uygulama açıkken bellekte tutulur (*Son imzayı kullan*). Uygulamayı kapatınca silinir. İmza, siz bir belgeye yerleştirip kaydettiğinizde o belgenin parçası olur.
-* **Not yazarı:** Ayarlar’a bir ad yazarsanız, eklediğiniz notlara yazar olarak bu ad yazılır ve kaydettiğiniz belgeyle birlikte gider. Boş bırakabilirsiniz.
+* **Not yazarı:** Ayarlar’a bir ad yazarsanız, eklediğiniz notlara ve PDF yorumlarına yazar olarak bu ad yazılır ve kaydettiğiniz belgeyle birlikte gider. Boş bırakabilirsiniz.
 * **Kalem çizimleri:** PDF’yi kaydettiğinizde o dosyaya düzenlenebilir açıklamalar olarak yazılır.
+* **PDF yorumları ve düzeltme önerileri:** Kaydettiğiniz PDF’nin içine yazılır. Belgeyi paylaştığınızda bu açıklamalar da belgeyle birlikte gider.
+* **Sayfaya iliştirdiğiniz dosyalar:** Kaydettiğiniz PDF’ye gömülür. Bir ekin kopyası yalnızca **Farklı kaydet** ile seçtiğiniz konuma yazılır.
 * **Belge özellikleri:** Başlık, yazar gibi bilgiler belgenin kendisinden okunur. Pro ile düzenlediğiniz ya da temizlediğiniz bilgiler yalnızca sizin kaydettiğiniz yeni dosyaya yazılır.
 * **Pano:** *Kopyala* dediğinizde seçili metin ya da alan yalnızca Windows panosuna yazılır.
 * **Yazı tanıma:** Bilgisayarınızda, Windows’ta yüklü dil paketleriyle çalışır. Görsellerden PDF oluştururken yazı tanımayı açtığınızda veya taranmış bir PDF’yi aranabilir yaptığınızda, tanınan yazı seçtiğiniz çıktı dosyasına görünmez bir metin katmanı olarak eklenir. Yüklü dilleri FolioPeek ayarlarından kontrol edebilir ve eksik dilleri Windows ayarlarından ekleyebilirsiniz.

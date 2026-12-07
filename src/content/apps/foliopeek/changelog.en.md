@@ -7,6 +7,13 @@ description: Notable changes and releases for FolioPeek.
 lastUpdated: "2026-12-07"
 ---
 
+## v1.5.1 — 2026-12-07
+
+* **PDF comments:** Click an embedded comment icon to read it. Add, edit, or delete a comment, or drag its icon within the page. Existing icon colours are preserved; use **Appearance** to change the colour or icon.
+* **Text notes and proofreading suggestions:** Use **Note and comment** to add a visible text note that fits its content. **Replace selected text** and **Insert text** save suggestions as PDF annotations; deleting a suggestion removes its mark while leaving the original page text intact.
+* **Page attachments:** Attach a file to a PDF page. Click its icon and choose **Save as** to extract a copy, or use the right-click menu to remove the attachment from the PDF.
+* **Unsaved changes:** The themed prompt shows the file name when closing a tab and the number of unsaved documents when exiting FolioPeek.
+
 ## v1.5.0 — 2026-12-07
 
 * **Read aloud (free):** Listen to the current page or selected text offline with installed Windows voices. Follow the highlighted word, pause playback, and adjust speed or volume.
