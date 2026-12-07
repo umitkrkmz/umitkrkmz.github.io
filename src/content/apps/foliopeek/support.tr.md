@@ -4,7 +4,7 @@ docType: support
 lang: tr
 title: FolioPeek — Destek ve Kullanım Kılavuzu
 description: FolioPeek iletişim kanalları, temel kullanım adımları, Notlarım, canlı önizlemeli yazdırma, Pro araçları ve klavye kısayolları.
-lastUpdated: "2026-12-04"
+lastUpdated: "2026-12-07"
 ---
 
 ## Bize ulaşın
@@ -26,6 +26,7 @@ Yazarken şunları eklemeniz çözümü hızlandırır: Windows sürümünüz, F
 * **Okuma modları:** Durum çubuğundan veya *Görünüm → Okuma modu* menüsünden **Özgün**, **Koyu** ve **Sepya** arasında geçiş yapabilirsiniz; belge dosyasına yazılmaz.
 * **Sayfa düzeni:** *Görünüm → Sayfa düzeni → İki sayfa yan yana* seçeneğini açabilir, **Kapağı tek göster** ile ilk sayfayı ayrı tutabilirsiniz. **Sayfa sayısını otomatik ayarla** seçeneği yakınlaştırma ve pencere genişliğine göre bir sıraya sığan sayfa sayısını değiştirirken okuduğunuz sayfayı görünürde tutar.
 * **Arama ve eşleşmeye gitme:** `Ctrl + F` tuşuna basın veya büyütece tıklayın. İki veya daha fazla PDF açıkken **Bu belge** (varsayılan) ve **Açık olan tüm belgeler** seçenekleri görünür; tüm belgelerde ararken sonuçlar dosya adı ve sayfa numarasıyla listelenir (tek PDF kalırsa arama metni korunur). Eşleşen metne gitmek için arama kutusundaki okları, sonuç listesini, arama alanındaki Aşağı / Yukarı oklarını veya `F3` / `Shift + F3` kısayollarını kullanabilirsiniz (`Esc` aramayı kapatır).
+* **Sesli okuma:** *Sayfa → Bu sayfayı sesli oku* seçeneğini açın veya sağ tık menüsünden **Seçili metni sesli oku** komutunu kullanın. Okunan kelime sayfada vurgulanır; okuma çubuğundan duraklatabilir, sürdürebilir, durdurabilir ve hızı ya da ses yüksekliğini ayarlayabilirsiniz. *Ayarlar → Okuma → Sesli okuma* bölümünde Windows’ta yüklü sesleri seçip deneyebilirsiniz.
 * **PDF bağlantıları:** Onay penceresinde web bağlantısının alan adı ve kopyalanabilir tam adresi, basit e-posta bağlantılarında ise alıcı gösterilir; **Tarayıcıda aç** veya **E-posta uygulamasını aç** ile devam edebilirsiniz. Onay ayarını *Ayarlar → Okuma → Web bağlantılarını açmadan önce sor* bölümünden yönetebilirsiniz.
 * **Web’de arama:** Seçili metne sağ tıklayıp *Bing ile ara: "…"* seçeneğini kullanabilirsiniz; arama motoru *Ayarlar → Okuma → Web’de arama* bölümünden seçilir (Bing, Google, DuckDuckGo; en fazla ilk 200 karakter). Arama varsayılan tarayıcınızda açılır, FolioPeek yine internete bağlanmaz.
 
@@ -36,7 +37,7 @@ Yazarken şunları eklemeniz çözümü hızlandırır: Windows sürümünüz, F
 * **Form ve imza:** İmzayı çizebilir, yazabilir veya görselden ekleyebilirsiniz. *Son imzayı kullan* yalnızca uygulama açıkken bellekte tutulur.
 * **Birleştirme tuvali:** Her PDF ayrı bir deste olarak görünür; sayfaları sürükleyip desteleri kablolarla **Sonuç** kartına bağlayarak sırayı belirleyebilirsiniz. **Otomatik dizilim** desteleri satırlara dizer; araç çubuğundaki **Çıktı sırası** paneliyle dosya adına göre arayabilir, çıktı sayfalarını kontrol edip desteleri hedef sıraya taşıyabilirsiniz (eklenemeyen dosyalar listelenir). İçindekiler, bağlantılar, form alanları ve notlar korunur.
 * **Görsellerden PDF:** *Dosya → Görsellerden PDF…* ile PNG, JPEG ve BMP görsellerden PDF oluşturabilirsiniz. Windows’ta bir yazı tanıma dili yüklüyse **Yazıları seçilebilir ve aranabilir yap** varsayılan olarak açıktır (`Ctrl + C` ve `Ctrl + F` ile doğrudan çalışır).
-* **Pro araçlar (tek seferlik):** **Karart** aracıyla alan işaretleyebilir ya da metni seçip sağ tık → **Seçili metni karart** kullanabilirsiniz (karartılan alan dışındaki metin aranabilir, bağlantılar tıklanabilir kalır); çevrimdışı yazı tanıma (OCR) görünümü koruyarak görünmez ve seçilebilir bir metin katmanı ekler (yüklü diller *Ayarlar → Yazı tanıma* bölümünde görünür); Notlarım alıntı defteri, AES-128 parola, meta veri düzenleme/temizleme, filigran ve sayfa numarası.
+* **Pro araçlar (tek seferlik):** **Karart** aracıyla alan işaretleyebilir ya da metni seçip sağ tık → **Seçili metni karart** kullanabilirsiniz (karartılan alan dışındaki metin aranabilir, bağlantılar tıklanabilir kalır); çevrimdışı yazı tanıma (OCR) ile *Bu sayfanın yazısını kopyala*, *Seçili alanda yazı tanı* (sayfada kutu çizip **Metni kopyala** veya **Notlarım**’a kaydet) ve görünümü koruyarak görünmez, seçilebilir metin katmanı ekleyen *Taranmış PDF’i aranabilir yap…* araçlarını kullanabilirsiniz (yüklü diller *Ayarlar → Yazı tanıma* bölümünde görünür); **PDF’yi sıkıştır…** penceresinde **Kaliteyi koru** (görsellerin çözünürlüğünü korur), **Dengeli** veya **En küçük dosya** (büyük görselleri küçültebilir) ayarıyla dosya boyutu azalırsa **Kopyayı kaydet…** ile yeni kopya kaydedebilirsiniz (dijital imzalı PDF’ler imzasını korumak için sıkıştırılmaz); Notlarım alıntı defteri, AES-128 parola, meta veri düzenleme/temizleme, filigran ve sayfa numarası.
 
 ## Yazdırma
 

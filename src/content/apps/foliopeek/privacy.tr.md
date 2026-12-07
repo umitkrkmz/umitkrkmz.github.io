@@ -4,7 +4,7 @@ docType: privacy
 lang: tr
 title: FolioPeek — Gizlilik Politikası
 description: FolioPeek tamamen çevrimdışı çalışır; ağ izni, hesap, reklam veya telemetri içermez.
-lastUpdated: "2026-12-04"
+lastUpdated: "2026-12-07"
 ---
 
 ## Kısaca
@@ -24,6 +24,9 @@ lastUpdated: "2026-12-04"
 * **Belge özellikleri:** Başlık, yazar gibi bilgiler belgenin kendisinden okunur. Pro ile düzenlediğiniz ya da temizlediğiniz bilgiler yalnızca sizin kaydettiğiniz yeni dosyaya yazılır.
 * **Pano:** *Kopyala* dediğinizde seçili metin ya da alan yalnızca Windows panosuna yazılır.
 * **Yazı tanıma:** Bilgisayarınızda, Windows’ta yüklü dil paketleriyle çalışır. Görsellerden PDF oluştururken yazı tanımayı açtığınızda veya taranmış bir PDF’yi aranabilir yaptığınızda, tanınan yazı seçtiğiniz çıktı dosyasına görünmez bir metin katmanı olarak eklenir. Yüklü dilleri FolioPeek ayarlarından kontrol edebilir ve eksik dilleri Windows ayarlarından ekleyebilirsiniz.
+* **Seçili alanda tanınan metin:** Uygulamadaki sonuç penceresinde gösterilir. Metni Windows panosuna kopyalayabilir veya bu bilgisayardaki Notlarım’a kaydedebilirsiniz.
+* **Sesli okuma:** Sayfa metnini veya seçtiğiniz metni Windows’ta yüklü seslerle bu bilgisayarda işler. Metin ve üretilen ses oynatma için bellekte tutulur.
+* **PDF sıkıştırma:** Sonuç boyut karşılaştırması için bellekte hazırlanır. **Kopyayı kaydet…** ile sonuç yalnızca seçtiğiniz konuma yeni bir dosya olarak yazılır.
 * **PDF içinde arama:** `Ctrl + F` araması seçtiğiniz açık PDF’lerde bu bilgisayarda çalışır. Arama metni ve sonuçlar uygulamadaki arama oturumunda bellekte tutulur.
 * **Web’de ara:** Seçili metne sağ tıklayıp *Bing / Google / DuckDuckGo ile ara*’yı seçtiğinizde, seçili metnin başı (en fazla 200 karakter) arama adresine yazılıp varsayılan tarayıcınızda açılır. Aramayı yalnızca siz tıkladığınızda tarayıcınız ve seçtiğiniz arama motoru yapar; FolioPeek’in kendisi yine internete bağlanmaz.
 * **Notlarım:** *Notlarıma kaydet* ile kaydettiğiniz alıntılar, dosya yolu, sayfa numarası ve yorumlarınız yalnızca bu bilgisayarda tutulur. Dışa aktardığınızda yalnızca sizin seçtiğiniz dosyaya yazılır.
@@ -32,7 +35,7 @@ lastUpdated: "2026-12-04"
 
 Hepsi `%LOCALAPPDATA%\FolioPeek` klasöründe, yalnızca bu bilgisayardadır:
 
-* **`settings.json` — ayarlar:** Dil, tema ve vurgu rengi, okuma modu, yakınlaştırma, not renkleri, not yazarı adı, arama motoru tercihi, kalem rengi, kalınlığı ve ucu ile silgi modu ve boyutu bu dosyada tutulur. Son açılan belgelerin yolları, açılma zamanları ve uygulama kapanırken açık olan sekmelerin dosya yolları da burada saklanır; sekmeleri yeniden açmayı ve kaldığınız sayfanın hatırlanmasını Ayarlar’dan yönetebilirsiniz. Mağaza değerlendirmesinin bir kez sorulabilmesi için başarılı işlem sayısını ve sorulup sorulmadığını tutan küçük bir sayaç vardır.
+* **`settings.json` — ayarlar:** Dil, tema ve vurgu rengi, okuma modu, yakınlaştırma, not renkleri, not yazarı adı, arama motoru tercihi, kalem rengi, kalınlığı ve ucu ile silgi modu ve boyutu bu dosyada tutulur. Sesli okuma için seçtiğiniz Windows sesi, okuma hızı ve ses yüksekliği de burada saklanır. Son açılan belgelerin yolları, açılma zamanları ve uygulama kapanırken açık olan sekmelerin dosya yolları da burada saklanır; sekmeleri yeniden açmayı ve kaldığınız sayfanın hatırlanmasını Ayarlar’dan yönetebilirsiniz. Mağaza değerlendirmesinin bir kez sorulabilmesi için başarılı işlem sayısını ve sorulup sorulmadığını tutan küçük bir sayaç vardır.
 * **`license.dat` — Pro lisans önbelleği:** Pro eklentisini satın aldıysanız, uygulamanın çevrimdışı da Pro olarak açılabilmesi için lisans durumu Windows Veri Koruma API’si (DPAPI) ile şifrelenerek saklanır.
 * **`notebook.json` — Notlarım:** Kaydettiğiniz alıntılar, yorumlarınız, alıntının geldiği dosyanın yolu ve sayfası. Notlarım penceresinden tek tek silebilirsiniz.
 * **`error.log` — hata günlüğü:** Beklenmeyen hataların teknik ayrıntılarını tutar ve belge içeriğini kaydetmez. Günlüğü *Ayarlar → Genel* bölümünden açabilirsiniz.

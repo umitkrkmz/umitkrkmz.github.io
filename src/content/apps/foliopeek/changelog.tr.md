@@ -4,8 +4,14 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-12-04"
+lastUpdated: "2026-12-07"
 ---
+
+## v1.5.0 — 2026-12-07
+
+* **Sesli okuma (ücretsiz):** Geçerli sayfayı veya seçili metni Windows’un yüklü sesleriyle çevrimdışı dinleyin. Okunan kelimeyi ekranda takip edin, oynatmayı duraklatın ve hızı veya ses yüksekliğini ayarlayın.
+* **Seçili alanda yazı tanıma (Pro):** PDF sayfasında bir alanı işaretleyin. Tanınan metni panoya kopyalayın veya **Notlarım**’a kaydedin.
+* **PDF sıkıştırma (Pro):** **Kaliteyi koru**, **Dengeli** veya **En küçük dosya** ayarını seçin. Boyutları karşılaştırın ve dosya küçüldüyse sonucu ayrı bir kopya olarak kaydedin.
 
 ## v1.4.0 — 2026-12-04
 

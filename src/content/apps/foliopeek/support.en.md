@@ -4,7 +4,7 @@ docType: support
 lang: en
 title: FolioPeek — Support & User Guide
 description: Contact channels, getting started, My notes, live-preview printing, Pro features, and keyboard shortcuts for FolioPeek.
-lastUpdated: "2026-12-04"
+lastUpdated: "2026-12-07"
 ---
 
 ## Contact
@@ -26,6 +26,7 @@ When writing, it helps to include your Windows version, FolioPeek version (*Sett
 * **Reading modes:** Switch between **Original**, **Dark**, and **Sepia** from the status bar or *View → Reading mode*. The mode affects screen display only.
 * **Page layout:** Enable facing pages via *View → Page layout → Two pages side by side*, and use **Show cover page alone** to give the first page its own row. **Adjust pages per row automatically** adapts how many pages fit to zoom and window width while keeping the page you are reading in view.
 * **Searching & match navigation:** Press `Ctrl + F` or click the magnifier. With two or more PDFs open, choose **This document** (default) or **All open documents** to list results with file names and page numbers (if only one PDF remains, your query carries over). Jump to matching text with the arrows in Find, the result list, Down / Up arrows while the find box has focus, or `F3` / `Shift + F3` (`Esc` closes Find).
+* **Read aloud:** Choose *Page → Read this page aloud*, or right-click a selection and choose **Read selected text aloud**. The current word is highlighted on the page; use the playback bar to pause, resume, stop, or adjust speed and volume. Choose and preview installed Windows voices under *Settings → Reading → Read aloud*.
 * **Links in PDFs:** The confirmation dialog shows the domain and full copyable address for web links, and the recipient for simple email links; continue with **Open in browser** or **Open email app**. Configure the prompt under *Settings → Reading → Ask before opening web links*.
 * **Searching the web:** Right-click selected text → *Search Bing for "…"* (pick Bing, Google, or DuckDuckGo under *Settings → Reading → Web search*; up to the first 200 characters). The search opens in your default browser; FolioPeek itself still never goes online.
 
@@ -36,7 +37,7 @@ When writing, it helps to include your Windows version, FolioPeek version (*Sett
 * **Fill and sign:** Draw your signature, type it, or insert it from a photo/scan. *Use last signature* lives in memory only until the app exits.
 * **Merge board:** Each PDF appears as a deck; drag pages across decks and wire decks to the **Result** card to define the final order. **Tidy up** arranges decks in rows, and the **Output order** panel lets you search by file name, inspect output page ranges, and move decks to a target position (unreadable files are listed). Bookmarks, internal links, form fields, and annotations are preserved.
 * **Images to PDF:** Use *File → Images to PDF…* to create a PDF from PNG, JPEG, and BMP images. When a Windows text recognition language is installed, **Make text selectable and searchable** is enabled by default so you can select, copy (`Ctrl + C`), and search (`Ctrl + F`) text directly on the image.
-* **Pro tools (one-time):** Use **Redact** to mark areas or right-click selected text → **Redact selected text** (outside text stays searchable and links remain clickable); offline text recognition (OCR) adds an invisible, selectable text layer while keeping page appearance intact (see installed languages under *Settings → Text recognition*); My notes quote notebook, AES-128 password protection, metadata editing/clearing, watermarks, and page numbers.
+* **Pro tools (one-time):** Use **Redact** to mark areas or right-click selected text → **Redact selected text** (outside text stays searchable and links remain clickable); offline text recognition (OCR) offers *Copy this page’s text*, *Recognise text in an area* (draw a box and choose **Copy text** or **Save to my notes**), and *Make a scanned PDF searchable…* to add an invisible, selectable text layer while keeping page appearance intact (see installed languages under *Settings → Text recognition*); **Compress PDF…** offers **Preserve quality** (keeps image resolution), **Balanced**, and **Smallest file** (can shrink large images) and shows **Save a copy…** when compression reduces the file size (digitally signed PDFs are skipped to preserve their signatures); My notes quote notebook, AES-128 password protection, metadata editing/clearing, watermarks, and page numbers.
 
 ## Printing
 

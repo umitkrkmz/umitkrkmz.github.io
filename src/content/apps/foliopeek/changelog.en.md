@@ -4,8 +4,14 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-12-04"
+lastUpdated: "2026-12-07"
 ---
+
+## v1.5.0 — 2026-12-07
+
+* **Read aloud (free):** Listen to the current page or selected text offline with installed Windows voices. Follow the highlighted word, pause playback, and adjust speed or volume.
+* **Text recognition in a selected area (Pro):** Draw a box on a PDF page. Copy the recognized text or save it to **My notes**.
+* **PDF compression (Pro):** Choose **Preserve quality**, **Balanced**, or **Smallest file**. Compare file sizes and save a separate copy if compression reduces the size.
 
 ## v1.4.0 — 2026-12-04
 
