@@ -4,8 +4,16 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-12-07"
+lastUpdated: "2026-12-08"
 ---
+
+## v1.6.0 — 2026-12-08
+
+* **Vurgulara ve işaretlere bağlı yorumlar:** Adobe Acrobat Reader veya diğer PDF okuyucularda vurgu, altı çizili, üstü çizili, dalgalı çizgi, şekil, çizim veya damgalara eklenen yorumları okuyun ve düzenleyin; FolioPeek’teki vurgulara da yorum ekleyin.
+* **Tüm Yorumlar paneli (`F6`):** Belgedeki tüm yorum, işaret, düzeltme önerisi ve ekleri sayfaya göre gruplanmış sağ yan panelde görün; arayın, filtreleyin, sıralayın, tek tıkla ilgili yere atlayıp parlatın veya çift tıkla açın.
+* **Yorum yanıtları ve inceleme durumu:** Yorumlara yanıt yazın, mevcut yanıt zincirlerini okuyun ve **Tamamlandı**, **Kabul edildi**, **Reddedildi** ya da **İptal edildi** durumu atayın.
+* **Altı çizili, üstü çizili ve hızlı seçim çubuğu:** Metin seçtiğinizde hemen üstte açılan mini araç çubuğuyla tek tıkla vurgulayın, altını/üstünü çizin, vurgulayarak yorum ekleyin veya kopyalayın.
+* **Fareyle önizleme ve tek tıkla inceleme özeti:** Sayfadaki yorum, düzeltme işareti ve eklerin üzerine fareyle gelince içeriğini anında önizleyin. Panel başlığından tüm yorum, alıntı ve yanıtları temiz Markdown veya metin özeti olarak panoya kopyalayın ya da dışa aktarın.
 
 ## v1.5.1 — 2026-12-07
 

@@ -4,8 +4,16 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-12-07"
+lastUpdated: "2026-12-08"
 ---
+
+## v1.6.0 — 2026-12-08
+
+* **Comments on highlights and markups:** Read and edit comments attached to highlights, underlines, strikethroughs, squiggly lines, shapes, ink drawings, and stamps created in Adobe Acrobat Reader or other viewers, and attach comments to your own highlights.
+* **Comments side panel (`F6`):** View every comment, markup, proofreading suggestion, and attachment grouped by page in a right-hand panel with search, filters, sorting, click-to-jump highlighting, and double-click to open.
+* **Threaded replies and review status:** Read and add replies and set a review status (**Completed**, **Accepted**, **Rejected**, or **Cancelled**).
+* **Underline, strikethrough, and floating selection bar:** Select text to highlight, underline, strikethrough, highlight with a comment, or copy from a compact bar right above the selection.
+* **Hover previews and one-click review summary:** Hover over any comment, proofreading mark, commented highlight, or page attachment to preview it instantly. Copy or export all comments, quoted passages, and replies as clean Markdown or plain text from the panel header.
 
 ## v1.5.1 — 2026-12-07
 
