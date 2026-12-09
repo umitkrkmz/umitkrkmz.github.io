@@ -31,8 +31,9 @@ lastUpdated: "2026-12-09"
 * **Text recognition:** Runs on your PC using the language packs installed in Windows. When you enable text recognition for image-to-PDF conversion or make a scanned PDF searchable, recognized text is added as an invisible text layer in the output file you choose. Check installed languages in FolioPeek and add missing languages in Windows Settings.
 * **Text recognition in a selected area:** Displays the result in the app. You can copy the text to the Windows clipboard or save it to My notes on this PC.
 * **Read aloud:** Processes page text or selected text on this PC with installed Windows voices. The text and generated speech are held in memory for playback.
-* **PDF compression:** Prepares the result in memory to compare file sizes. When you choose **Save a copy…**, the app writes a new file only to the location you select.
-* **Find in PDFs:** `Ctrl + F` searches the selected open PDFs on your PC. Queries and results stay in memory for the search session.
+* **PDF compression & target-MB splitting:** Prepares results in memory to compare file sizes. When you choose **Save a copy…** or split to a target MB limit, output is written only as new file(s) to the location you choose; any temporary compressed file used during splitting is deleted when finished.
+* **Merge Board projects (`.folioboard`):** Project files are written only where you choose; they store source PDF paths, deck layout, and rotations and never store document passwords.
+* **Find in PDFs and Search in Folder:** `Ctrl + F` (open PDFs) and `Ctrl + Shift + F` (PDF text and comments across a chosen folder and its subfolders) run strictly locally, read-only, and offline; queries and results are kept in memory only for the session.
 * **Search the web:** When you right-click selected text and choose *Search Bing / Google / DuckDuckGo for…*, the start of the selection (at most 200 characters) is placed into the search URL and opened in your default browser. Your browser and chosen search engine run the search only when you click; FolioPeek itself still never goes online.
 * **My notes:** Quotes you save with *Save to my notes*, along with the file path, page number, and your comments, stay strictly on this PC. When you export them, they are written only to the file you choose.
 

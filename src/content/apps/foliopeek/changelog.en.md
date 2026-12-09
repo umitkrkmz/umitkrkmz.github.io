@@ -7,6 +7,14 @@ description: Notable changes and releases for FolioPeek.
 lastUpdated: "2026-12-09"
 ---
 
+## v1.8.0 — 2026-12-09
+
+* **Merge Board projects (`.folioboard`):** Save Merge Board sources, deck order, page selections, and rotations as a local JSON project file and resume anytime (passwords are never saved). Missing or moved source PDFs can be relinked in one click with automatic sibling matching in the same folder.
+* **Blank pages, lossless `CropBox` cropping, and automatic PDF splitting:** Insert blank pages matching the current page or A4/Letter (with full `Ctrl + Z / Y` undo/redo). Crop pages losslessly using an interactive 8-handle preview and millimeter inputs, with one-click reset back to `/MediaBox`. Split PDFs automatically every *N* pages, by top-level bookmarks, or by custom ranges (`1-3; 4-8; 9-`).
+* **Offline Search in Folder (`Ctrl + Shift + F`) and drag-to-reorder tabs:** Search PDF text, comments, and replies across a local folder and its subfolders completely offline; clicking any result opens that PDF at the matched page and highlights the hit. Drag open PDF tabs left or right in the title bar to reorder them like a browser.
+* **Pro — Delivery package (Merge Board 2.0):** Build a packaged PDF from linked board documents with a custom cover page, auto-paginated clickable `/GoTo` Table of Contents, hierarchical bookmarks (nesting source outlines under each section), optional section divider pages, and footer page numbers.
+* **Pro — Fit to portal size (target MB compression & max-MB split):** Pick `1 / 2 / 5 / 10 MB` or a custom target size in adaptive (highest readable quality, now including `/ICCBased` Office/PowerPoint images) or **lossless-only** mode; if a single file cannot fit, split it into parts under the size limit in one click.
+
 ## v1.7.0 — 2026-12-09
 
 * **Document attachments panel (`/Names/EmbeddedFiles`):** View document-level embedded files alongside page attachments in one unified **Attachments** tab in the left sidebar; extract with **Save as**, add new document attachments, or remove them.

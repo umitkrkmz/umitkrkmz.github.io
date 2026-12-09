@@ -7,6 +7,14 @@ description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
 lastUpdated: "2026-12-09"
 ---
 
+## v1.8.0 — 2026-12-09
+
+* **Birleştirme tuvali projeleri (`.folioboard`):** Tuvaldeki kaynak PDF’leri, deste sırasını, seçili sayfaları ve döndürmeleri yerel proje dosyası olarak kaydedip daha sonra kaldığınız yerden devam edin (parolalar asla diske yazılmaz). Taşınan veya eksik kaynak dosyaları tek tıkla yeniden bağlayın (aynı klasördeki kardeş dosyalar otomatik eşleştirilir).
+* **Boş sayfa ekleme, kayıpsız kırpma (`CropBox`) ve otomatik PDF bölme:** Geçerli sayfa boyutuna uyumlu veya A4/Letter (Dikey/Yatay) boş sayfalar ekleyin (`Ctrl + Z / Y` destekli). 8 tutamaçlı görsel önizleme ve mm girişiyle sayfaları kayıpsız kırpın, dilediğiniz zaman tek tıkla sıfırlayın. Belgeyi her *N* sayfada bir, üst düzey içindekiler (bookmark) başlıklarına göre veya özel sayfa aralıklarıyla (`1-3; 4-8; 9-`) otomatik çoklu PDF’lere bölün.
+* **Klasörde çevrimdışı PDF arama (`Ctrl + Shift + F`) ve sekme sürükle-sıralama:** Seçtiğiniz klasör ve alt klasörlerdeki PDF metinleri ile yorum/yanıtlarında çevrimdışı arayın; bir sonuca tıkladığınızda ilgili PDF sekmede açılıp eşleşen metin parlatılır. Açık PDF sekmelerini tarayıcılardaki gibi tutup sağa/sola sürükleyerek sıralayın.
+* **Pro — Teslim paketi (Birleştirme Tuvali 2.0):** Tuvaldeki bağlı belgeleri isteğe bağlı kapak sayfası, 20+ bölümde otomatik sayfalanan tıklanabilir `/GoTo` içindekiler tablosu, kaynak yer imlerini koruyan hiyerarşik PDF yer imleri ve isteğe bağlı bölüm ayırıcı/sayfa numaralarıyla tek teslim PDF’sine dönüştürün.
+* **Pro — Portal boyutuna sığdır (hedef MB sıkıştırma ve maks. MB bölme):** `1 / 2 / 5 / 10 MB` veya özel hedef boyut belirleyin; isteğinize göre uyarlanabilir (en yüksek okunabilir kalite + PowerPoint/Word `/ICCBased` görsel desteği) veya **yalnızca kayıpsız** modu seçin. Tek dosya hedefe sığmazsa tek tıkla her parçası hedefin altında olacak şekilde otomatik bölün.
+
 ## v1.7.0 — 2026-12-09
 
 * **Belge ekleri paneli (`/Names/EmbeddedFiles`):** PDF kataloğuna gömülü dosyaları ve sayfa eklerini sol kenar çubuğundaki birleşik **Ekler** sekmesinde görün; tek tıkla farklı kaydedin, yeni belge eki ekleyin veya kaldırın.

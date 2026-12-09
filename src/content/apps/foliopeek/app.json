@@ -2,7 +2,7 @@
   "slug": "foliopeek",
   "name": "FolioPeek",
   "order": 1,
-  "version": "1.7.0",
+  "version": "1.8.0",
   "releaseDate": "2026-12-09",
   "storeId": "9N345C2XQVXB",
   "storeUrl": "https://apps.microsoft.com/detail/9N345C2XQVXB",
@@ -33,12 +33,12 @@
       {
         "label": "FolioPeek (Microsoft Store)",
         "price": "Ücretsiz",
-        "note": "Sekmeli ve sesli okuma, tam ekran ve bölünmüş görünüm, not alma, PDF inceleme (F6), belge ekleri ve çevrimdışı dijital imza doğrulama, form doldurma & imza, birleştirme tuvali, sayfa düzenleme, görsel dönüşümleri ve canlı önizlemeli yazdırma sınırsız."
+        "note": "Sekmeli ve sesli okuma, tam ekran ve bölünmüş görünüm, klasörde çevrimdışı arama, not alma, PDF inceleme (F6), belge ekleri ve çevrimdışı dijital imza doğrulama, form doldurma & imza, .folioboard projeli birleştirme tuvali, kayıpsız kırpma/bölme, görsel dönüşümleri ve canlı önizlemeli yazdırma sınırsız."
       },
       {
         "label": "FolioPeek Pro (Tek Seferlik)",
         "price": "₺350",
-        "note": "Doğrulanmış kalıcı karartma, çevrimdışı yazı tanıma (tam sayfa, seçili alan OCR ve aranabilir PDF), PDF sıkıştırma, Notlarım alıntı defteri (Markdown/TXT dışa aktarma), AES-128 parola, meta veri temizleme, filigran ve sayfa numarası."
+        "note": "Doğrulanmış kalıcı karartma, çevrimdışı yazı tanıma (tam sayfa, seçili alan OCR ve aranabilir PDF), PDF sıkıştırma ve portal boyutuna sığdırma (hedef MB / maks. MB bölme), Teslim paketi (kapak + tıklanabilir içindekiler), Notlarım alıntı defteri (Markdown/TXT dışa aktarma), AES-128 parola, meta veri temizleme, filigran ve sayfa numarası."
       }
     ],
     "requirements": [
@@ -48,22 +48,23 @@
       "Türkçe ve İngilizce arayüz · Açık ve koyu tema"
     ],
     "features": [
-      "Sekmeli hızlı okuma, içindekiler, belge içi bağlantı canlı önizlemesi, Tam ekran (F11), Sayfaya sığdır (Ctrl + 9), geçici görünüm döndürme ve Özgün, Koyu, Sepya okuma modları; Ctrl + F ile tek belgede veya açık tüm PDF’lerde arama ve eşleşmeye gitme",
+      "Tarayıcı tarzı sürükle-sırala sekmeler, içindekiler, belge içi bağlantı canlı önizlemesi, Tam ekran (F11), Sayfaya sığdır (Ctrl + 9), geçici görünüm döndürme ve Özgün, Koyu, Sepya okuma modları; Ctrl + F ile açık PDF’lerde, Ctrl + Shift + F ile seçtiğiniz klasör ve alt klasörlerdeki PDF metin ve yorumlarında çevrimdışı arama",
       "Yan yana ve bölünmüş okuma: çift sayfa görünümü, kapağı tek gösterme, sıraya sığan sayfa sayısını otomatik ayarlama ve aynı belgede üst/alt ya da yan yana bağımsız bölünmüş görünüm (Split View)",
       "Sesli okuma: geçerli sayfayı veya seçili metni Windows’un yüklü sesleriyle çevrimdışı dinleme, okunan kelimeyi takip etme ve hız/ses ayarı",
       "Vurgulama, altı çizili, üstü çizili, gerçek PDF metin notları ve ayarlanabilir kalem (renk, kalınlık, yuvarlak/düz uç); metin seçince açılan hızlı çubukla tek tıkla işaretleme veya yorum ekleme ve çizgi/alan silgisi",
       "PDF inceleme (F6): Tüm Yorumlar yan panelinde vurgu/işaret yorumları, yanıt zincirleri, inceleme durumu, düzeltme önerileri ve sayfa eklerini arama, filtreleme, fareyle önizleme ve tek tıkla Markdown/TXT inceleme özeti olarak kopyalama",
       "Belge ekleri ve çevrimdışı dijital imza doğrulama: sol kenar çubuğundaki Ekler sekmesinde belgeye gömülü dosyaları (/EmbeddedFiles) yönetme; gömülü PAdES imzaları ve harici .pdf.p7s imza dosyalarını internete bağlanmadan doğrulama",
       "Form doldurma (metin, onay kutusu, açılır liste ve seçim listesi); çizilen, yazılan veya görselden eklenen imza ve paraf, hızlı işaretler (✓ ✕ • ○), bugünün tarihi ve isteğe bağlı Windows DPAPI şifreli yerel imza kasası",
-      "Görsel birleştirme tuvali: PDF destelerini satırlara dizin, sayfaları sürükleyin, Çıktı sırası panelinden dosyaları bulup taşıyın ve sırayı kablolarla kurun",
-      "Sayfa döndürme, sıralama, silme, ayırma ve başka PDF’lerden sayfa ekleme; tek veya çoklu sayfayı sol panelden doğrudan Masaüstüne ya da diğer uygulamalara sürükleyip temiz PDF olarak aktarma",
+      "Görsel birleştirme tuvali: PDF destelerini satırlara dizin, sayfaları sürükleyin, Çıktı sırası panelinden dosyaları yönetin ve çalışmanızı .folioboard projesi olarak kaydedip (taşınan kaynakları tek tıkla yeniden bağlayarak) kaldığınız yerden devam edin",
+      "Sayfa düzenleme: döndürme, sıralama, silme, boş sayfa ekleme (Ctrl + Z / Y), kayıpsız kırpma (CropBox), ayırma, otomatik PDF bölme (her N sayfada bir, içindekilere göre veya özel aralıklarla), başka PDF’lerden sayfa ekleme ve tek/çoklu sayfayı sol panelden doğrudan Masaüstüne sürükleyip temiz PDF olarak aktarma",
       "Görsellerden seçilebilir ve aranabilir yazılı PDF oluşturma (Windows yazı tanıma diliyle) ve PDF sayfalarını PNG / JPEG (150 veya 300 DPI) olarak kaydetme",
       "Canlı önizlemeli yeni yazdırma penceresi (Ctrl + P): otomatik yön, kitap/takvim çift taraflı baskı, yaprak başına 1–9 sayfa, özel ölçek ve yazıcı başına ayar hatırlama",
       "Web’de ara: seçili metne sağ tıklayıp varsayılan tarayıcınızda Bing, Google veya DuckDuckGo’da arama (FolioPeek yine internete bağlanmaz)",
       "Pro: Notlarım (Ctrl + Shift + N) — PDF’lerden alıntıları sayfasıyla yerel not defterinde toplama, yorum ekleme, Sayfaya git ile parlatma ve Markdown/TXT dışa aktarma",
       "Pro: Doğrulanmış kalıcı karartma — alan işaretleyerek veya Seçili metni karart ile altındaki içeriği gerçekten siler; dışındaki bağlantılar tıklanabilir kalır",
       "Pro: Windows’un yerleşik yazı tanımasıyla tam sayfadan veya seçili alandan çevrimdışı metin kopyalama, görünmez metin katmanlı aranabilir PDF, AES-128 parola, meta veri temizleme ve filigran",
-      "Pro: PDF sıkıştırma — Kaliteyi koru, Dengeli veya En küçük dosya ayarıyla boyutları karşılaştırma ve daha küçük kopya kaydetme (dijital imzalı PDF’ler korunur)"
+      "Pro: PDF sıkıştırma ve portal boyutuna sığdırma — üç hazır ayardan birini veya hedef MB sınırını (1/2/5/10 MB ya da özel MB, uyarlanabilir veya yalnızca kayıpsız) seçme; tek dosya sığmazsa tek tıkla hedef MB’nin altındaki parçalara bölme (dijital imzalı PDF’ler korunur)",
+      "Pro: Teslim paketi (Birleştirme Tuvali 2.0) — tuvaldeki bağlı belgeleri kapak sayfası, tıklanabilir /GoTo içindekiler tablosu, iç içe otomatik yer imleri ve isteğe bağlı bölüm ayırıcı/sayfa numaralarıyla tek teslim PDF’sine dönüştürme"
     ],
     "privacyHighlights": [
       "İnternete hiç bağlanmaz; uygulama paketinde internetClient izni bulunmaz.",
@@ -144,12 +145,12 @@
       {
         "label": "FolioPeek (Microsoft Store)",
         "price": "Free",
-        "note": "Tabbed reading and read aloud, full screen and Split View, annotations, PDF review (F6), document attachments & offline digital signature verification, fill & sign, visual merge board, page editing, image conversion, and live-preview printing without limits."
+        "note": "Tabbed reading and read aloud, full screen and Split View, offline folder search, annotations, PDF review (F6), document attachments & offline digital signature verification, fill & sign, .folioboard Merge Board projects, lossless cropping/splitting, image conversion, and live-preview printing without limits."
       },
       {
         "label": "FolioPeek Pro (One-Time)",
         "price": "$14.99",
-        "note": "Verified permanent redaction, offline OCR (full-page, selected-area OCR & searchable PDFs), PDF compression, My notes quote notebook (Markdown/TXT export), AES-128 password protection, metadata cleanup, watermarks, and page numbers."
+        "note": "Verified permanent redaction, offline OCR (full-page, selected-area OCR & searchable PDFs), PDF compression & fit-to-portal target MB (with max-MB splitting), Delivery package (cover + clickable ToC), My notes quote notebook (Markdown/TXT export), AES-128 password protection, metadata cleanup, watermarks, and page numbers."
       }
     ],
     "requirements": [
@@ -159,22 +160,23 @@
       "English and Turkish interface · Light and dark themes"
     ],
     "features": [
-      "Fast tabbed reading, bookmarks, live internal link previews, Full Screen (F11), Fit Page (Ctrl + 9), temporary view rotation, and Original, Dark, and Sepia reading modes; press Ctrl + F to search one document or all open PDFs and jump to matches",
+      "Fast reading with browser-style drag-to-reorder tabs, bookmarks, live internal link previews, Full Screen (F11), Fit Page (Ctrl + 9), temporary view rotation, and Original, Dark, and Sepia modes; press Ctrl + F to search open PDFs or Ctrl + Shift + F to search PDF text and comments across a folder and its subfolders offline",
       "Side-by-side and Split View: facing pages with an optional standalone cover, automatic pages per row, or independent horizontal/vertical dual-pane scrolling in the same PDF",
       "Read aloud: listen to the current page or selected text offline with installed Windows voices, follow the highlighted word, and adjust speed or volume",
       "Highlights, underlines, strikethroughs, standard PDF text notes, and an adjustable pen (colour, thickness, round/flat tip); floating selection bar for one-click markups or comments plus a whole-stroke/area eraser",
       "PDF review (F6): Comments side panel for markup comments, threaded replies, review statuses, proofreading suggestions, and page attachments with search, filters, hover previews, and one-click Markdown/TXT review summaries",
       "Document attachments & offline digital signature verification: manage document-level embedded files (/EmbeddedFiles) in the left sidebar and verify embedded PAdES or companion .pdf.p7s signatures completely offline",
       "Form filling (text, checkboxes, dropdowns, and list boxes), drawn/typed/image signatures and initials, quick Fill-and-Sign marks (✓ ✕ • ○), date stamps, and an opt-in Windows DPAPI encrypted local signature vault",
-      "Visual merge board: arrange PDF decks in rows, drag pages between them, search and reorder files from the Output order panel, and wire the order with cables",
-      "Rotate, reorder, delete, extract, and insert pages from other PDFs, or drag single and multi-selected thumbnails straight from the sidebar to your Desktop or other apps as a clean PDF",
+      "Visual merge board: arrange PDF decks in rows, drag pages between them, manage order in the Output order panel, and save your workspace as a .folioboard project to resume anytime (with one-click relinking for moved sources)",
+      "Page editing: rotate, reorder, delete, insert blank pages (Ctrl + Z / Y), crop losslessly (CropBox), extract, auto-split (every N pages, by top-level bookmarks, or custom ranges), insert pages from other PDFs, or drag single and multi-selected thumbnails straight to your Desktop as a clean PDF",
       "Images to PDF with selectable, searchable text (via installed Windows OCR languages) and export PDF pages to PNG / JPEG at 150 or 300 DPI",
       "Live-preview print window (Ctrl + P): automatic orientation, book/calendar two-sided printing, 1–9 pages per sheet, custom scale, and per-printer remembered settings",
       "Search the web: right-click selected text to search on Bing, Google, or DuckDuckGo in your browser (FolioPeek itself still never goes online)",
       "Pro: My notes (Ctrl + Shift + N) — collect PDF quotes with page links in a local notebook, add comments, jump & highlight on the page, and export to Markdown/TXT",
       "Pro: Verified permanent redaction — mark regions or use Redact selected text to remove underlying content while keeping outside links clickable",
       "Pro: Offline Windows OCR to copy text from an entire scanned page or a selected area, save searchable PDFs with an invisible text layer, plus AES-128 encryption, metadata editing, and watermarks",
-      "Pro: PDF compression — choose Preserve quality, Balanced, or Smallest file, compare file sizes, and save a smaller copy (digitally signed PDFs are skipped to preserve signatures)"
+      "Pro: PDF compression & fit-to-target MB — choose from three presets or a target MB limit (1/2/5/10 MB or custom, adaptive or lossless-only), with one-click auto-splitting into parts under the limit whenever a single file cannot fit (digitally signed PDFs are skipped to preserve signatures)",
+      "Pro: Delivery package (Merge Board 2.0) — turn linked board documents into a packaged PDF with a custom cover page, auto-paginated clickable /GoTo Table of Contents, hierarchical bookmarks, optional section dividers, and footer page numbers"
     ],
     "privacyHighlights": [
       "Never connects to the internet; declares no internetClient capability.",
