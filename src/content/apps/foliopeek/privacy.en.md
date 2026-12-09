@@ -4,7 +4,7 @@ docType: privacy
 lang: en
 title: FolioPeek — Privacy Policy
 description: FolioPeek runs strictly offline with no network capability, no accounts, no ads, and no telemetry.
-lastUpdated: "2026-12-07"
+lastUpdated: "2026-12-09"
 ---
 
 ## In short
@@ -18,11 +18,14 @@ lastUpdated: "2026-12-07"
 
 * The PDFs you open are processed only on your PC, using Windows’ own PDF and text recognition components along with the libraries inside the app. FolioPeek does not upload your documents.
 * The open file is not changed unless you save. Files you save or export are written only where you choose. To prevent data loss, a temporary file is written first and replaces the target only after verification.
-* **Signature:** A signature you create is not stored on your PC; it is kept in memory only while the app is open (*Use last signature*) and is cleared when you close the app. Once you place it in a document and save, it becomes part of that document.
+* **Signature and optional signature vault:** By default, a signature you create is not stored on disk; it is kept in memory only while the app is open (*Use last signature*) and cleared when you close the app. If you opt in by checking *"Save on this PC (encrypted)"* in the Sign dialog, your signatures are encrypted locally on this PC with the Windows Data Protection API (DPAPI) in `signatures.dat`. You can delete saved signatures anytime from the Sign dialog or under *Settings → Notes*. Once placed in a document and saved, a signature becomes part of that document.
 * **Note author:** If you enter a name in Settings, it is written as the author of the notes and PDF comments you add and travels with the document you save. You can leave it empty.
 * **Pen strokes:** Written as editable annotations in the PDF when you save it.
 * **PDF comments and proofreading suggestions:** Stored in the PDF you save. These annotations travel with the document when you share it.
-* **Files you attach to pages:** Embedded in the PDF you save. An extracted copy is written only to the location you choose with **Save as**.
+* **Document and page attachments:** Files you attach to pages or embed at document level (`/EmbeddedFiles`) are stored in the PDF you save. An extracted copy is written only to the location you choose with **Save as**.
+* **Offline digital signature verification:** Embedded PAdES signatures and companion `.pdf.p7s` signature files in the same folder are verified strictly on this PC; FolioPeek never contacts the internet for CRL/OCSP checks. At your request, Windows’ native certificate dialog can be opened locally.
+* **Internal link live preview:** Only internal links within the same PDF (`/GoTo`, `/Dest`) are previewed locally; web links never trigger previews or network requests. You can turn this off under *Settings → Reading*.
+* **Dragging pages out:** When you drag one or more page thumbnails outside FolioPeek to a folder or another app, a temporary PDF is created in Windows’ temp folder (`%TEMP%\FolioPeek-DragOut`) only when the target app requests the file, and is cleaned up automatically when FolioPeek closes (or on next launch after 1 hour).
 * **Document properties:** Information such as title and author is read from the document itself. Values you edit or clear with Pro are written only to the new file you save.
 * **Clipboard:** When you copy, the selected text or region goes only to the Windows clipboard.
 * **Text recognition:** Runs on your PC using the language packs installed in Windows. When you enable text recognition for image-to-PDF conversion or make a scanned PDF searchable, recognized text is added as an invisible text layer in the output file you choose. Check installed languages in FolioPeek and add missing languages in Windows Settings.
@@ -37,8 +40,9 @@ lastUpdated: "2026-12-07"
 
 All of it lives in `%LOCALAPPDATA%\FolioPeek`, on this PC only:
 
-* **`settings.json` — settings:** Stores language, theme and accent colour, reading mode, zoom, note colours, note author name, search engine preference, pen colour, thickness and tip, and eraser mode and size. It also stores the Windows voice, reading speed, and volume you choose for read aloud. Recent document paths and timestamps are saved here, along with the paths of tabs open when you close the app; Settings lets you choose whether to reopen those tabs and remember the last page read. A small counter records finished jobs and whether you have already been asked to rate the app.
+* **`settings.json` — settings:** Stores language, theme and accent colour, reading mode, zoom, internal link preview preference, note colours, note author name, search engine preference, pen colour, thickness and tip, and eraser mode and size. It also stores the Windows voice, reading speed, and volume you choose for read aloud. Recent document paths and timestamps are saved here, along with the paths of tabs open when you close the app; Settings lets you choose whether to reopen those tabs and remember the last page read. A small counter records finished jobs and whether you have already been asked to rate the app.
 * **`license.dat` — Pro license cache:** If you bought the Pro add-on, its status is encrypted with the Windows Data Protection API (DPAPI) so the app can open as Pro offline too.
+* **`signatures.dat` — optional saved signatures (absent by default):** Created only if you explicitly check *"Save on this PC (encrypted)"* in the Sign dialog. Saved signatures and initials are encrypted with Windows DPAPI for the current Windows user only. Clearing them in the Sign dialog or under *Settings → Notes* deletes the file.
 * **`notebook.json` — My notes:** The quotes you saved, your comments, and the source file path and page number. You can delete them individually in the My notes window.
 * **`error.log` — error log:** Stores technical details about unexpected errors and excludes document content. You can open the log under *Settings → General*.
 

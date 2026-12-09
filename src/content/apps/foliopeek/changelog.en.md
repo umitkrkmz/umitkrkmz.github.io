@@ -4,8 +4,16 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-12-08"
+lastUpdated: "2026-12-09"
 ---
+
+## v1.7.0 — 2026-12-09
+
+* **Document attachments panel (`/Names/EmbeddedFiles`):** View document-level embedded files alongside page attachments in one unified **Attachments** tab in the left sidebar; extract with **Save as**, add new document attachments, or remove them.
+* **Offline digital signature verification (embedded PAdES + companion `.pdf.p7s`):** Verify embedded PDF signatures and companion detached `.pdf.p7s` (CAdES/PKCS#7) signature files completely offline—showing signer, issuer, timestamp, tamper/integrity status, and Windows’ native certificate viewer.
+* **Full Screen, Split View, and reading comfort:** **Full Screen (`F11`)**, **Fit Page (`Ctrl + 9`)**, temporary read-only **View Rotation (`Ctrl + Shift + + / -`)**, and independent horizontal or vertical **Split View** for comparing two sections of the same PDF.
+* **Form and signature completion:** AcroForm dropdown (**ComboBox**) and list (**ListBox**) fields, **Initials**, quick Fill-and-Sign symbols (`✓ ✕ • ○`), and an opt-in (off by default) Windows DPAPI encrypted local signature vault.
+* **Live internal link preview and drag pages out:** Hover internal PDF links (`/GoTo`, `/Dest`) to preview the target section locally (toggleable under *Settings → Reading*; never triggers for web links). Drag single or multi-selected thumbnails from the left sidebar straight to your Desktop, File Explorer, or other apps as a clean PDF.
 
 ## v1.6.0 — 2026-12-08
 

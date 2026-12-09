@@ -2,8 +2,8 @@
   "slug": "foliopeek",
   "name": "FolioPeek",
   "order": 1,
-  "version": "1.6.0",
-  "releaseDate": "2026-12-08",
+  "version": "1.7.0",
+  "releaseDate": "2026-12-09",
   "storeId": "9N345C2XQVXB",
   "storeUrl": "https://apps.microsoft.com/detail/9N345C2XQVXB",
   "githubUrl": "https://github.com/umitkrkmz/FolioPeek",
@@ -33,7 +33,7 @@
       {
         "label": "FolioPeek (Microsoft Store)",
         "price": "Ücretsiz",
-        "note": "Sekmeli ve sesli okuma, not alma, PDF inceleme (F6) ve dosya ekleme, form doldurma & imza, birleştirme tuvali, sayfa düzenleme, görsel dönüşümleri ve canlı önizlemeli yazdırma sınırsız."
+        "note": "Sekmeli ve sesli okuma, tam ekran ve bölünmüş görünüm, not alma, PDF inceleme (F6), belge ekleri ve çevrimdışı dijital imza doğrulama, form doldurma & imza, birleştirme tuvali, sayfa düzenleme, görsel dönüşümleri ve canlı önizlemeli yazdırma sınırsız."
       },
       {
         "label": "FolioPeek Pro (Tek Seferlik)",
@@ -48,14 +48,15 @@
       "Türkçe ve İngilizce arayüz · Açık ve koyu tema"
     ],
     "features": [
-      "Sekmeli hızlı okuma, içindekiler, Özgün, Koyu ve Sepya okuma modları; Ctrl + F ile tek belgede veya açık tüm PDF’lerde arama ve eşleşmeye gitme",
-      "Yan yana okuma: çift sayfa görünümü, kapağı tek gösterme ve yakınlaştırmaya göre sıraya sığan sayfa sayısını otomatik ayarlama",
+      "Sekmeli hızlı okuma, içindekiler, belge içi bağlantı canlı önizlemesi, Tam ekran (F11), Sayfaya sığdır (Ctrl + 9), geçici görünüm döndürme ve Özgün, Koyu, Sepya okuma modları; Ctrl + F ile tek belgede veya açık tüm PDF’lerde arama ve eşleşmeye gitme",
+      "Yan yana ve bölünmüş okuma: çift sayfa görünümü, kapağı tek gösterme, sıraya sığan sayfa sayısını otomatik ayarlama ve aynı belgede üst/alt ya da yan yana bağımsız bölünmüş görünüm (Split View)",
       "Sesli okuma: geçerli sayfayı veya seçili metni Windows’un yüklü sesleriyle çevrimdışı dinleme, okunan kelimeyi takip etme ve hız/ses ayarı",
       "Vurgulama, altı çizili, üstü çizili, gerçek PDF metin notları ve ayarlanabilir kalem (renk, kalınlık, yuvarlak/düz uç); metin seçince açılan hızlı çubukla tek tıkla işaretleme veya yorum ekleme ve çizgi/alan silgisi",
       "PDF inceleme (F6): Tüm Yorumlar yan panelinde vurgu/işaret yorumları, yanıt zincirleri, inceleme durumu, düzeltme önerileri ve sayfa eklerini arama, filtreleme, fareyle önizleme ve tek tıkla Markdown/TXT inceleme özeti olarak kopyalama",
-      "Form doldurma; çizilen, yazılan veya görselden eklenen imza ve bugünün tarihi",
+      "Belge ekleri ve çevrimdışı dijital imza doğrulama: sol kenar çubuğundaki Ekler sekmesinde belgeye gömülü dosyaları (/EmbeddedFiles) yönetme; gömülü PAdES imzaları ve harici .pdf.p7s imza dosyalarını internete bağlanmadan doğrulama",
+      "Form doldurma (metin, onay kutusu, açılır liste ve seçim listesi); çizilen, yazılan veya görselden eklenen imza ve paraf, hızlı işaretler (✓ ✕ • ○), bugünün tarihi ve isteğe bağlı Windows DPAPI şifreli yerel imza kasası",
       "Görsel birleştirme tuvali: PDF destelerini satırlara dizin, sayfaları sürükleyin, Çıktı sırası panelinden dosyaları bulup taşıyın ve sırayı kablolarla kurun",
-      "Sayfa döndürme, sıralama, silme, ayırma ve başka PDF’lerden sayfa ekleme",
+      "Sayfa döndürme, sıralama, silme, ayırma ve başka PDF’lerden sayfa ekleme; tek veya çoklu sayfayı sol panelden doğrudan Masaüstüne ya da diğer uygulamalara sürükleyip temiz PDF olarak aktarma",
       "Görsellerden seçilebilir ve aranabilir yazılı PDF oluşturma (Windows yazı tanıma diliyle) ve PDF sayfalarını PNG / JPEG (150 veya 300 DPI) olarak kaydetme",
       "Canlı önizlemeli yeni yazdırma penceresi (Ctrl + P): otomatik yön, kitap/takvim çift taraflı baskı, yaprak başına 1–9 sayfa, özel ölçek ve yazıcı başına ayar hatırlama",
       "Web’de ara: seçili metne sağ tıklayıp varsayılan tarayıcınızda Bing, Google veya DuckDuckGo’da arama (FolioPeek yine internete bağlanmaz)",
@@ -67,7 +68,7 @@
     "privacyHighlights": [
       "İnternete hiç bağlanmaz; uygulama paketinde internetClient izni bulunmaz.",
       "Hesap, oturum açma, reklam, analiz veya telemetri yoktur.",
-      "İmzanız diske kaydedilmez; yalnızca uygulama açıkken bellekte tutulur.",
+      "İmzanız varsayılan olarak diske kaydedilmez; isteğe bağlı yerel imza kasası yalnızca Windows DPAPI ile şifreli saklar.",
       "Siz kaydetmedikçe açık PDF belgeniz değiştirilmez."
     ],
     "cardImage": "/images/apps/foliopeek/tr-hero.webp",
@@ -113,7 +114,7 @@
       },
       {
         "question": "Oluşturduğum imza bilgisayarıma kaydediliyor mu?",
-        "answer": "Hayır. İmza yalnızca uygulama açıkken bellekte tutulur ve uygulamayı kapattığınızda silinir. Yalnızca bir belgeye yerleştirip kaydettiğinizde o belgenin parçası olur."
+        "answer": "Varsayılan olarak hayır — imza yalnızca uygulama açıkken bellekte tutulur ve uygulamayı kapatınca silinir. İsterseniz imza penceresinde \"Bu bilgisayarda sakla (şifreli)\" seçeneğini işaretleyerek yalnızca bu bilgisayarda Windows DPAPI ile şifreli saklayabilir, dilediğiniz zaman İmza penceresinden veya Ayarlar → Notlar bölümünden tek tıkla silebilirsiniz. Bir belgeye yerleştirip kaydettiğinizde o belgenin parçası olur."
       },
       {
         "question": "Yazı tanıma (OCR) çalışmıyor veya yüklü dil yok uyarısı veriyor.",
@@ -143,7 +144,7 @@
       {
         "label": "FolioPeek (Microsoft Store)",
         "price": "Free",
-        "note": "Tabbed reading and read aloud, annotations, PDF review (F6) & attachments, fill & sign, visual merge board, page editing, image conversion, and live-preview printing without limits."
+        "note": "Tabbed reading and read aloud, full screen and Split View, annotations, PDF review (F6), document attachments & offline digital signature verification, fill & sign, visual merge board, page editing, image conversion, and live-preview printing without limits."
       },
       {
         "label": "FolioPeek Pro (One-Time)",
@@ -158,14 +159,15 @@
       "English and Turkish interface · Light and dark themes"
     ],
     "features": [
-      "Fast tabbed reading, bookmarks, and Original, Dark, and Sepia reading modes; press Ctrl + F to search one document or all open PDFs and jump to matches",
-      "Side-by-side reading: facing pages with an optional standalone cover and an automatic layout that adapts pages per row to zoom and window width",
+      "Fast tabbed reading, bookmarks, live internal link previews, Full Screen (F11), Fit Page (Ctrl + 9), temporary view rotation, and Original, Dark, and Sepia reading modes; press Ctrl + F to search one document or all open PDFs and jump to matches",
+      "Side-by-side and Split View: facing pages with an optional standalone cover, automatic pages per row, or independent horizontal/vertical dual-pane scrolling in the same PDF",
       "Read aloud: listen to the current page or selected text offline with installed Windows voices, follow the highlighted word, and adjust speed or volume",
       "Highlights, underlines, strikethroughs, standard PDF text notes, and an adjustable pen (colour, thickness, round/flat tip); floating selection bar for one-click markups or comments plus a whole-stroke/area eraser",
       "PDF review (F6): Comments side panel for markup comments, threaded replies, review statuses, proofreading suggestions, and page attachments with search, filters, hover previews, and one-click Markdown/TXT review summaries",
-      "Form filling plus drawn, typed, or image-based signatures and quick date stamps",
+      "Document attachments & offline digital signature verification: manage document-level embedded files (/EmbeddedFiles) in the left sidebar and verify embedded PAdES or companion .pdf.p7s signatures completely offline",
+      "Form filling (text, checkboxes, dropdowns, and list boxes), drawn/typed/image signatures and initials, quick Fill-and-Sign marks (✓ ✕ • ○), date stamps, and an opt-in Windows DPAPI encrypted local signature vault",
       "Visual merge board: arrange PDF decks in rows, drag pages between them, search and reorder files from the Output order panel, and wire the order with cables",
-      "Rotate, reorder, delete, extract, and insert pages from other PDF documents",
+      "Rotate, reorder, delete, extract, and insert pages from other PDFs, or drag single and multi-selected thumbnails straight from the sidebar to your Desktop or other apps as a clean PDF",
       "Images to PDF with selectable, searchable text (via installed Windows OCR languages) and export PDF pages to PNG / JPEG at 150 or 300 DPI",
       "Live-preview print window (Ctrl + P): automatic orientation, book/calendar two-sided printing, 1–9 pages per sheet, custom scale, and per-printer remembered settings",
       "Search the web: right-click selected text to search on Bing, Google, or DuckDuckGo in your browser (FolioPeek itself still never goes online)",
@@ -177,7 +179,7 @@
     "privacyHighlights": [
       "Never connects to the internet; declares no internetClient capability.",
       "No account, sign-in, ads, tracking, analytics, or telemetry.",
-      "Signatures stay in memory only while the app is open and are cleared on exit.",
+      "Signatures are not saved to disk by default; the optional local signature vault encrypts them with Windows DPAPI.",
       "Your open PDF file never changes until you explicitly save."
     ],
     "cardImage": "/images/apps/foliopeek/en-hero.webp",
@@ -223,7 +225,7 @@
       },
       {
         "question": "Is my signature saved on my computer?",
-        "answer": "No. Your signature is held in memory only while FolioPeek is open and is discarded when you close the app. It becomes part of a document only after you place it and save."
+        "answer": "By default, no — it is kept in memory only while FolioPeek is open and cleared on exit. If you explicitly check \"Save on this PC (encrypted)\" in the Sign dialog, it is stored locally encrypted with Windows DPAPI and can be deleted anytime from the Sign dialog or Settings → Notes. Once placed in a document and saved, it becomes part of that document."
       },
       {
         "question": "Text recognition does not work or says no language is installed.",

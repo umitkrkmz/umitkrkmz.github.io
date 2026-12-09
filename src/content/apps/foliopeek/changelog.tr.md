@@ -4,8 +4,16 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-12-08"
+lastUpdated: "2026-12-09"
 ---
+
+## v1.7.0 — 2026-12-09
+
+* **Belge ekleri paneli (`/Names/EmbeddedFiles`):** PDF kataloğuna gömülü dosyaları ve sayfa eklerini sol kenar çubuğundaki birleşik **Ekler** sekmesinde görün; tek tıkla farklı kaydedin, yeni belge eki ekleyin veya kaldırın.
+* **Çevrimdışı dijital imza doğrulama (gömülü PAdES + harici `.pdf.p7s`):** E-imzalı PDF’lerde veya aynı klasörde eşlik eden ayrık `.pdf.p7s` (CAdES/PKCS#7) imza dosyalarında imzalayanı, sertifika vereni, imza tarihini ve belge bütünlüğünü internete bağlanmadan doğrulayın; tek tıkla Windows’un yerel sertifika penceresini açın.
+* **Tam ekran, bölünmüş görünüm ve okuma konforu:** **Tam ekran (`F11`)**, **Sayfaya sığdır (`Ctrl + 9`)**, belgeyi değiştirmeden **geçici görünüm döndürme (`Ctrl + Shift + + / -`)** ve aynı belgede üst/alt ya da yan yana bağımsız kaydırılabilir **bölünmüş görünüm (Split View)**.
+* **Form ve imza tamamlama:** Açılır liste (**ComboBox**) ve seçim listesi (**ListBox**) AcroForm alanları, **Paraf (Initials)**, hızlı Doldur & İmzala sembolleri (`✓ ✕ • ○`) ve isteğe bağlı (varsayılan kapalı) Windows DPAPI şifreli yerel imza kasası.
+* **İç bağlantı canlı önizleme ve masaüstüne sayfa çekme:** Belge içi bağlantıların (`/GoTo`, `/Dest`) üzerine gelince hedef sayfanın ilgili bölümünü yerel olarak anında önizleyin (*Ayarlar → Okuma* altından kapatılabilir; web bağlantılarında çalışmaz). Sol kenar çubuğundan tek veya çoklu seçilen sayfaları doğrudan Masaüstüne, klasöre veya mesajlaşma/e-posta uygulamalarına sürükleyip bırakarak anında temiz PDF dosyası oluşturun.
 
 ## v1.6.0 — 2026-12-08
 
