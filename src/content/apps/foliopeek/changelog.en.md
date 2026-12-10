@@ -4,8 +4,16 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-12-09"
+lastUpdated: "2026-12-10"
 ---
+
+## v1.9.0 — 2026-12-10
+
+* **Review shapes, callouts, rubber stamps & styled text notes:** Place standard PDF rectangles (`/Square`), ellipses (`/Circle`), lines and arrows (`/Line`), callouts (`/FreeTextCallout`), and preset/dynamic dated rubber stamps (`/Stamp` — *Approved, Draft, Confidential, Reviewed, Copy* with independent date/time/author toggles and custom subtitle editing). Style FreeText notes with font size, text colour, fill (including transparent), and border; all items integrate with the **F6 Comments** panel.
+* **Vector Flatten Copy for sharing:** Use *File → Flatten copy for sharing…* (or the *Page* menu) to bake interactive form fields, highlights, drawings, shapes, text boxes, and stamps into page content as vectors while keeping text searchable and preserving links and bookmarks (with optional sticky comment/reply removal; your original file stays untouched).
+* **Bookmark Editor (free):** Add bookmarks and child headings at the current page directly in the sidebar (open *View → Bookmarks* even on PDFs without existing outlines), rename, update target pages, reorder, indent/outdent, or delete with full `Ctrl + Z / Y` undo/redo.
+* **Pro — Privacy X-Ray (pre-send audit):** Scan PDFs 100% locally before sharing to catch **fake redactions (selectable text trapped under solid dark boxes or unapplied `/Redact` marks)**, embedded JavaScript/auto-actions, hidden metadata/XMP/`/PieceInfo`, document & page attachments, sticky comments, and editable form fields, then generate a verified **clean delivery copy** in one click.
+* **Pro — Bates numbering:** Add sequential Bates stamps inside *Watermark, page numbers & Bates* with custom prefix, start number, zero-padded digits (`4–8`), suffix, six edge positions, custom page ranges, and a click-to-enlarge live preview.
 
 ## v1.8.0 — 2026-12-09
 

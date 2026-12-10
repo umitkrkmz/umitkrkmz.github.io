@@ -4,8 +4,16 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-12-09"
+lastUpdated: "2026-12-10"
 ---
+
+## v1.9.0 — 2026-12-10
+
+* **İnceleme şekilleri, belirtme kutusu (callout), damgalar ve biçimlendirilebilir metin notları:** Dikdörtgen (`/Square`), daire (`/Circle`), çizgi ve ok (`/Line`), belirtme çizgili metin (`/FreeTextCallout`) ve hazır/dinamik tarihli damgalar (`/Stamp` — *Onaylandı, Taslak, Gizli, İncelendi, Kopya*; bağımsız tarih/saat/yazar anahtarları ve özel alt satır düzenleme) ekleyin. Metin notlarında yazı boyutu, metin rengi, dolgu (şeffaf dahil) ve çerçeve seçin; tüm öğeler **F6 Yorumlar** panelinde listelenir.
+* **Paylaşım için vektör düzleştirme (*Flatten Copy*):** *Dosya → Paylaşım için düzleştir…* (veya *Sayfa* menüsü) ile form alanlarını, vurguları, çizimleri, şekilleri, metin notlarını ve damgaları metin aranabilirliğini, bağlantıları ve içindekileri koruyarak sayfa içeriğine vektör olarak gömüp salt okunur yeni bir PDF kopyası kaydedin (isteğe bağlı yapışkan yorum ve yanıt temizliğiyle; asıl dosya değişmez).
+* **İçindekiler (Bookmark) düzenleyici (ücretsiz):** Sol kenar çubuğundan (yer imi olmayan PDF’lerde *Görünüm → İçindekiler* ile açarak) geçerli sayfaya yer imi ve alt başlık ekleyin, yeniden adlandırın, hedef sayfayı güncelleyin, yukarı/aşağı taşıyın, girintileyin/dışarı çıkarın veya silin (`Ctrl + Z / Y` destekli).
+* **Pro — Gizlilik Röntgeni (*Privacy X-Ray* / Göndermeden Önce Kontrol):** PDF’yi paylaşmadan önce %100 çevrimdışı tarayarak **siyah kutu veya uygulanmamış `/Redact` altında kalmış seçilebilir gizli metinleri (sahte karartma riski)**, gömülü JavaScript/otomatik eylemleri, gizli meta veri/XMP/`/PieceInfo` kayıtlarını, belge ve sayfa eklerini, yapışkan yorumları ve düzenlenebilir form alanlarını görün; tek tıkla doğrulanmış **temiz teslim kopyası** oluşturun.
+* **Pro — Bates numaralandırma:** *Filigran, sayfa numarası ve Bates* penceresinde önek, başlangıç numarası, sıfır doldurma (`4–8` basamak), sonek, 6 kenar konumu ve özel sayfa aralığıyla ardışık Bates damgaları ekleyin; büyütülebilir canlı önizlemeyle köşeleri netçe kontrol edin.
 
 ## v1.8.0 — 2026-12-09
 
