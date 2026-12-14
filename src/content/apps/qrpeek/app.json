@@ -26,18 +26,31 @@
     "tagline": "Ekrandaki QR kodlarını kamera ya da telefon olmadan okuyan ve oluşturan Windows aracı.",
     "shortDescription": "Tek kısayolla tüm ekranlardaki QR kodlarını okuyun, şüpheli bağlantı uyarılarını görün, QR’ı olmayan makbuzları okuyun ve telefonunuzla yerel ağ üzerinden güvenle dosya aktarın.",
     "description": "QRPeek, web sayfasında, PDF’te, toplantı sunumunda ya da videoda gördüğünüz QR kodlarını tek kısayolla çözer. Hiçbir bağlantı kendiliğinden açılmaz; gerçek hedef ve güvenlik uyarıları önce gösterilir. Kod yoksa Windows’un yerleşik OCR motoruyla makbuz ve yazıları okur, logolu QR kodları üretir ve yerel ağdan telefonla dosya alıp verir.",
+    "featuresPageDescription": "QRPeek’in ekrandan QR okuma, bağlantı güvenliği, OCR makbuz kartı, yerel telefon aktarımı ve QR oluşturucu özelliklerini inceleyin.",
+    "trustHeadline": "Ekran görüntüleriniz bellekte işlenir, buluta gitmez.",
+    "trustBody": "2FA anahtarları geçmişe yazılmaz; telefon aktarımı yalnızca yerel ağda 10 dakikalık tek kullanımlık adres ve onayınızla çalışır.",
     "priceBadge": "Store ₺75 · GitHub’da ücretsiz",
-    "pricingSummary": "GitHub’daki taşınabilir sürüm ve kaynak kod tamamen ücretsizdir (GPL-3.0). Microsoft Store sürümü aynı uygulamadır; tek tıkla kurulum ve otomatik Store güncellemeleri sunar, satın almak projeye destek olur.",
+    "pricingSummary": "GitHub’daki taşınabilir sürüm ve kaynak kod tamamen ücretsizdir (GPL-3.0). Microsoft Store sürümü aynı uygulamadır; tek tıkla kurulum ve otomatik güncellemelerle projeye destek olur.",
     "pricingTiers": [
       {
         "label": "Microsoft Store (Otomatik Güncelleme)",
         "price": "₺75",
-        "note": "Tek seferlik satın alma. Tek tıkla MSIX kurulumu, otomatik güncellemeler; projeyi destekler."
+        "note": "Tek seferlik satın alma. Tek tıkla MSIX kurulumu, otomatik güncellemeler; projeyi destekler.",
+        "highlights": [
+          "Tek tıkla temiz MSIX kurulumu ve otomatik Store güncellemeleri",
+          "Tüm QR okuma, güvenlik kartları, OCR makbuz ve aktarım özellikleri eksiksiz",
+          "Bağımsız açık kaynak geliştirme sürecine doğrudan destek"
+        ]
       },
       {
         "label": "GitHub Sürümü (Açık Kaynak)",
         "price": "Ücretsiz",
-        "note": "QRPeek-portable.zip ve tam kaynak kodu GPL-3.0-or-later lisansıyla herkese açık."
+        "note": "QRPeek-portable.zip ve tam kaynak kodu GPL-3.0-or-later lisansıyla herkese açık.",
+        "highlights": [
+          "Kurulum gerektirmeyen taşınabilir QRPeek-portable.zip paketi",
+          "Microsoft Store sürümüyle %100 aynı özellik seti, kısıtlama yok",
+          "GPL-3.0-or-later lisansıyla incelenebilir tam kaynak kodu"
+        ]
       }
     ],
     "requirements": [
@@ -55,6 +68,97 @@
       "Logolu, renkli ve desenli QR oluşturucu: tasarlarken okunabilirlik doğrulaması; PNG, SVG ve pano çıktısı",
       "İsteğe bağlı ekranı izleme modu ve görselden sürükle-bırak / Ctrl + V ile okuma",
       "Hesap yok, reklam yok, telemetri yok; açık kaynak (GPL-3.0)"
+    ],
+    "featureGroups": [
+      {
+        "id": "scan-safety",
+        "title": "Ekrandan QR okuma ve güvenlik",
+        "summary": "Tüm monitörlerde tek kısayolla tarama, alan seçimi, ekran izleme ve şüpheli bağlantı uyarıları.",
+        "defaultOpen": true,
+        "items": [
+          {
+            "name": "Tüm monitörlerde tek kısayolla QR tarama",
+            "summary": "Web sayfası, PDF, toplantı sunumu veya videodaki tüm QR kodlarını kamerasız okuyun; küçük ve yoğun kodlarda ekranı dondurup alan seçin.",
+            "tier": "free",
+            "technical": "Ctrl + Alt + Q genel kısayolu · Görsel sürükle-bırak ve Ctrl + V pano okuma"
+          },
+          {
+            "name": "Güvenli bağlantı önizleme ve risk uyarıları",
+            "summary": "Hiçbir bağlantı kendiliğinden açılmaz; gitmeden önce gerçek hedef adresi ve olası güvenlik risklerini net biçimde görürsünüz.",
+            "tier": "free",
+            "technical": "HTTP, çıplak IP, link kısaltıcı, benzer alan adı (homograph) ve @ hilesi uyarıları"
+          },
+          {
+            "name": "İsteğe bağlı ekranı izleme modu",
+            "summary": "Sık QR kodu geçen sunum veya akışlarda ekranı otomatik izleyip yeni kodları anında yakalayın.",
+            "tier": "free",
+            "technical": "Bildirim alanında hafif çalışma · İstenildiğinde açılıp kapatılır"
+          }
+        ]
+      },
+      {
+        "id": "smart-cards-ocr",
+        "title": "Akıllı kartlar ve OCR makbuz okuma",
+        "summary": "Wi-Fi, maskeli 2FA, e-Fatura kartları ve QR kodu olmayan makbuzlar için çevrimdışı yazı tanıma.",
+        "items": [
+          {
+            "name": "Wi-Fi, 2FA, kişi ve konum akıllı kartları",
+            "summary": "QR türüne göre tek tıkla Wi-Fi’a bağlanın, maskeli 2FA kurulum kodlarını güvenle görün, kişi veya konum kartlarını dışa aktarın.",
+            "tier": "free",
+            "technical": "Wi-Fi bağlantısı · Maskeli TOTP/2FA · Kişi (.vcf) ve harita konumu"
+          },
+          {
+            "name": "e-Fatura ve e-Arşiv ayrıştırma",
+            "summary": "Türkiye e-Fatura ve e-Arşiv QR kodlarındaki vergi no, tarih, tutar ve KDV alanlarını yapılandırılmış kartta görüp CSV’ye aktarın.",
+            "tier": "free",
+            "technical": "Yapılandırılmış fatura sözlüğü · Tek tıkla CSV / Excel uyumlu aktarım"
+          },
+          {
+            "name": "QR kodu yoksa makbuz ve yazı okuma (OCR)",
+            "summary": "Ekranda QR kodu olmadığında Windows’un yerleşik OCR motoruyla metni veya makbuzu okuyup düzenlenebilir alanlara ayırın.",
+            "tier": "free",
+            "technical": "Çevrimdışı Windows OCR · Düzenlenebilir makbuz kartı · Excel/CSV ve özet QR üretimi"
+          }
+        ]
+      },
+      {
+        "id": "local-transfer",
+        "title": "Telefonla yerel ağ aktarımı",
+        "summary": "Bulut veya mobil uygulama gerektirmeden aynı Wi-Fi ağında telefonla link, metin ve dosya alışverişi.",
+        "items": [
+          {
+            "name": "Telefona gönder (link, metin ve dosya)",
+            "summary": "Bilgisayardaki bir bağlantıyı, notu veya dosyayı anında QR koda çevirip telefonunuzdan çekin.",
+            "tier": "free",
+            "technical": "Ctrl + Alt + W kısayolu · Yalnızca yerel ağ (LAN) üzerinden aktarım"
+          },
+          {
+            "name": "Telefondan dosya al (bilgisayar onaylı)",
+            "summary": "Telefonunuza hiçbir uygulama kurmadan tarayıcı üzerinden fotoğraf veya dosya gönderin; dosyalar yalnızca bilgisayarda onay verdiğinizde kaydedilir.",
+            "tier": "free",
+            "technical": "10 dakika geçerli, tahmin edilemeyen tek kullanımlık yerel adres · Otomatik dosya açma yok"
+          }
+        ]
+      },
+      {
+        "id": "generator-privacy",
+        "title": "QR oluşturucu ve gizlilik",
+        "summary": "Canlı okunabilirlik doğrulamalı logolu QR tasarımı ve bellekte çalışan gizlilik odaklı açık kaynak mimari.",
+        "items": [
+          {
+            "name": "Logolu, renkli ve desenli QR oluşturucu",
+            "summary": "Renk, desen ve ortada logo ile özel QR kodları tasarlayın; QRPeek oluşturduğunuz kodun gerçekten okunabilir olduğunu anında doğrular.",
+            "tier": "free",
+            "technical": "Canlı okunabilirlik denetimi · PNG, SVG ve pano çıktısı"
+          },
+          {
+            "name": "Gizlilik öncelikli, açık kaynak mimari",
+            "summary": "Ekran görüntüleri yalnızca bellekte çözülür; 2FA gizli anahtarları geçmişe yazılmaz ve hassas veriler pano geçmişine sızdırılmaz.",
+            "tier": "free",
+            "technical": "GPL-3.0-or-later · Hesap, reklam, analiz veya telemetri yok · Yaklaşık 2 MB disk alanı"
+          }
+        ]
+      }
     ],
     "privacyHighlights": [
       "Ekran görüntüleri yalnızca bellekte işlenir; kaydedilmez ve hiçbir yere gönderilmez.",
@@ -126,18 +230,31 @@
     "tagline": "Read QR codes right off your Windows screen without a camera or phone, and create new ones.",
     "shortDescription": "One shortcut scans every monitor, warns about suspicious links before opening, reads receipts that have no QR code via Windows OCR, and swaps files with your phone over local Wi-Fi.",
     "description": "QRPeek decodes QR codes in web pages, PDFs, meetings, or videos with a single shortcut. Nothing opens automatically—you see the real destination and security warnings first. When there is no QR code, built-in Windows OCR turns receipts into structured cards, alongside a verified QR generator and cloud-free local phone transfers.",
+    "featuresPageDescription": "Explore QRPeek’s on-screen QR scanning, link safety checks, OCR receipt cards, local phone transfers, and verified QR generator.",
+    "trustHeadline": "Captures stay in memory—never sent to the cloud.",
+    "trustBody": "2FA keys are never logged to history; phone transfers stay strictly on local Wi-Fi via 10-minute one-off links with explicit approval.",
     "priceBadge": "Store $2.49 · Free on GitHub",
-    "pricingSummary": "The portable GitHub build and full source code are free under GPL-3.0-or-later. The Microsoft Store version is the exact same app with one-click installation and automatic updates to support development.",
+    "pricingSummary": "The portable GitHub build and full source code are free under GPL-3.0-or-later. The Microsoft Store edition is the exact same app with one-click install and automatic updates to support development.",
     "pricingTiers": [
       {
         "label": "Microsoft Store (Auto-Updates)",
         "price": "$2.49",
-        "note": "One-time purchase. One-click MSIX install, automatic updates, supports ongoing development."
+        "note": "One-time purchase. One-click MSIX install, automatic updates, supports ongoing development.",
+        "highlights": [
+          "One-click MSIX install and automatic Store updates",
+          "Every scanning, safety card, OCR receipt, and local transfer feature included",
+          "Directly supports ongoing independent open-source development"
+        ]
       },
       {
         "label": "GitHub Release (Open Source)",
         "price": "Free",
-        "note": "Portable zip build and full source code published under GPL-3.0-or-later."
+        "note": "Portable zip build and full source code published under GPL-3.0-or-later.",
+        "highlights": [
+          "Ready-to-run portable zip release with no installation required",
+          "100% identical feature set to the Microsoft Store edition",
+          "Full inspectable source code under GPL-3.0-or-later"
+        ]
       }
     ],
     "requirements": [
@@ -155,6 +272,97 @@
       "QR generator with colours, patterns, and logos—automatically verified for scannability; PNG, SVG, and clipboard",
       "Optional screen watch mode plus drag-and-drop or Ctrl + V image decoding",
       "No account, no ads, no telemetry; open source (GPL-3.0)"
+    ],
+    "featureGroups": [
+      {
+        "id": "scan-safety",
+        "title": "Screen scanning & link safety",
+        "summary": "Scan all monitors in one shortcut, freeze-select dense codes, watch the screen, and inspect risky links first.",
+        "defaultOpen": true,
+        "items": [
+          {
+            "name": "One-shortcut multi-monitor QR scanning",
+            "summary": "Decode QR codes in web pages, PDFs, meetings, or videos without picking up a phone; freeze the screen to frame tiny or dense codes.",
+            "tier": "free",
+            "technical": "Global Ctrl + Alt + Q shortcut · Drag-and-drop and Ctrl + V clipboard decoding"
+          },
+          {
+            "name": "Safe link previews & suspicious URL warnings",
+            "summary": "Nothing opens automatically—see the real destination URL and security flags before deciding to visit.",
+            "tier": "free",
+            "technical": "Warnings for plain HTTP, bare IPs, URL shorteners, look-alike domains, and @ tricks"
+          },
+          {
+            "name": "Optional screen watch mode",
+            "summary": "Monitor the screen during presentations or video streams to capture incoming QR codes automatically.",
+            "tier": "free",
+            "technical": "Lightweight notification-area utility · Toggle on or off anytime"
+          }
+        ]
+      },
+      {
+        "id": "smart-cards-ocr",
+        "title": "Smart cards & OCR receipt reading",
+        "summary": "Structured actions for Wi-Fi, masked 2FA, e-invoices, and on-device OCR when there is no QR code.",
+        "items": [
+          {
+            "name": "Wi-Fi, 2FA, contact, and location cards",
+            "summary": "Join Wi-Fi networks in one click, inspect masked 2FA setup keys safely, and export contacts or locations cleanly.",
+            "tier": "free",
+            "technical": "One-click Wi-Fi join · Masked TOTP/2FA · Contacts (.vcf) and map coordinates"
+          },
+          {
+            "name": "Structured Turkish e-Invoice / e-Archive parsing",
+            "summary": "Extract tax IDs, dates, totals, and VAT fields from e-invoice QR codes into a clean card ready for CSV export.",
+            "tier": "free",
+            "technical": "Invoice field dictionary · One-click CSV / Excel-compatible export"
+          },
+          {
+            "name": "No QR? Offline Windows OCR for receipts & text",
+            "summary": "When a receipt or page has no QR code, on-device Windows OCR reads the text and structures receipt fields into an editable card.",
+            "tier": "free",
+            "technical": "Offline Windows OCR · Editable receipt fields · CSV, Excel, or summary QR export"
+          }
+        ]
+      },
+      {
+        "id": "local-transfer",
+        "title": "Local Wi-Fi phone transfers",
+        "summary": "Send and receive links, text, and files with your phone over local Wi-Fi—no cloud and no phone app needed.",
+        "items": [
+          {
+            "name": "Send to phone (links, text, and files)",
+            "summary": "Turn any link, note, or file on your PC into a local QR code and open or download it directly on your phone.",
+            "tier": "free",
+            "technical": "Ctrl + Alt + W shortcut · Strictly local network (LAN) transfer"
+          },
+          {
+            "name": "Receive from phone with explicit PC approval",
+            "summary": "Send photos or files from your phone’s browser with nothing to install; incoming files save only after you click Accept on your PC.",
+            "tier": "free",
+            "technical": "10-minute unguessable one-off local URL · Never auto-opens received files"
+          }
+        ]
+      },
+      {
+        "id": "generator-privacy",
+        "title": "QR generator & privacy",
+        "summary": "Branded QR creation verified live for scannability, backed by an open-source in-memory privacy design.",
+        "items": [
+          {
+            "name": "Branded QR generator with live scannability check",
+            "summary": "Customize colours, patterns, and centre logos while QRPeek verifies in real time that your finished code scans cleanly.",
+            "tier": "free",
+            "technical": "Automatic decode verification · PNG, SVG, and clipboard output"
+          },
+          {
+            "name": "Privacy-first open-source design",
+            "summary": "Screen captures stay in memory only, 2FA secrets never enter history, and sensitive values stay out of Windows clipboard sync.",
+            "tier": "free",
+            "technical": "GPL-3.0-or-later · No account, ads, analytics, or telemetry · About 2 MB of disk space"
+          }
+        ]
+      }
     ],
     "privacyHighlights": [
       "Screen captures are decoded in memory only and discarded immediately.",

@@ -28,6 +28,8 @@
     "shortDescription": "PDF’lerinizi açın, not alın, imzalayın, birleştirin ve düzenleyin — hesap, reklam veya abonelik olmadan, tamamen kendi bilgisayarınızda.",
     "description": "Bir sözleşmeyi imzalamak, iki dosyayı tek PDF yapmak ya da bir rapora not düşmek için belgelerinizi bir web sitesine yüklemeniz, hesap açmanız veya abonelik ödemeniz gerekmez. FolioPeek internete hiç bağlanmaz; uygulama paketinde ağ erişim yetkisi bile yoktur.",
     "featuresPageDescription": "FolioPeek’in tüm özelliklerini 6 kategoride ve Ücretsiz / Pro karşılaştırmasıyla inceleyin.",
+    "trustHeadline": "Belgeleriniz bilgisayarınızdan çıkmaz.",
+    "trustBody": "Ağ erişim izni, hesap, reklam veya telemetri yok; siz kaydetmedikçe dosyanız değişmez.",
     "priceBadge": "Ücretsiz · Pro ₺350",
     "pricingSummary": "Günlük tüm PDF işleri ücretsiz ve sınırsızdır. İş belgeleri için Pro tek seferliktir; abonelik yoktur.",
     "pricingTiers": [
@@ -389,6 +391,8 @@
     "shortDescription": "Open, annotate, sign, merge, and organize PDFs—with no accounts, no ads, and no subscriptions, strictly on your own PC.",
     "description": "Signing a contract, merging two files into one PDF, or marking up a report should not require uploading documents to a website, creating an account, or paying a monthly subscription. FolioPeek never connects to the internet—its package does not even declare network capability.",
     "featuresPageDescription": "Explore all FolioPeek features across 6 categories with a clear Free vs. Pro comparison.",
+    "trustHeadline": "Your files never leave this PC.",
+    "trustBody": "No network permission, no accounts, no ads, and no telemetry—your document changes only when you save.",
     "priceBadge": "Free · Pro $14.99",
     "pricingSummary": "Everyday PDF tools are free without limits. Pro for business workflows is a one-time purchase with no subscription.",
     "pricingTiers": [

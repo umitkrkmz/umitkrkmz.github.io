@@ -25,6 +25,9 @@ const rawShots =
 
 const hasFeaturesPage = Boolean(localized.featureGroups?.length);
 const featureGroupCount = localized.featureGroups?.length ?? 0;
+const hasProComparison = Boolean(
+  localized.featureGroups?.some((g) => g.items.some((i) => i.tier === 'pro'))
+);
 
 // Use clean text-free cardImage for the lead gallery slide on apps with cropped catalog hero images;
 // for apps with refreshed full-set screenshots (e.g. FolioPeek v2.0), show the lead screenshot directly.
@@ -114,9 +117,13 @@ const copy =
         fullSupportGuide: 'Tüm destek kılavuzu',
         githubRepoLink: isOpenSource ? 'GitHub deposu' : 'GitHub belgeleri',
         exploreAllFeatures: 'Tüm özellikleri incele',
-        compareFeaturesCta: `${featureGroupCount} kategoride tüm özellikleri ve Ücretsiz / Pro karşılaştırmasını incele`,
-        trustHeadline: 'Belgeleriniz bilgisayarınızdan çıkmaz.',
-        trustBody: 'Ağ erişim izni, hesap, reklam veya telemetri yok; siz kaydetmedikçe dosyanız değişmez.',
+        compareFeaturesCta: hasProComparison
+          ? `${featureGroupCount} kategoride tüm özellikleri ve Ücretsiz / Pro karşılaştırmasını incele`
+          : `${featureGroupCount} kategoride tüm özellikleri incele`,
+        trustHeadline: localized.trustHeadline ?? 'Belgeleriniz bilgisayarınızdan çıkmaz.',
+        trustBody:
+          localized.trustBody ??
+          'Ağ erişim izni, hesap, reklam veya telemetri yok; siz kaydetmedikçe dosyanız değişmez.',
         supportFaqLink: 'Destek ve SSS',
       }
     : {
@@ -143,9 +150,13 @@ const copy =
         fullSupportGuide: 'Full support guide',
         githubRepoLink: isOpenSource ? 'GitHub repository' : 'GitHub docs',
         exploreAllFeatures: 'Explore all features',
-        compareFeaturesCta: `Compare all features across ${featureGroupCount} categories (Free vs. Pro)`,
-        trustHeadline: 'Your files never leave this PC.',
-        trustBody: 'No network permission, no accounts, no ads, and no telemetry—your document changes only when you save.',
+        compareFeaturesCta: hasProComparison
+          ? `Compare all features across ${featureGroupCount} categories (Free vs. Pro)`
+          : `Explore all features across ${featureGroupCount} categories`,
+        trustHeadline: localized.trustHeadline ?? 'Your files never leave this PC.',
+        trustBody:
+          localized.trustBody ??
+          'No network permission, no accounts, no ads, and no telemetry—your document changes only when you save.',
         supportFaqLink: 'Support & FAQ',
       };
 ---
@@ -188,7 +199,7 @@ const copy =
             <span aria-hidden="true" class="text-xs text-ink-secondary">↗</span>
           </a>
         )}
-        {hasFeaturesPage && (
+        {hasFeaturesPage && !isOpenSource && (
           <a
             href={getLocalePath(locale, `/apps/${app.slug}/features/`)}
             class="inline-flex h-[48px] items-center justify-center gap-1.5 rounded-[14px] border border-border-subtle bg-white px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-apple"
@@ -547,6 +558,19 @@ const copy =
             </li>
           ))}
         </ol>
+
+        {hasFeaturesPage && (
+          <div class="mt-4 flex justify-start sm:justify-end">
+            <a
+              href={getLocalePath(locale, `/apps/${app.slug}/features/`)}
+              style={`color: ${theme.accent};`}
+              class="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80"
+            >
+              <span>{copy.compareFeaturesCta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        )}
       </div>
     )}
   </section>

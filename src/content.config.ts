@@ -58,6 +58,8 @@ const appLocaleSchema = z.object({
   features: z.array(z.string()).min(1),
   featureGroups: z.array(featureGroupSchema).min(1).optional(),
   featuresPageDescription: z.string().optional(),
+  trustHeadline: z.string().optional(),
+  trustBody: z.string().optional(),
   privacyHighlights: z.array(z.string()).min(1),
   cardImage: z.string(),
   cardImageAlt: z.string(),

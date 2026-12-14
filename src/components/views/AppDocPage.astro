@@ -25,7 +25,7 @@ const { Content, headings } = await render(doc);
 const changelogGroups =
   activeTab === 'changelog' ? parseChangelogGroups(doc.rendered?.html, locale) : [];
 const totalReleases = changelogGroups.reduce((sum, g) => sum + g.releases.length, 0);
-const useCollapsibleChangelog = activeTab === 'changelog' && totalReleases >= 4;
+const useCollapsibleChangelog = activeTab === 'changelog' && totalReleases >= 2;
 
 const h2Headings = headings.filter((h) => h.depth === 2);
 const techAnchorId = 'technical-details';

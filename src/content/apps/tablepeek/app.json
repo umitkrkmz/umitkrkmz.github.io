@@ -26,6 +26,9 @@
     "tagline": "Ekrandaki tabloları okuyup Excel’e düzgünce yapıştıran Windows aracı.",
     "shortDescription": "Web sayfasında, PDF’te, sunumda ya da kopyalanamayan bir uygulamada gördüğünüz tabloyu tek kısayolla seçin; sayıları, para birimleri ve tarihleriyle Excel’e gerçek değer olarak aktarın.",
     "description": "TablePeek, Windows’un yerleşik yazı tanıma (OCR) motorunu kullanarak tabloları tamamen kendi bilgisayarınızda okur. Stüdyo penceresinde sütun sınırlarını sürükleyerek düzeltebilir, hücreleri yeniden okuyabilir ve filtreli .xlsx ya da biçimli Excel tablosu olarak aktarabilirsiniz. İnternete hiç bağlanmaz.",
+    "featuresPageDescription": "TablePeek’in ekrandan tablo yakalama, Stüdyo düzenleyici ve Excel aktarım özelliklerini kategoriler hâlinde inceleyin.",
+    "trustHeadline": "Ekran görüntüleriniz cihazınızdan çıkmaz.",
+    "trustBody": "İnternete hiç bağlanmaz; yakalanan görüntüler yalnızca bellekte işlenir ve pencere kapatılınca temizlenir.",
     "priceBadge": "₺320 · Tek seferlik",
     "pricingSummary": "Microsoft Store üzerinden tek seferlik satın almadır; abonelik yoktur. Satın aldığınızda tüm özellikler sizindir. İsteğe bağlı teşekkür eklentileri yalnızca kozmetik renk temaları ve simge seçenekleri açar.",
     "pricingTiers": [
@@ -55,6 +58,90 @@
       "Para, yüzde, sayı ve tarihleri Excel’e metin değil gerçek değer olarak aktarma (TR / EN / sistem biçimi)",
       "Yalnızca değerler ya da dolgu, kalınlık, hizalama ve kenarlıkları koruyan biçimli yapıştırma",
       "Filtreli Excel tablosu ve sabit başlık satırıyla doğrudan .xlsx dosyası kaydetme"
+    ],
+    "featureGroups": [
+      {
+        "id": "capture-reading",
+        "title": "Tablo yakalama ve okuma",
+        "summary": "Tek kısayolla ekrandan, resim dosyasından veya panodan kenarlıklı, çizgisiz ve e-tablo görüntülerini okuma.",
+        "defaultOpen": true,
+        "items": [
+          {
+            "name": "Tek kısayolla ekran, görsel ve pano yakalama",
+            "summary": "Web sayfasındaki, PDF’teki, sunumdaki veya kopyalanamayan bir uygulamadaki tabloyu çerçeveleyin ya da görsel/panodan doğrudan açın.",
+            "tier": "free",
+            "technical": "Ctrl + Alt + Shift + T genel kısayolu · Yerel Windows OCR motoruyla çevrimdışı okuma"
+          },
+          {
+            "name": "Kenarlıklı, çizgisiz ve e-tablo tespiti",
+            "summary": "Çizgili veya çizgisiz tablolarda satır ve sütun yapısını kendiliğinden algılar; hizalamayı korur.",
+            "tier": "free",
+            "technical": "Otomatik ızgara ve boşluk analizi · Birleşik hücre desteği"
+          },
+          {
+            "name": "E-tablo başlıklarını otomatik ayıklama",
+            "summary": "Excel veya Google E-Tablolar ekran görüntüsü yakaladığınızda sol satır numaralarını ve üst sütun harflerini (A, B, C…) tabloya karıştırmadan temizler.",
+            "tier": "free",
+            "technical": "Satır indeksi ve sütun başlığı şeridi algılama"
+          }
+        ]
+      },
+      {
+        "id": "studio-accuracy",
+        "title": "Stüdyo düzenleyici ve doğruluk",
+        "summary": "Görselin üzerinde sütun sınırlarını ayarlama, tek hücre yeniden okuma ve akıllı OCR hata düzeltmesi.",
+        "items": [
+          {
+            "name": "Görsel üzerinde sütun ve hücre düzenleme",
+            "summary": "Stüdyo ekranında sütun çizgilerini doğrudan görselin üstünde sürükleyin; hücreleri birleştirin, bölün, yeniden okuyun ve her adımı geri alın.",
+            "tier": "free",
+            "technical": "Tek hücre OCR yenileme · Sürüklenebilir mavi sütun ayırıcıları · Geri alma geçmişi"
+          },
+          {
+            "name": "Akıllı OCR düzeltmesi (tahmin yürütmeden)",
+            "summary": "Sık görülen karakter karışıklıklarını sayısal bağlamda düzeltir; emin olamadığı hücreyi uydurmak yerine açıkça bırakır.",
+            "tier": "free",
+            "technical": "0/O, 1/I, kayıp nokta/virgül, ₺ ve % işaretleri için bağlamsal denetim"
+          },
+          {
+            "name": "Yerel dil paketi denetimi",
+            "summary": "Windows’ta yüklü OCR dil paketlerini uygulama içinden kontrol edin; Türkçe veya İngilizce paket eksikse tek tıkla Windows ayarlarına geçin.",
+            "tier": "free",
+            "technical": "Windows yerleşik OCR dil paketleri · TR ve EN arayüz, açık/koyu tema"
+          }
+        ]
+      },
+      {
+        "id": "excel-privacy",
+        "title": "Excel aktarımı ve gizlilik",
+        "summary": "Gerçek sayısal veri tipleri, biçimli yapıştırma, doğrudan .xlsx kaydı ve tam çevrimdışı mimari.",
+        "items": [
+          {
+            "name": "Metin değil gerçek değer olarak aktarım",
+            "summary": "Para birimleri, yüzdeler, ondalık sayılar ve tarihler Excel’e hemen formül ve toplama yapabileceğiniz gerçek değer olarak geçer.",
+            "tier": "free",
+            "technical": "TR / EN / sistem yerel ayarlarına uygun sayı ve tarih ayrıştırma"
+          },
+          {
+            "name": "Biçimli yapıştırma veya yalnızca değerler",
+            "summary": "İsterseniz yalnızca ham değerleri, isterseniz dolgu rengi, kalın yazı, hizalama, kenarlık ve birleşik hücreleri koruyarak yapıştırın.",
+            "tier": "free",
+            "technical": "HTML + TSV pano biçimleriyle Excel uyumlu yapıştırma"
+          },
+          {
+            "name": "Filtreli .xlsx çalışma kitabı olarak kaydetme",
+            "summary": "Tabloyu filtreli Excel tablosu ve sabitlenmiş başlık satırıyla doğrudan kullanıma hazır .xlsx dosyası olarak kaydedin.",
+            "tier": "free",
+            "technical": "Sabit üst satır · Otomatik filtreli Excel tablosu"
+          },
+          {
+            "name": "Tamamen çevrimdışı ve bellekte işlem",
+            "summary": "Uygulamanın ağ kodu yoktur; yakalanan ekran görüntüleri diske yazılmaz ve pencere kapandığında bellekten silinir.",
+            "tier": "free",
+            "technical": "Hesap, reklam, analiz veya telemetri yok · Tek seferlik Store lisansı (teşekkür eklentileri yalnızca kozmetiktir)"
+          }
+        ]
+      }
     ],
     "privacyHighlights": [
       "İnternete hiç bağlanmaz; uygulamanın ağ kodu yoktur.",
@@ -111,6 +198,9 @@
     "tagline": "Read tables right off your screen and paste them cleanly into Excel.",
     "shortDescription": "Draw a box around any table in a web page, PDF, slide deck, or locked app; TablePeek reads it offline with Windows OCR and sends real numbers, currencies, and dates to Excel.",
     "description": "TablePeek runs entirely on your PC using built-in Windows text recognition. Adjust column dividers right over the image in the Studio, re-read individual cells, and export formatted cells or a filtered .xlsx workbook—without ever connecting to the internet.",
+    "featuresPageDescription": "Explore TablePeek’s on-screen table capture, Studio editor, and clean Excel export features by category.",
+    "trustHeadline": "Your captures never leave this PC.",
+    "trustBody": "Never connects to the internet; screenshots are processed strictly in memory and cleared as soon as the window closes.",
     "priceBadge": "$7.49 · One-time",
     "pricingSummary": "One-time purchase on the Microsoft Store with no subscription. All table recognition, Studio editing, and Excel export features are included. Optional thank-you add-ons unlock cosmetic extras only.",
     "pricingTiers": [
@@ -140,6 +230,90 @@
       "Sends money, percentages, numbers, and dates into Excel as real values rather than plain text",
       "Copy values only or formatted paste preserving fills, bold text, alignment, borders, and merged cells",
       "Save directly as an .xlsx workbook with a filtered Excel table and frozen header row"
+    ],
+    "featureGroups": [
+      {
+        "id": "capture-reading",
+        "title": "Table capture & recognition",
+        "summary": "Capture bordered tables, borderless tables, and spreadsheet screenshots from screen, images, or clipboard.",
+        "defaultOpen": true,
+        "items": [
+          {
+            "name": "One-shortcut screen, image, and clipboard capture",
+            "summary": "Frame any table inside a browser, PDF, slide deck, or locked desktop app, or open directly from an image file or clipboard.",
+            "tier": "free",
+            "technical": "Global Ctrl + Alt + Shift + T shortcut · Offline built-in Windows OCR"
+          },
+          {
+            "name": "Bordered, borderless, and spreadsheet detection",
+            "summary": "Automatically detects rows and columns across gridlines, whitespace-aligned tables, and merged headers.",
+            "tier": "free",
+            "technical": "Automatic grid & column gap detection · Merged cell handling"
+          },
+          {
+            "name": "Automatic spreadsheet chrome stripping",
+            "summary": "Removes row numbers and column letters (A, B, C…) automatically when capturing screenshots of spreadsheets.",
+            "tier": "free",
+            "technical": "Row-index and column-letter header stripping"
+          }
+        ]
+      },
+      {
+        "id": "studio-accuracy",
+        "title": "Studio editor & accuracy",
+        "summary": "Refine column borders directly over the screenshot, re-read single cells, and fix common OCR mistakes safely.",
+        "items": [
+          {
+            "name": "Visual column & cell editing in Studio",
+            "summary": "Drag column dividers right over the captured image, merge or split cells, re-read individual cells, and undo any edit.",
+            "tier": "free",
+            "technical": "Single-cell OCR re-read · Draggable column dividers · Step-by-step undo"
+          },
+          {
+            "name": "Context-aware OCR cleanup without hallucination",
+            "summary": "Repairs typical numeric OCR mix-ups while keeping uncertain cells transparent instead of guessing.",
+            "tier": "free",
+            "technical": "0/O, 1/I, missing decimal/thousand separators, currency symbols, and % checks"
+          },
+          {
+            "name": "Built-in Windows OCR language check",
+            "summary": "Inspect installed Windows OCR languages right inside Settings and jump straight to Windows language packs if needed.",
+            "tier": "free",
+            "technical": "Windows OCR language packs · English & Turkish UI · Light and dark themes"
+          }
+        ]
+      },
+      {
+        "id": "excel-privacy",
+        "title": "Excel export & privacy",
+        "summary": "Typed numeric values, formatted paste, filtered .xlsx workbooks, and strictly offline in-memory processing.",
+        "items": [
+          {
+            "name": "Real numbers, currencies, and dates in Excel",
+            "summary": "Sends money, percentages, numbers, and dates as real Excel values ready for formulas rather than plain text.",
+            "tier": "free",
+            "technical": "TR / EN / system locale-aware number and date parsing"
+          },
+          {
+            "name": "Formatted paste or values-only copy",
+            "summary": "Copy raw values only, or paste directly into Excel while keeping fills, bold styling, alignment, borders, and merged cells.",
+            "tier": "free",
+            "technical": "Excel-friendly HTML + TSV clipboard formats"
+          },
+          {
+            "name": "Direct filtered .xlsx workbook export",
+            "summary": "Save a ready-to-use Excel file with an auto-filtered table and frozen header row in one click.",
+            "tier": "free",
+            "technical": "Frozen top header row · Filtered native Excel table"
+          },
+          {
+            "name": "Strictly offline, in-memory processing",
+            "summary": "Contains no network upload code; captures live only in memory and are discarded when you close the Studio.",
+            "tier": "free",
+            "technical": "No accounts, ads, analytics, or telemetry · One-time Store purchase (thank-you add-ons are cosmetic only)"
+          }
+        ]
+      }
     ],
     "privacyHighlights": [
       "Never connects to the internet; contains no network upload code.",

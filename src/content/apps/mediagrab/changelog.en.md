@@ -4,8 +4,20 @@ docType: changelog
 lang: en
 title: MediaGrab — Release Notes
 description: Notable changes and fixes across MediaGrab releases.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-14"
 ---
+
+## v2.5.5 — 2026-12-14
+
+### Changed
+
+* **Updated the bundled download engine:** `yt-dlp 2026.12.12`.
+
+## v2.5.4 — 2026-12-06
+
+### Changed
+
+* **Updated the bundled download engine:** `yt-dlp 2026.12.06` and its `yt-dlp-ejs 0.9.0` component for YouTube.
 
 ## v2.5.3 — 2026-11-24
 

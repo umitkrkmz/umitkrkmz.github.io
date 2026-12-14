@@ -4,8 +4,20 @@ docType: changelog
 lang: tr
 title: MediaGrab — Sürüm Notları
 description: MediaGrab sürümlerindeki önemli yenilikler ve düzeltmeler.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-14"
 ---
+
+## v2.5.5 — 2026-12-14
+
+### Değiştirilen
+
+* **Paketlenen indirme motoru güncellendi:** `yt-dlp 2026.12.12`.
+
+## v2.5.4 — 2026-12-06
+
+### Değiştirilen
+
+* **Paketlenen indirme motoru güncellendi:** `yt-dlp 2026.12.06` ve YouTube için kullandığı `yt-dlp-ejs 0.9.0`.
 
 ## v2.5.3 — 2026-11-24
 

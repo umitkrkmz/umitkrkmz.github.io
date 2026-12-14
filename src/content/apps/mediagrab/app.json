@@ -2,8 +2,8 @@
   "slug": "mediagrab",
   "name": "MediaGrab",
   "order": 4,
-  "version": "2.5.3",
-  "releaseDate": "2026-11-24",
+  "version": "2.5.5",
+  "releaseDate": "2026-12-14",
   "storeId": "9PPKZMBMHTH9",
   "storeUrl": "https://apps.microsoft.com/detail/9PPKZMBMHTH9",
   "githubUrl": "https://github.com/umitkrkmz/mediagrab",
@@ -27,18 +27,31 @@
     "tagline": "1700’den fazla siteden kendi bilgisayarınızda düzenli kişisel video ve ses arşivi kurun.",
     "shortDescription": "Bağlantıyı yapıştırın, kaliteyi seçin ve indirin. Çalma listeleri, altyazılar, kanal takibi, yerleşik oynatıcı ve yerel ağdan telefon desteği — hesap yok, reklam yok, telemetri yok.",
     "description": "MediaGrab, yt-dlp ve FFmpeg gücünü sade ve yerel çalışan bir arayüzde toplar. Her indirme kanala göre kendi klasörüne kaydedilir; indirme geçmişi, istatistikler, yerleşik oynatıcı ve aynı ağdaki telefonunuzdan QR kodla kullanım dâhildir. Verileriniz kendi cihazınızda kalır.",
+    "featuresPageDescription": "MediaGrab’ın 1700+ site indirme, çalma listesi, kanal takibi, yerleşik oynatıcı ve yerel ağdan telefon erişimi özelliklerini inceleyin.",
+    "trustHeadline": "Arşiviniz yalnızca kendi cihazınızda kalır.",
+    "trustBody": "Geliştirici sunucusu, hesap, reklam veya telemetri yok; uzaktan erişim yalnızca yerel ağınızla sınırlıdır (GPL-3.0).",
     "priceBadge": "Store ₺100 · GitHub’da ücretsiz",
-    "pricingSummary": "GitHub’daki Windows kurulum dosyası (MediaGrabSetup.exe), Docker imajı ve kaynak kod tamamen ücretsizdir (GPL-3.0). Microsoft Store sürümü aynı uygulamadır; tek tıkla kurulum, SmartScreen uyarısız çalıştırma ve otomatik güncellemeler sunar.",
+    "pricingSummary": "GitHub’daki Windows kurulum dosyası, Docker imajı ve kaynak kod tamamen ücretsizdir (GPL-3.0). Microsoft Store sürümü aynı uygulamadır; tek tıkla kurulum, SmartScreen uyarısız çalıştırma ve otomatik güncellemeler sunar.",
     "pricingTiers": [
       {
         "label": "Microsoft Store (Otomatik Güncelleme)",
         "price": "₺100",
-        "note": "Tek seferlik satın alma. Tek tıkla kurulum, SmartScreen uyarısı yok, güncellemeler Store’dan gelir."
+        "note": "Tek seferlik satın alma. Tek tıkla kurulum, SmartScreen uyarısı yok, güncellemeler Store’dan gelir.",
+        "highlights": [
+          "Tek tıkla kurulum ve Windows SmartScreen uyarısız güvenli çalıştırma",
+          "Uygulama ve paketlenen yt-dlp güncellemeleri Store üzerinden otomatik gelir",
+          "Tüm indirme, kanal takibi, oynatıcı ve telefon erişimi özellikleri eksiksiz"
+        ]
       },
       {
         "label": "GitHub & Docker (Açık Kaynak)",
         "price": "Ücretsiz",
-        "note": "MediaGrabSetup.exe, Docker Compose (amd64/arm64) ve tam kaynak kodu GPL-3.0-or-later lisansıyla açık."
+        "note": "MediaGrabSetup.exe, Docker Compose (amd64/arm64) ve tam kaynak kodu GPL-3.0-or-later lisansıyla açık.",
+        "highlights": [
+          "Hepsi bir arada MediaGrabSetup.exe (Python, FFmpeg ve Deno dâhil)",
+          "Linux, macOS ve Raspberry Pi için Docker Compose (amd64 / arm64) desteği",
+          "Store sürümüyle %100 aynı özellik seti ve açık kaynak (GPL-3.0-or-later)"
+        ]
       }
     ],
     "requirements": [
@@ -56,6 +69,97 @@
       "Aranabilir indirme geçmişi, istatistikler ve uygulama içi yerleşik video/ses oynatıcı",
       "Aynı ağdaki telefonunuzun tarayıcısından QR kodla uzaktan kullanım (telefon uygulaması gerekmez)",
       "Hesap yok, reklam yok, telemetri yok; açık kaynak (GPL-3.0)"
+    ],
+    "featureGroups": [
+      {
+        "id": "download-formats",
+        "title": "Video ve ses indirme",
+        "summary": "1700’den fazla desteklenen site, gerçek çözünürlük seçimi, ses birleştirme ve kapak/etiketli ses arşivi.",
+        "defaultOpen": true,
+        "items": [
+          {
+            "name": "1700’den fazla siteden hızlı indirme",
+            "summary": "Video, müzik, podcast ve açık arşiv bağlantılarını yapıştırın; uygun tüm kalite, ses parçası ve altyazıları anında görün.",
+            "tier": "free",
+            "technical": "Güncel yt-dlp 2026.12.12, yt-dlp-ejs, FFmpeg ve Deno paketli"
+          },
+          {
+            "name": "Sesle birleştirilmiş MP4 video ve yüksek kaliteli ses",
+            "summary": "Mevcut her çözünürlükte temiz MP4 video ya da kapak resmi ve parça etiketleriyle Opus, M4A ve MP3 ses indirin.",
+            "tier": "free",
+            "technical": "FFmpeg otomatik birleştirme · Standart dışı yüksekliklerde (ör. 1020p) gerçek çözünürlük bilgisi"
+          },
+          {
+            "name": "Uzun YouTube HLS indirmelerinde kararlılık",
+            "summary": "Yalnızca HLS sunulan uzun videolarda parçaları sırayla indirerek indirme ortasında kesilme sorunlarını önler.",
+            "tier": "free",
+            "technical": "Sıralı parça indirme · İsteğe bağlı çerez (cookies) desteği yalnızca hedef siteye gönderilir"
+          }
+        ]
+      },
+      {
+        "id": "playlists-channels",
+        "title": "Çalma listeleri, altyazı ve kanal takibi",
+        "summary": "Toplu liste kuyruğu, altyazı/metin dökümü indirme ve takip edilen kanallarda yeni içerik bildirimi.",
+        "items": [
+          {
+            "name": "Çalma listesi aralık kuyruğu",
+            "summary": "Büyük çalma listelerinin tamamını veya yalnızca istediğiniz aralığı tek tıkla indirme kuyruğuna ekleyin.",
+            "tier": "free",
+            "technical": "Canlı indirme ilerleme çubuğu ve sıralı kuyruk yönetimi"
+          },
+          {
+            "name": "Altyazı ve metin dökümü indirme",
+            "summary": "Videolarla eşleşen altyazıları ve okunabilir metin dökümlerini (transkript) aynı anda arşivleyin.",
+            "tier": "free",
+            "technical": "Çok dilli altyazı seçimi ve yan dosya kaydı"
+          },
+          {
+            "name": "Kanal takibi ve otomatik arşivleme",
+            "summary": "Favori kanallarınızı takip edin; yeni video veya yayın geldiğinde bildirim alın ya da otomatik olarak arşivinize ekleyin.",
+            "tier": "free",
+            "technical": "Yerel takip listesi · Ayarlar → Yedekle ile dışa/içe aktarılabilir"
+          }
+        ]
+      },
+      {
+        "id": "archive-player",
+        "title": "Düzenli arşiv ve yerleşik oynatıcı",
+        "summary": "Kanala göre otomatik klasörleme, aranabilir geçmiş, yerel istatistikler ve uygulama içi oynatıcı.",
+        "items": [
+          {
+            "name": "Kanala göre düzenli klasör arşivi",
+            "summary": "Her indirme kanala göre kendi klasörüne kaydedilir; dilediğiniz zaman tüm arşivi yeni bir diske güvenle taşıyabilirsiniz.",
+            "tier": "free",
+            "technical": "Yan .json meta veri kayıtları · Ayarlanabilir indirme klasörü ve güvenli taşıma"
+          },
+          {
+            "name": "Aranabilir geçmiş, istatistikler ve yerleşik oynatıcı",
+            "summary": "İndirdiklerinizi kanala ve türe göre filtreleyin, depolama özetini görün ve uygulama içindeki oynatıcıyla anında izleyin.",
+            "tier": "free",
+            "technical": "Gerçek çözünürlük ve kodek inceleme · Açık ve koyu tema · Türkçe ve İngilizce arayüz"
+          }
+        ]
+      },
+      {
+        "id": "remote-privacy",
+        "title": "Yerel ağdan telefon erişimi ve gizlilik",
+        "summary": "Aynı Wi-Fi’daki telefondan QR kodla kullanım, Docker çoklu platform desteği ve sunucusuz yerel mimari.",
+        "items": [
+          {
+            "name": "Telefondan QR kodla uzaktan kullanım",
+            "summary": "Hiçbir mobil uygulama kurmadan, aynı Wi-Fi ağındaki telefonunuzun tarayıcısından indirme başlatıp dosyaları yönetin.",
+            "tier": "free",
+            "technical": "PBKDF2 özetli parola koruması · Yalnızca yerel ağ (LAN) erişimi · Akıllı ev ağı IP tespiti"
+          },
+          {
+            "name": "Çoklu platform ve gizlilik odaklı açık kaynak",
+            "summary": "Windows’ta bildirim alanı simgesiyle sessiz çalışır; Linux, macOS ve Raspberry Pi’da Docker ile kurulur.",
+            "tier": "free",
+            "technical": "GPL-3.0-or-later · Geliştirici sunucusu, hesap, reklam veya telemetri yok · Docker amd64/arm64"
+          }
+        ]
+      }
     ],
     "privacyHighlights": [
       "Geliştiriciye ait hiçbir sunucu yoktur; indirmeleriniz, geçmişiniz ve ayarlarınız yalnızca cihazınızda kalır.",
@@ -127,18 +231,31 @@
     "tagline": "Build a tidy personal video and audio archive from 1700+ sites, right on your own PC.",
     "shortDescription": "Paste a link, pick the quality, and download. Playlists, subtitles, channel following, a built-in player, and local phone access via QR code—no account, no ads, no telemetry.",
     "description": "MediaGrab wraps yt-dlp and FFmpeg in a clean, local-first interface. Downloads are neatly organized into channel folders with searchable history, statistics, a built-in media player, and optional QR-code access from your phone on the same Wi-Fi—all staying on your own machine.",
+    "featuresPageDescription": "Explore MediaGrab’s 1700+ site downloads, playlists, channel following, built-in player, and local phone access features.",
+    "trustHeadline": "Your archive stays strictly on your own device.",
+    "trustBody": "No developer server, no accounts, no ads, and no telemetry; optional Remote Access stays on your local network (GPL-3.0).",
     "priceBadge": "Store $4.99 · Free on GitHub",
-    "pricingSummary": "The Windows installer (MediaGrabSetup.exe), Docker image, and full source code on GitHub are free under GPL-3.0-or-later. The Microsoft Store edition is the same app with one-click install, no SmartScreen warning, and automatic updates.",
+    "pricingSummary": "The Windows installer, Docker image, and full source code on GitHub are free under GPL-3.0-or-later. The Microsoft Store edition is the exact same app with one-click install, no SmartScreen warning, and automatic updates.",
     "pricingTiers": [
       {
         "label": "Microsoft Store (Auto-Updates)",
         "price": "$4.99",
-        "note": "One-time purchase. One-click install, no SmartScreen warning, automatic updates through the Store."
+        "note": "One-time purchase. One-click install, no SmartScreen warning, automatic updates through the Store.",
+        "highlights": [
+          "One-click install with no Windows SmartScreen warnings",
+          "Automatic app and bundled yt-dlp updates delivered through the Store",
+          "Every download, channel following, player, and local phone feature included"
+        ]
       },
       {
         "label": "GitHub & Docker (Open Source)",
         "price": "Free",
-        "note": "Windows installer, Docker Compose (amd64/arm64), and full source code under GPL-3.0-or-later."
+        "note": "Windows installer, Docker Compose (amd64/arm64), and full source code under GPL-3.0-or-later.",
+        "highlights": [
+          "All-in-one MediaGrabSetup.exe (bundles Python, FFmpeg, and Deno)",
+          "Docker Compose support (amd64 / arm64) for Linux, macOS, and Raspberry Pi",
+          "100% identical feature set to Store and full source code (GPL-3.0-or-later)"
+        ]
       }
     ],
     "requirements": [
@@ -156,6 +273,97 @@
       "Searchable download history, local statistics, and a built-in video and audio player",
       "Use from your phone’s browser on the same local network via QR code—no phone app required",
       "No account, no ads, no telemetry; open source (GPL-3.0)"
+    ],
+    "featureGroups": [
+      {
+        "id": "download-formats",
+        "title": "Video & audio downloads",
+        "summary": "1700+ supported sites, real resolution labels, automatic audio merging, and tagged audio archiving.",
+        "defaultOpen": true,
+        "items": [
+          {
+            "name": "Fast downloads from 1700+ sites",
+            "summary": "Paste links from video, music, podcast, and public archive platforms to inspect every available quality, audio track, and subtitle.",
+            "tier": "free",
+            "technical": "Bundles yt-dlp 2026.12.12, yt-dlp-ejs, FFmpeg, and Deno"
+          },
+          {
+            "name": "Merged MP4 video & tagged audio formats",
+            "summary": "Download audio-merged MP4 video at any available resolution, or Opus, M4A, and MP3 audio complete with cover art and metadata tags.",
+            "tier": "free",
+            "technical": "Automatic FFmpeg muxing · Shows true height on non-standard videos (e.g. 1020p)"
+          },
+          {
+            "name": "Reliable long YouTube HLS downloads",
+            "summary": "Fetches HLS-only YouTube fragments sequentially to prevent mid-download expiration errors on long videos.",
+            "tier": "free",
+            "technical": "Sequential HLS fetching · Optional cookies are sent only to the matching source site"
+          }
+        ]
+      },
+      {
+        "id": "playlists-channels",
+        "title": "Playlists, subtitles & channel following",
+        "summary": "Range-based playlist queuing, subtitle and transcript capture, and new-upload tracking for favourite channels.",
+        "items": [
+          {
+            "name": "One-click playlist range queuing",
+            "summary": "Queue an entire playlist or pick a specific range of items with live progress tracking.",
+            "tier": "free",
+            "technical": "Live queue progress bar and sequential download management"
+          },
+          {
+            "name": "Subtitles & readable transcripts",
+            "summary": "Download matching subtitles and clean text transcripts right alongside your videos.",
+            "tier": "free",
+            "technical": "Multi-language subtitle picker and sidecar file storage"
+          },
+          {
+            "name": "Channel following & automatic archiving",
+            "summary": "Follow channels to get notified of new uploads or archive fresh releases automatically.",
+            "tier": "free",
+            "technical": "Local subscription list · Exportable/importable via Settings → Backup"
+          }
+        ]
+      },
+      {
+        "id": "archive-player",
+        "title": "Organized archive & built-in player",
+        "summary": "Automatic channel folders, searchable history, local storage statistics, and an in-app media player.",
+        "items": [
+          {
+            "name": "Tidy channel-grouped folder archive",
+            "summary": "Every download lands in its channel’s own folder, with safe migration whenever you move your archive to another drive.",
+            "tier": "free",
+            "technical": "Sidecar .json metadata files · Configurable downloads folder and safe migration"
+          },
+          {
+            "name": "Searchable history, stats & built-in player",
+            "summary": "Filter past downloads by channel or format, inspect storage stats, and watch or listen directly inside the app.",
+            "tier": "free",
+            "technical": "True resolution and codec inspection · Light & dark themes · English and Turkish UI"
+          }
+        ]
+      },
+      {
+        "id": "remote-privacy",
+        "title": "Local phone access & privacy",
+        "summary": "Use from your phone’s browser via QR code on the same Wi-Fi, run via Docker, and keep all data local.",
+        "items": [
+          {
+            "name": "Remote phone access via QR code",
+            "summary": "Queue downloads and browse your archive from your phone’s browser on the same Wi-Fi—no mobile app required.",
+            "tier": "free",
+            "technical": "PBKDF2-hashed password protection · Local network (LAN) only · Automatic home adapter detection"
+          },
+          {
+            "name": "Cross-platform & open-source local design",
+            "summary": "Runs quietly from the Windows system tray, or deploy via Docker on Linux, macOS, and Raspberry Pi.",
+            "tier": "free",
+            "technical": "GPL-3.0-or-later · No developer server, accounts, ads, or telemetry · Docker amd64/arm64"
+          }
+        ]
+      }
     ],
     "privacyHighlights": [
       "No developer-operated server; your downloads, history, and settings stay strictly on your device.",

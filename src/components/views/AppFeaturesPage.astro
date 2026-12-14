@@ -18,6 +18,7 @@ const groups = localized.featureGroups ?? [];
 
 const freeTier = localized.pricingTiers[0];
 const proTier = localized.pricingTiers[1];
+const isOpenSource = app.sourceModel === 'open-source';
 
 const totalItems = groups.reduce((sum, g) => sum + g.items.length, 0);
 const freeCount = groups.reduce(
@@ -28,55 +29,76 @@ const proOnlyCount = groups.reduce(
   (sum, g) => sum + g.items.filter((i) => i.tier === 'pro').length,
   0
 );
+const hasProComparison = proOnlyCount > 0;
 
 const copy =
   locale === 'tr'
     ? {
         pageTitle: `${app.name} — Özellikler`,
-        heading: 'Özellikler ve Sürüm Karşılaştırması',
+        heading: hasProComparison ? 'Özellikler ve Sürüm Karşılaştırması' : 'Özellikler',
         freeCol: 'Ücretsiz',
         proCol: 'Pro',
         proSubtitle: proTier ? `${proTier.price} · tek seferlik` : 'Tek seferlik',
+        allIncludedBadge: 'Tüm özellikler dâhil',
+        openSourceBadge: 'Açık Kaynak · GPL-3.0',
         includedLabel: 'Dâhil',
         notIncludedLabel: 'Dâhil değil',
         categoriesNavLabel: 'Özellik kategorileri',
-        summaryStats: (total: number, free: number, pro: number) =>
-          `${groups.length} kategoride ${total} özellik · ${free} Ücretsiz, ${pro} Pro`,
-        groupMeta: (free: number, pro: number) =>
-          pro > 0 && free > 0
-            ? `${free} Ücretsiz · ${pro} Pro`
-            : pro > 0
-              ? `${pro} Pro`
-              : `${free} Ücretsiz`,
+        summaryStats: hasProComparison
+          ? `${groups.length} kategoride ${totalItems} özellik · ${freeCount} Ücretsiz, ${proOnlyCount} Pro`
+          : `${groups.length} kategoride ${totalItems} özellik · Tüm özellikler tek sürümde eksiksiz`,
+        groupMeta: (count: number, free: number, pro: number) =>
+          hasProComparison
+            ? pro > 0 && free > 0
+              ? `${free} Ücretsiz · ${pro} Pro`
+              : pro > 0
+                ? `${pro} Pro`
+                : `${free} Ücretsiz`
+            : `${count} özellik`,
         techToggle: 'Teknik ayrıntı',
+        freeOnGithub: 'GitHub’da ücretsiz',
         ctaTitle: `${app.name} v${app.version} hazır`,
-        ctaBody:
-          'Günlük PDF işlerinin tamamı ücretsiz ve çevrimdışıdır. Pro eklentisini yalnızca ihtiyacınız olduğunda uygulama içinden tek seferlik açabilirsiniz.',
+        ctaBody: hasProComparison
+          ? 'Günlük PDF işlerinin tamamı ücretsiz ve çevrimdışıdır. Pro eklentisini yalnızca ihtiyacınız olduğunda uygulama içinden tek seferlik açabilirsiniz.'
+          : isOpenSource
+            ? 'Microsoft Store ve GitHub sürümleri %100 aynı özelliklere sahiptir. Store tek tıkla kurulum ve otomatik güncellemeler sunar; GitHub sürümü ücretsiz ve açık kaynaktır.'
+            : 'Tek seferlik satın almayla tüm özellikler kalıcı olarak sizindir; abonelik veya özellik kilidi yoktur.',
         supportLink: 'Destek ve SSS',
         changelogLink: 'Sürüm Notları',
         privacyLink: 'Gizlilik Politikası',
       }
     : {
         pageTitle: `${app.name} — Features`,
-        heading: 'Features & Edition Comparison',
+        heading: hasProComparison ? 'Features & Edition Comparison' : 'Features',
         freeCol: 'Free',
         proCol: 'Pro',
         proSubtitle: proTier ? `${proTier.price} · one-time` : 'One-time',
+        allIncludedBadge: 'All features included',
+        openSourceBadge: 'Open Source · GPL-3.0',
         includedLabel: 'Included',
         notIncludedLabel: 'Not included',
         categoriesNavLabel: 'Feature categories',
-        summaryStats: (total: number, free: number, pro: number) =>
-          `${total} features across ${groups.length} categories · ${free} Free, ${pro} Pro`,
-        groupMeta: (free: number, pro: number) =>
-          pro > 0 && free > 0
-            ? `${free} Free · ${pro} Pro`
-            : pro > 0
-              ? `${pro} Pro`
-              : `${free} Free`,
+        summaryStats: hasProComparison
+          ? `${totalItems} features across ${groups.length} categories · ${freeCount} Free, ${proOnlyCount} Pro`
+          : `${totalItems} features across ${groups.length} categories · Every feature included`,
+        groupMeta: (count: number, free: number, pro: number) =>
+          hasProComparison
+            ? pro > 0 && free > 0
+              ? `${free} Free · ${pro} Pro`
+              : pro > 0
+                ? `${pro} Pro`
+                : `${free} Free`
+            : count === 1
+              ? '1 feature'
+              : `${count} features`,
         techToggle: 'Technical details',
+        freeOnGithub: 'Free on GitHub',
         ctaTitle: `${app.name} v${app.version} is ready`,
-        ctaBody:
-          'All everyday PDF tools are free and strictly offline. Upgrade to Pro inside the app whenever you need business workflows—one-time purchase, no subscription.',
+        ctaBody: hasProComparison
+          ? 'All everyday PDF tools are free and strictly offline. Upgrade to Pro inside the app whenever you need business workflows—one-time purchase, no subscription.'
+          : isOpenSource
+            ? 'The Microsoft Store and GitHub editions share the exact same features. Store offers one-click install and automatic updates; GitHub is free and open source.'
+            : 'One-time purchase unlocks every feature permanently—no subscriptions and no locked core tools.',
         supportLink: 'Support & FAQ',
         changelogLink: 'Changelog',
         privacyLink: 'Privacy Policy',
@@ -90,7 +112,7 @@ const copy =
   pageTitle={copy.pageTitle}
   pageDescription={localized.featuresPageDescription ?? localized.pricingSummary}
 >
-  <!-- 1. Editorial Page Header + Compact Tier Legend -->
+  <!-- 1. Editorial Page Header + Compact Edition Legend -->
   <header class="border-b border-border-subtle pb-7">
     <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl">
@@ -101,34 +123,54 @@ const copy =
           {localized.pricingSummary}
         </p>
         <p class="mt-2 text-xs font-medium text-ink-secondary">
-          {copy.summaryStats(totalItems, freeCount, proOnlyCount)}
+          {copy.summaryStats}
         </p>
       </div>
 
       <!-- Compact Edition Legend -->
-      <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-[13px]">
-        <span class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-google px-3.5 py-1.5 font-medium text-ink-primary">
-          <span aria-hidden="true" class="h-2 w-2 rounded-full bg-emerald-600"></span>
-          <span>{freeTier?.price ?? copy.freeCol}</span>
-        </span>
-        {proTier && (
-          <span
-            style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText}; border-color: ${theme.borderTint};`}
-            class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-semibold"
-          >
-            <span aria-hidden="true" style={`background-color: ${theme.accent};`} class="h-2 w-2 rounded-full"></span>
-            <span>{copy.proCol} · {copy.proSubtitle}</span>
-          </span>
+      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-[13px] lg:shrink-0">
+        {hasProComparison ? (
+          <>
+            <span class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-google px-3.5 py-1.5 font-medium text-ink-primary">
+              <span aria-hidden="true" class="h-2 w-2 rounded-full bg-emerald-600"></span>
+              <span>{freeTier?.price ?? copy.freeCol}</span>
+            </span>
+            {proTier && (
+              <span
+                style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText}; border-color: ${theme.borderTint};`}
+                class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-semibold"
+              >
+                <span aria-hidden="true" style={`background-color: ${theme.accent};`} class="h-2 w-2 rounded-full"></span>
+                <span>{copy.proCol} · {copy.proSubtitle}</span>
+              </span>
+            )}
+          </>
+        ) : (
+          <>
+            <span
+              style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText}; border-color: ${theme.borderTint};`}
+              class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-semibold"
+            >
+              <span aria-hidden="true" style={`background-color: ${theme.accent};`} class="h-2 w-2 rounded-full"></span>
+              <span>{localized.priceBadge}</span>
+            </span>
+            <span class="inline-flex items-center rounded-full border border-border-subtle bg-surface-google px-3.5 py-1.5 font-medium text-ink-secondary">
+              {isOpenSource ? copy.openSourceBadge : copy.allIncludedBadge}
+            </span>
+          </>
         )}
       </div>
     </div>
 
     <!-- Category Quick-Jump Pill Strip (0 KB JS) -->
-    <nav aria-label={copy.categoriesNavLabel} class="mt-6 flex flex-wrap gap-1.5 sm:gap-2">
+    <nav aria-label={copy.categoriesNavLabel} class="mt-6 flex flex-wrap gap-1.5">
       {groups.map((group, idx) => (
         <a
           href={`#${group.id}`}
-          class="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-white px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-ink-primary/25 hover:text-ink-primary"
+          class:list={[
+            'inline-flex items-center gap-1 rounded-full border border-border-subtle bg-white py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-ink-primary/25 hover:text-ink-primary',
+            groups.length >= 6 ? 'px-2.5' : 'px-3',
+          ]}
         >
           <span class="text-[11px] font-semibold tabular-nums opacity-55">{idx + 1}.</span>
           <span>{group.title}</span>
@@ -137,7 +179,7 @@ const copy =
     </nav>
   </header>
 
-  <!-- 2. Six Collapsible Feature Categories with Free / Pro Comparison Matrix (Pure 0 KB JS) -->
+  <!-- 2. Collapsible Feature Categories (Pure 0 KB JS) -->
   <section aria-label={ui.appTabs.features} class="mt-8 space-y-4">
     {groups.map((group, gIdx) => {
       const gFree = group.items.filter((i) => i.tier === 'free' || i.tier === 'both').length;
@@ -162,7 +204,7 @@ const copy =
                   {group.title}
                 </h2>
                 <span class="rounded-full border border-border-subtle bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">
-                  {copy.groupMeta(gFree, gPro)}
+                  {copy.groupMeta(group.items.length, gFree, gPro)}
                 </span>
               </div>
               <p class="mt-1.5 pl-0 text-xs leading-relaxed text-ink-secondary sm:pl-8.5 sm:text-sm">
@@ -181,106 +223,142 @@ const copy =
           </summary>
 
           <div class="border-t border-border-subtle">
-            <!-- Desktop Comparison Header Row -->
-            <div class="hidden grid-cols-[minmax(0,1fr)_96px_96px] items-center border-b border-border-subtle bg-surface-google/40 px-7 py-2.5 text-[11px] font-semibold tracking-[0.04em] text-ink-secondary uppercase sm:grid">
-              <span>{ui.appTabs.features}</span>
-              <span class="text-center">{copy.freeCol}</span>
-              <span class="text-center" style={`color: ${theme.accent};`}>{copy.proCol}</span>
-            </div>
+            {hasProComparison ? (
+              <>
+                <div class="hidden grid-cols-[minmax(0,1fr)_96px_96px] items-center border-b border-border-subtle bg-surface-google/40 px-7 py-2.5 text-[11px] font-semibold tracking-[0.04em] text-ink-secondary uppercase sm:grid">
+                  <span>{ui.appTabs.features}</span>
+                  <span class="text-center">{copy.freeCol}</span>
+                  <span class="text-center" style={`color: ${theme.accent};`}>{copy.proCol}</span>
+                </div>
 
-            <ul class="divide-y divide-border-subtle">
-              {group.items.map((item) => {
-                const inFree = item.tier === 'free' || item.tier === 'both';
-                return (
-                  <li class="px-5 py-4 sm:grid sm:grid-cols-[minmax(0,1fr)_96px_96px] sm:items-start sm:gap-4 sm:px-7 sm:py-4.5">
-                    <div class="min-w-0">
-                      <div class="flex items-start justify-between gap-3 sm:block">
-                        <div class="flex min-w-0 flex-wrap items-center gap-2">
-                          <h3 class="text-sm font-semibold text-ink-primary sm:text-[15px]">
-                            {item.name}
-                          </h3>
-                          {item.badge && (
-                            <span class="rounded-full border border-border-subtle bg-surface-apple px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
-                              {item.badge}
+                <ul class="divide-y divide-border-subtle">
+                  {group.items.map((item) => {
+                    const inFree = item.tier === 'free' || item.tier === 'both';
+                    return (
+                      <li class="px-5 py-4 sm:grid sm:grid-cols-[minmax(0,1fr)_96px_96px] sm:items-start sm:gap-4 sm:px-7 sm:py-4.5">
+                        <div class="min-w-0">
+                          <div class="flex items-start justify-between gap-3 sm:block">
+                            <div class="flex min-w-0 flex-wrap items-center gap-2">
+                              <h3 class="text-sm font-semibold text-ink-primary sm:text-[15px]">
+                                {item.name}
+                              </h3>
+                              {item.badge && (
+                                <span class="rounded-full border border-border-subtle bg-surface-apple px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
+                                  {item.badge}
+                                </span>
+                              )}
+                            </div>
+                            <span
+                              style={
+                                !inFree
+                                  ? `background-color: ${theme.badgeBg}; color: ${theme.badgeText};`
+                                  : undefined
+                              }
+                              class:list={[
+                                'mt-0.5 shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:hidden',
+                                inFree && 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/80',
+                              ]}
+                            >
+                              {inFree ? copy.freeCol : copy.proCol}
+                            </span>
+                          </div>
+
+                          <p class="mt-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+                            {item.summary}
+                          </p>
+
+                          {item.technical && (
+                            <p class="mt-1.5 text-[11.5px] leading-relaxed text-ink-secondary/80 sm:text-xs">
+                              <span class="font-medium text-ink-secondary">{copy.techToggle}:</span> {item.technical}
+                            </p>
+                          )}
+                        </div>
+
+                        <div class="hidden justify-center pt-0.5 sm:flex">
+                          {inFree ? (
+                            <span
+                              role="img"
+                              aria-label={`${copy.freeCol}: ${copy.includedLabel}`}
+                              class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80"
+                            >
+                              <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6 9 17l-5-5" />
+                              </svg>
+                            </span>
+                          ) : (
+                            <span
+                              role="img"
+                              aria-label={`${copy.freeCol}: ${copy.notIncludedLabel}`}
+                              class="inline-flex h-6 w-6 items-center justify-center text-sm text-ink-secondary/40"
+                            >
+                              —
                             </span>
                           )}
                         </div>
-                        <!-- Mobile Tier Pill -->
-                        <span
-                          style={
-                            !inFree
-                              ? `background-color: ${theme.badgeBg}; color: ${theme.badgeText};`
-                              : undefined
-                          }
-                          class:list={[
-                            'mt-0.5 shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:hidden',
-                            inFree && 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/80',
-                          ]}
-                        >
-                          {inFree ? copy.freeCol : copy.proCol}
-                        </span>
-                      </div>
 
+                        <div class="hidden justify-center pt-0.5 sm:flex">
+                          <span
+                            role="img"
+                            aria-label={`${copy.proCol}: ${copy.includedLabel}`}
+                            style={
+                              !inFree
+                                ? `background-color: ${theme.badgeBg}; color: ${theme.accent}; border-color: ${theme.borderTint};`
+                                : undefined
+                            }
+                            class:list={[
+                              'inline-flex h-6 w-6 items-center justify-center rounded-full',
+                              !inFree
+                                ? 'border'
+                                : 'bg-surface-google text-ink-secondary/75 ring-1 ring-border-subtle',
+                            ]}
+                          >
+                            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                              <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                          </span>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
+            ) : (
+              <ul class="divide-y divide-border-subtle">
+                {group.items.map((item) => (
+                  <li class="flex items-start gap-3.5 px-5 py-4 sm:px-7 sm:py-4.5">
+                    <span
+                      aria-hidden="true"
+                      style={`background-color: ${theme.badgeBg}; color: ${theme.accent};`}
+                      class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-sm font-semibold text-ink-primary sm:text-[15px]">
+                          {item.name}
+                        </h3>
+                        {item.badge && (
+                          <span class="rounded-full border border-border-subtle bg-surface-apple px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
+                            {item.badge}
+                          </span>
+                        )}
+                      </div>
                       <p class="mt-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
                         {item.summary}
                       </p>
-
                       {item.technical && (
                         <p class="mt-1.5 text-[11.5px] leading-relaxed text-ink-secondary/80 sm:text-xs">
                           <span class="font-medium text-ink-secondary">{copy.techToggle}:</span> {item.technical}
                         </p>
                       )}
                     </div>
-
-                    <!-- Desktop Free Column -->
-                    <div class="hidden justify-center pt-0.5 sm:flex">
-                      {inFree ? (
-                        <span
-                          role="img"
-                          aria-label={`${copy.freeCol}: ${copy.includedLabel}`}
-                          class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80"
-                        >
-                          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M20 6 9 17l-5-5" />
-                          </svg>
-                        </span>
-                      ) : (
-                        <span
-                          role="img"
-                          aria-label={`${copy.freeCol}: ${copy.notIncludedLabel}`}
-                          class="inline-flex h-6 w-6 items-center justify-center text-sm text-ink-secondary/40"
-                        >
-                          —
-                        </span>
-                      )}
-                    </div>
-
-                    <!-- Desktop Pro Column (Pro includes all Free features + Pro-only features) -->
-                    <div class="hidden justify-center pt-0.5 sm:flex">
-                      <span
-                        role="img"
-                        aria-label={`${copy.proCol}: ${copy.includedLabel}`}
-                        style={
-                          !inFree
-                            ? `background-color: ${theme.badgeBg}; color: ${theme.accent}; border-color: ${theme.borderTint};`
-                            : undefined
-                        }
-                        class:list={[
-                          'inline-flex h-6 w-6 items-center justify-center rounded-full',
-                          !inFree
-                            ? 'border'
-                            : 'bg-surface-google text-ink-secondary/75 ring-1 ring-border-subtle',
-                        ]}
-                      >
-                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M20 6 9 17l-5-5" />
-                        </svg>
-                      </span>
-                    </div>
                   </li>
-                );
-              })}
-            </ul>
+                ))}
+              </ul>
+            )}
           </div>
         </details>
       );
@@ -324,7 +402,7 @@ const copy =
         </div>
       </div>
 
-      <div class="shrink-0">
+      <div class="flex shrink-0 flex-wrap items-center gap-3">
         <StoreBadge
           href={app.storeUrl}
           locale={locale}
@@ -332,6 +410,17 @@ const copy =
           accentColor={theme.accent}
           showMascot={false}
         />
+        {isOpenSource && (
+          <a
+            href={app.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-[48px] items-center justify-center gap-1.5 rounded-[14px] border border-border-subtle bg-white px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-apple"
+          >
+            <span>{copy.freeOnGithub}</span>
+            <span aria-hidden="true" class="text-xs text-ink-secondary">↗</span>
+          </a>
+        )}
       </div>
     </div>
   </section>
