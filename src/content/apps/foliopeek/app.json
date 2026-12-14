@@ -2,8 +2,8 @@
   "slug": "foliopeek",
   "name": "FolioPeek",
   "order": 1,
-  "version": "2.0.0",
-  "releaseDate": "2026-12-14",
+  "version": "2.1.0",
+  "releaseDate": "2026-12-15",
   "storeId": "9N345C2XQVXB",
   "storeUrl": "https://apps.microsoft.com/detail/9N345C2XQVXB",
   "githubUrl": "https://github.com/umitkrkmz/FolioPeek",
@@ -51,7 +51,7 @@
         "highlights": [
           "Doğrulanmış kalıcı karartma, Gizlilik Röntgeni, AES-128 parola ve meta veri temizleme",
           "Çevrimdışı OCR (tam sayfa, seçili alan ve aranabilir PDF) ile Notlarım alıntı defteri",
-          "Sürüm karşılaştırma (PDF Diff · Beta) ve çoklu belge için Toplu İşlem kuyruğu",
+          "Sürüm karşılaştırma (PDF Diff) ve çoklu belge için Toplu İşlem kuyruğu",
           "Portal boyutuna sığdıran hedef MB sıkıştırma, kapaklı Teslim Paketi ve Bates numaralandırma"
         ]
       }
@@ -76,9 +76,9 @@
       "Görsellerden seçilebilir ve aranabilir yazılı PDF oluşturma (Windows yazı tanıma diliyle) ve PDF sayfalarını PNG / JPEG (150 veya 300 DPI) olarak kaydetme",
       "Canlı önizlemeli yeni yazdırma penceresi (Ctrl + P), 3 adımlı ilk kullanım turu ve 6 kategorili aranabilir yerleşik çevrimdışı Kullanım Kılavuzu (F1)",
       "Web’de ara: seçili metne sağ tıklayıp varsayılan tarayıcınızda Bing, Google veya DuckDuckGo’da arama (FolioPeek yine internete bağlanmaz)",
-      "Pro: Sürüm Karşılaştırma (PDF Diff · Beta) — iki PDF sürümünü akıllı sayfa eşleştirmeyle Yan Yana veya Soğan Zarı görünümünde karşılaştırma; kelime ve görsel farkları tüm belge ya da geçerli sayfa bazında inceleme",
+      "Pro: Sürüm Karşılaştırma (PDF Diff) — iki PDF sürümünü akıllı sayfa eşleştirmeyle Yan Yana veya Soğan Zarı görünümünde karşılaştırma; karartılmış/OCR belgeler dâhil kelime ve görsel farkları tüm belge ya da geçerli sayfa bazında inceleme",
       "Pro: Toplu İşlem (Batch Workflow) — onlarca PDF’ye tek kuyrukta üstveri temizleme, filigran, sürekli Bates numaralandırma, AES parola, sıkıştırma, vektör düzleştirme veya OCR uygulama (asıl dosyalar değişmez)",
-      "Pro: Teslim Paketi Özelleştirme & Eko Baskı — Birleştirme Tuvali’ndeki belgeleri 3 kapak şablonu, kurum logosu, özel vurgu rengi (#RRGGBB), canlı kapak önizlemesi, 1. düzey kaynak yer imlerini içeren tıklanabilir /GoTo içindekiler ve mürekkep tasarruflu Eko Baskı moduyla tek teslim PDF’sine dönüştürme",
+      "Pro: Kurumsal Teslim Paketi Profilleri & Özel Kapaklar — 3 kapak şablonu veya kendi 1 sayfalık özel PDF/görsel kapağınız, .json ekip profilleri, logo, yazı tipi, Belge No/Revizyon satırları, tıklanabilir /GoTo içindekiler ve Eko Baskı",
       "Pro: Notlarım (Ctrl + Shift + N) — PDF’lerden alıntıları sayfasıyla yerel not defterinde toplama, yorum ekleme, Sayfaya git ile parlatma ve Markdown/TXT dışa aktarma",
       "Pro: Doğrulanmış kalıcı karartma — alan işaretleyerek veya Seçili metni karart ile altındaki içeriği gerçekten siler; dışındaki bağlantılar tıklanabilir kalır",
       "Pro: Gizlilik Röntgeni (Privacy X-Ray / Göndermeden Önce Kontrol) — siyah kutu veya uygulanmamış /Redact altındaki sahte karartmaları, gömülü JavaScript, gizli meta veri/XMP, yorumlar, ekler ve düzenlenebilir form alanlarını çevrimdışı tarayıp tek tıkla temiz teslim kopyası oluşturma",
@@ -99,10 +99,10 @@
             "technical": "Ctrl + K / Alt + Q · Aksansız Türkçe ve İngilizce arama, son kullanılan eylemler ve bağlama göre öneriler"
           },
           {
-            "name": "Sekmeli okuma, okuma modları ve bölünmüş görünüm",
-            "summary": "Sürükle-sırala sekmeler, Özgün / Sepya / Koyu modları, çift sayfa yan yana görünüm, tam ekran ve aynı belgede bağımsız iki bölmeli okuma.",
+            "name": "Çoklu pencere, sekme koparma, okuma modları ve bölünmüş görünüm",
+            "summary": "Sekmeleri sürükleyerek sıralayın, ikinci monitörde bağımsız pencereye ayırın veya geri birleştirin; Özgün/Sepya/Koyu modları, çift sayfa, tam ekran ve bölünmüş görünüm kullanın.",
             "tier": "free",
-            "technical": "F11 tam ekran · Ctrl + 9 sayfaya sığdır · Ctrl + Shift + + / - geçici görünüm döndürme · Split View (üst/alt veya yan yana)"
+            "technical": "Ctrl + N yeni pencere · Sekme sağ tık menüsü ve çoklu pencere oturum geri yükleme · F11 tam ekran · Ctrl + 9 sayfaya sığdır · Split View"
           },
           {
             "name": "Açık belgelerde ve klasörde çevrimdışı arama",
@@ -123,6 +123,12 @@
             "technical": "/Square · /Circle · /Line · /FreeTextCallout · /Stamp (Onaylandı, Taslak, Gizli, İncelendi, Kopya) · Çizgi/alan silgisi"
           },
           {
+            "name": "Görsel içerik düzenleme (üzerini kapat ve yaz, görsel/kaşe, bağlantılar)",
+            "summary": "Sayfa arka plan rengini otomatik algılayarak hatalı tarih, tutar veya yazımları düzeltin; şeffaf PNG kaşe/logo/fotoğraf ve tıklanabilir web/sayfa bağlantısı ekleyin.",
+            "tier": "free",
+            "technical": "Whiteout & Replace · Şeffaf PNG/JPEG yerleştirme (R ile 90° döndürme, EXIF yön temizliği) · /Link (https://, http://, mailto:, sayfa atlama)"
+          },
+          {
             "name": "Tüm Yorumlar yan paneli ve inceleme özeti",
             "summary": "Diğer PDF okuyuculardan gelen vurgu, şekil ve damga yorumlarını okuyup düzenleyin; yanıt zincirleri ekleyin, durum atayın, fareyle önizleyin ve tek tıkla özet alın.",
             "tier": "free",
@@ -135,10 +141,10 @@
             "technical": "Ctrl + Z / Y destekli · /GoTo ve /Dest yerel önizleme (web bağlantılarında çalışmaz)"
           },
           {
-            "name": "Canlı önizlemeli yazdırma ve yerleşik rehber",
-            "summary": "Yaprak başına 1–9 sayfa, kitap/takvim çift taraflı baskı ve yazıcı başına ayar hatırlama; 3 adımlı ilk kullanım turu ve aranabilir çevrimdışı kılavuz.",
+            "name": "Sürücü tercihli canlı yazdırma ve yerleşik rehber",
+            "summary": "Yaprak başına 1–9 sayfa, kitap/takvim çift taraflı baskı ve yerel Windows yazıcı sürücüsü tercihleri; 3 adımlı ilk kullanım turu ve aranabilir çevrimdışı kılavuz.",
             "tier": "free",
-            "technical": "Ctrl + P canlı önizleme · Ctrl + Shift + P Windows yazdırma · F1 çevrimdışı Kullanım Kılavuzu"
+            "technical": "Ctrl + P canlı önizleme ve Yazıcı tercihleri… (kağıt tepsisi, kenarlıksız baskı, toner tasarrufu) · Ctrl + Shift + P · F1 kılavuz"
           },
           {
             "name": "Notlarım — yerel alıntı defteri",
@@ -150,8 +156,7 @@
             "name": "Sürüm karşılaştırma (PDF Diff)",
             "summary": "İki PDF sürümünü araya eklenen veya silinen sayfaları akıllıca hizalayarak Yan Yana veya Soğan Zarı görünümünde karşılaştırın.",
             "tier": "pro",
-            "badge": "Beta",
-            "technical": "Kelime ve görsel fark taraması · Tüm belge veya geçerli sayfa filtresi"
+            "technical": "Karartılmış/OCR belgeler dâhil kelime ve görsel fark taraması · Tüm belge veya geçerli sayfa filtresi"
           }
         ]
       },
@@ -216,10 +221,10 @@
             "technical": "Ctrl / Shift çoklu seçim · Birleşik Ekler sekmesi (/Names/EmbeddedFiles ve sayfa ekleri)"
           },
           {
-            "name": "Teslim paketi özelleştirme ve Eko Baskı",
-            "summary": "Tuvaldeki belgeleri kurum logosu, kapak şablonu, tıklanabilir içindekiler tablosu ve hiyerarşik yer imleriyle düzenli teslim PDF’sine dönüştürün.",
+            "name": "Kurumsal teslim paketi profilleri, özel kapaklar ve Eko Baskı",
+            "summary": "Tuvaldeki belgeleri 3 hazır şablonla veya kendi 1 sayfalık PDF/görsel kapağınızla teslim PDF’sine dönüştürün; kurumsal profilleri kaydedip ekiple paylaşın.",
             "tier": "pro",
-            "technical": "3 kapak şablonu · Özel #RRGGBB vurgu rengi · Canlı kapak önizlemesi · /GoTo içindekiler + 1. düzey kaynak yer imleri · Mürekkep tasarruflu Eko Baskı"
+            "technical": "1 sayfalık özel PDF / PNG / JPEG kapak · İsimli profiller (.json dışa/içe aktar) · Yazı tipi, logo konumu, Belge No/Revizyon · /GoTo içindekiler · Eko Baskı"
           },
           {
             "name": "Filigran, sayfa numarası, üst/alt bilgi ve Bates",
@@ -414,7 +419,7 @@
         "highlights": [
           "Verified permanent redaction, Privacy X-Ray pre-send audit, AES-128 passwords, and metadata cleanup",
           "Offline OCR (full-page, selected-area, and searchable PDFs) plus My notes quote notebook",
-          "Compare PDF versions (PDF Diff · Beta) and multi-document Batch Workflow queue",
+          "Compare PDF versions (PDF Diff) and multi-document Batch Workflow queue",
           "Fit-to-target MB compression & auto-splitting, customizable Delivery Packages, and Bates numbering"
         ]
       }
@@ -439,9 +444,9 @@
       "Images to PDF with selectable, searchable text (via installed Windows OCR languages) and export PDF pages to PNG / JPEG at 150 or 300 DPI",
       "Live-preview print window (Ctrl + P), calm 3-step onboarding tour, and searchable 6-section built-in offline User Guide (F1)",
       "Search the web: right-click selected text to search on Bing, Google, or DuckDuckGo in your browser (FolioPeek itself still never goes online)",
-      "Pro: Compare PDF Versions (PDF Diff · Beta) — compare two PDF revisions with smart page alignment in Side-by-Side or Onion Skin overlay modes, filtering word and visual differences across the whole document or the current page",
+      "Pro: Compare PDF Versions (PDF Diff) — compare two PDF revisions with smart page alignment in Side-by-Side or Onion Skin overlay modes, inspecting word and visual differences (including redacted/OCR documents) across the whole document or the current page",
       "Pro: Batch Workflow — run metadata scrubbing, watermarks, continuous Bates numbering, AES passwords, compression, vector flattening, or OCR across multiple PDFs in one queue without altering originals",
-      "Pro: Delivery Package Customization & Eco Print — turn linked Merge Board decks into a polished PDF with 3 cover templates, custom logo & #RRGGBB accent colour, click-to-enlarge live cover preview, clickable /GoTo TOC with 1st-level source bookmark sub-headings, and low-ink Eco Print mode",
+      "Pro: Corporate Delivery Package Profiles & Custom Covers — turn linked Merge Board decks into a polished PDF with 3 templates or your own 1-page custom PDF/image cover, .json team profiles, custom logo/font/Document No, clickable /GoTo TOC, and low-ink Eco Print mode",
       "Pro: My notes (Ctrl + Shift + N) — collect PDF quotes with page links in a local notebook, add comments, jump & highlight on the page, and export to Markdown/TXT",
       "Pro: Verified permanent redaction — mark regions or use Redact selected text to remove underlying content while keeping outside links clickable",
       "Pro: Privacy X-Ray (pre-send audit) — scan locally for fake redactions (selectable text hidden under solid dark boxes or unapplied /Redact marks), embedded JavaScript, hidden metadata/XMP, comments, attachments, and editable forms, then create a verified clean delivery copy in one click",
@@ -462,10 +467,10 @@
             "technical": "Ctrl + K / Alt + Q · Accent-insensitive bilingual search, recent actions, and context-aware suggestions"
           },
           {
-            "name": "Tabbed reading, themes, and Split View",
-            "summary": "Drag-to-reorder tabs, Original / Sepia / Dark modes, facing pages, Full Screen, and independent dual-pane scrolling inside the same PDF.",
+            "name": "Multi-window, tab tear-off, themes, and Split View",
+            "summary": "Drag tabs to reorder, tear a tab onto a second monitor as its own window or merge it back; read with Original/Sepia/Dark themes, facing pages, Full Screen, and Split View.",
             "tier": "free",
-            "technical": "F11 Full Screen · Ctrl + 9 Fit Page · Ctrl + Shift + + / - temporary view rotation · Horizontal or vertical Split View"
+            "technical": "Ctrl + N new window · Tab right-click menu & multi-window session restore · F11 Full Screen · Ctrl + 9 Fit Page · Split View"
           },
           {
             "name": "Offline search across open PDFs and folders",
@@ -486,6 +491,12 @@
             "technical": "/Square · /Circle · /Line · /FreeTextCallout · /Stamp (Approved, Draft, Confidential, Reviewed, Copy) · Whole-stroke/area eraser"
           },
           {
+            "name": "Visual content editing (Whiteout, images/stamps, links)",
+            "summary": "Cleanly patch dates, amounts, or typos with automatic background-colour sampling; insert transparent PNG stamps/logos/photos and clickable web or page links.",
+            "tier": "free",
+            "technical": "Whiteout & Replace · Transparent PNG/JPEG insert (R for 90° rotation, EXIF orientation normalization/stripping) · /Link (https://, http://, mailto:, page jumps)"
+          },
+          {
             "name": "Comments side panel and one-click review summary",
             "summary": "Read and edit highlight, shape, and stamp comments from other viewers; add threaded replies, assign review statuses, hover-preview, and export summaries.",
             "tier": "free",
@@ -498,10 +509,10 @@
             "technical": "Ctrl + Z / Y undo/redo · /GoTo and /Dest local preview (never triggers for web links)"
           },
           {
-            "name": "Live-preview printing and built-in offline guide",
-            "summary": "Print 1–9 pages per sheet with book/calendar duplex and per-printer memory; includes a calm 3-step tour and searchable offline User Guide.",
+            "name": "Live-preview printing with driver preferences & offline guide",
+            "summary": "Print 1–9 pages per sheet with book/calendar duplex and native Windows printer driver preferences; includes a 3-step tour and searchable offline User Guide.",
             "tier": "free",
-            "technical": "Ctrl + P live preview · Ctrl + Shift + P Windows print dialog · F1 offline User Guide"
+            "technical": "Ctrl + P live preview & Printer preferences… (trays, borderless printing, toner save) · Ctrl + Shift + P · F1 User Guide"
           },
           {
             "name": "My notes — local quote notebook",
@@ -513,8 +524,7 @@
             "name": "Compare PDF versions (PDF Diff)",
             "summary": "Compare two revisions with smart page alignment for inserted or removed pages in Side-by-Side or Onion Skin overlay modes.",
             "tier": "pro",
-            "badge": "Beta",
-            "technical": "Word and visual diff · Filter by whole document or current page"
+            "technical": "Word and visual diff including redacted/OCR PDFs · Filter by whole document or current page"
           }
         ]
       },
@@ -579,10 +589,10 @@
             "technical": "Ctrl / Shift multi-select · Unified Attachments tab (/Names/EmbeddedFiles and page attachments)"
           },
           {
-            "name": "Delivery Package customization & Eco Print",
-            "summary": "Export linked board decks as a polished deliverable with cover templates, your logo, clickable Table of Contents, and nested bookmarks.",
+            "name": "Corporate Delivery Package profiles, custom covers & Eco Print",
+            "summary": "Export linked board decks using 3 templates or your own 1-page custom PDF/image cover, and save or share reusable corporate profiles across teams.",
             "tier": "pro",
-            "technical": "3 cover templates · Custom #RRGGBB accent colour · Click-to-enlarge live cover preview · /GoTo TOC + 1st-level source bookmarks · Low-ink Eco Print"
+            "technical": "1-page custom PDF / PNG / JPEG cover · Named profiles (.json export/import) · Font family, logo placement, Document No/Revision · /GoTo TOC · Eco Print"
           },
           {
             "name": "Watermarks, page numbers, headers/footers & Bates",

@@ -4,8 +4,16 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-12-14"
+lastUpdated: "2026-12-15"
 ---
+
+## v2.1.0 — 2026-12-15
+
+* **Multi-Window & Tab Tear-Off (`Ctrl + N`, free):** Drag any tab vertically out of the tab bar to detach it into an independent window on a second monitor (preserving unsaved notes, form edits, zoom, and scroll position), or drag it onto another FolioPeek window’s tab bar to merge it back. Added a tab right-click menu (*Open in new window · Move to another window · Close other tabs · Close tabs to the right · Open file location*), `Ctrl + N` for a new window, and multi-window session restoration.
+* **Visual Content Editing Package (free):** Added three everyday editing tools under *Notes & comments*: **Whiteout & Replace** (automatically samples surrounding page background colour to cleanly patch dates, amounts, or typos), **Insert Image / Stamp** (transparent PNG stamps, logos, or photos with 90° rotation and EXIF orientation normalization/stripping), and **Clickable Links (`/Link`)** creation and removal (`https://`, `http://`, `mailto:`, and internal page jumps).
+* **Native Printer Driver Preferences (free):** Added a **Printer preferences…** button inside the Print window (`Ctrl + P`) that launches the selected printer driver’s native Windows preferences sheet (*paper trays, borderless printing, toner save, etc.*), merging vendor settings cleanly into the print job with graceful fallback on unsupported virtual drivers.
+* **Pro — Corporate Delivery Package Profiles & Custom PDF/Image Covers:** Save multiple named corporate delivery profiles and export/import `.json` profiles across teams; use your own **1-page custom PDF cover or background image (PNG/JPEG)** either as-is or with dynamic title/subtitle/metadata overlay; customize font family, logo placement, and optional *Document No / Revision* fields (included free for existing Pro owners).
+* **Pro — Graduated PDF Diff & Redaction/OCR Alignment:** Improved post-redaction `CropBox` preservation and OCR text-layer baseline alignment; added cleaner Onion Skin anti-alias handling, zero-area noise suppression, and bullet normalization, graduating **Compare PDF Versions (PDF Diff)** out of Beta.
 
 ## v2.0.0 — 2026-12-14
 

@@ -4,8 +4,16 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-12-14"
+lastUpdated: "2026-12-15"
 ---
+
+## v2.1.0 — 2026-12-15
+
+* **Çoklu Pencere & Sekme Koparma (`Ctrl + N`, ücretsiz):** Bir sekmeyi başlık çubuğundan aşağı sürükleyip bırakarak ikinci ekranınızda bağımsız bir pencerede açabilir (tüm kaydedilmemiş notlar, formlar, yakınlaştırma ve sayfa konumuyla), başka bir FolioPeek penceresinin sekme çubuğuna sürükleyip geri birleştirebilirsiniz. Sekme sağ tık menüsü (*Yeni pencerede aç · Diğer pencereye taşı · Diğer sekmeleri kapat · Sağdaki sekmeleri kapat · Dosya konumunu aç*), `Ctrl + N` ile yeni pencere ve çoklu pencere oturum geri yükleme eklendi.
+* **Görsel İçerik Düzenleme Paketi (ücretsiz):** *Not ve yorum* menüsüne üç pratik araç eklendi: **Üzerini Kapat ve Yeniden Yaz** (*Whiteout & Replace* — sayfa arka plan rengini otomatik algılayarak hatalı tarih, tutar veya yazım hatalarını kapatıp uyumlu yazı tipiyle düzeltme), **Görsel / Kaşe Ekle** (şeffaf PNG kaşe, logo veya fotoğraf yerleştirme, 90° döndürme ve EXIF yön düzeltme/temizliği) ve **Tıklanabilir Bağlantı (`/Link`)** ekleme-kaldırma (`https://`, `http://`, `mailto:` ve belge içi sayfa atlamaları).
+* **Yazıcı Tercihleri (ücretsiz):** Yazdırma penceresinde (`Ctrl + P`) seçili yazıcı sürücüsünün yerel Windows gelişmiş tercihler ekranını (*kağıt tepsisi, kenarlıksız baskı, toner tasarrufu vb.*) doğrudan açan **Yazıcı tercihleri…** düğmesi eklendi; sürücü ayarları yazdırma işine doğrudan aktarılır ve desteklemeyen sanal sürücülerde nazik bilgilendirmeye düşer.
+* **Pro — Kurumsal Teslim Paketi Profilleri & Özel Kapak PDF/Görseli:** Birleştirme Tuvali’ndeki Teslim Paketi’ne birden fazla isimli kurumsal profil kaydetme ve ekip paylaşımı için `.json` dışa/içe aktarma, 3 yerleşik şablona ek olarak kurumun kendi **1 sayfalık özel PDF kapağını veya arka plan görselini (PNG/JPEG)** doğrudan ya da dinamik başlık/meta bindirmeli kullanma, yazı tipi ailesi, logo konumu ve isteğe bağlı *Belge No / Revizyon* satırları eklendi (mevcut Pro sahiplerine ücretsiz).
+* **Pro — PDF Diff Kararlı Sürüm & Kalıcı Karartma/OCR Hizalaması:** Kalıcı karartma sonrası sayfa `CropBox` korunumu ve OCR metin katmanı satır/taban çizgisi hizalaması iyileştirildi; Soğan Zarı kenar temizliği, `%0 alan` gürültü filtresi ve madde işareti normalizasyonuyla **Sürüm Karşılaştırma (PDF Diff)** Beta’dan çıkarıldı.
 
 ## v2.0.0 — 2026-12-14
 
