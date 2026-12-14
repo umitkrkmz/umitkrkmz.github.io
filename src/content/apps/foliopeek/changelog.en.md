@@ -4,8 +4,18 @@ docType: changelog
 lang: en
 title: FolioPeek — Release Notes
 description: Notable changes and releases for FolioPeek.
-lastUpdated: "2026-12-10"
+lastUpdated: "2026-12-14"
 ---
+
+## v2.0.0 — 2026-12-14
+
+* **Feature & Command Search (`Ctrl + K` / `Alt + Q`, free):** Use the slim search box in the menu bar to jump directly to any tool, page number, active PDF bookmark heading, open tab, recent document, or *Settings* page. Features accent-insensitive bilingual search, recently used actions (with live toggle checkmarks), and context-aware suggestions.
+* **Personal Digital Signature / Integrity Seal (PAdES) & External `.p7s` / `.p7m` / `.imz` / `.eyp` Verification (free):** Use *Sign → Digital signature / Integrity seal…* to generate a personal `.pfx` digital ID (RSA-2048 + SHA-256), load an existing `.pfx`/`.p12`, or pick a certificate from the Windows Personal store, and save an invisible or visible signed copy (passwords are never stored; provides a cryptographic integrity seal, not a legally qualified e-signature). Verify detached `.p7s`/`.imz`/`.p7m` files from any folder, or open attached `.p7m`/`.imz` envelopes and `.eyp` packages (with attachments, counter-signers, and embedded RFC 3161 timestamps) strictly offline via drag-and-drop or *File*.
+* **3-Step Interactive Onboarding Tour & Built-in Offline User Guide (`F1`, free):** A calm 3-step spotlight tour for brand-new installs (re-launchable anytime from *Help* and *Settings → General*) plus a searchable 6-section offline User Guide (`F1`).
+* **Pro — Compare PDF Versions (*PDF Diff · Beta*):** Compare two PDF revisions with smart page alignment (matching inserted or removed pages cleanly) in **Side-by-Side** or **Onion Skin** overlay modes, with full-document or current-page difference filtering (included free for existing Pro owners).
+* **Pro — Batch Workflow:** Process multiple PDFs sequentially in one queue with metadata scrubbing, watermarks, continuous Bates numbering, AES password protection, compression, vector flattening, or OCR—original files are never modified.
+* **Pro — Delivery Package Customization & Eco Print:** Customize Merge Board Delivery Packages with 3 cover templates, custom logo, kicker tag and `#RRGGBB` accent colour, click-to-enlarge live cover preview, 1st-level source bookmark sub-headings inside the clickable TOC, `.folioboard` persistence, and low-ink **Eco Print** mode.
+* **UI, Redaction & Security Hardening:** Added resizable left sidebar with clean bookmark ellipsis layout, improved post-redaction text alignment, and hardened single-instance named-pipe ACLs, external URI allowlists, `.eyp`/temp cleanup, and PDF `/ByteRange` parsing.
 
 ## v1.9.0 — 2026-12-10
 

@@ -4,8 +4,18 @@ docType: changelog
 lang: tr
 title: FolioPeek — Sürüm Notları
 description: FolioPeek sürümlerindeki yenilikler ve iyileştirmeler.
-lastUpdated: "2026-12-10"
+lastUpdated: "2026-12-14"
 ---
+
+## v2.0.0 — 2026-12-14
+
+* **Özellik ve Komut Arama (`Ctrl + K` / `Alt + Q`, ücretsiz):** Menü çubuğundaki ince arama kutusundan her araca, sayfa numarasına, açık PDF’in içindekiler (bookmark) başlıklarına, açık sekmelere, son belgelere ve *Ayarlar* sayfalarına anında ulaşın. Aksansız Türkçe ve eş anlamlı arama, son kullanılan eylemler (anlık durum tikiyle) ve bağlama göre öneriler sunar.
+* **Kişisel Dijital İmza / Bütünlük Mührü (PAdES) & Harici `.p7s` / `.p7m` / `.imz` / `.eyp` Doğrulama (ücretsiz):** *İmzala → Dijital imza / Bütünlük mührü…* ile yeni kişisel `.pfx` dijital kimliği oluşturun (2048-bit RSA + SHA-256), mevcut `.pfx`/`.p12` dosyanızı seçin veya Windows Kişisel Sertifika Deponuzu kullanın; görünmez veya görünür imza kutusuyla yeni imzalı kopya kaydedin (parola asla saklanmaz; kişisel bütünlük mührüdür, 5070 sayılı Kanun kapsamındaki resmi NES yerine geçmez). Farklı klasördeki harici `.p7s`/`.imz`/`.p7m` imzalarını doğrulayın; zarf `.p7m`/`.imz` dosyalarını ve kamu/EBYS **`.eyp`** paketlerini (ekler, seri imzalar ve gömülü RFC 3161 zaman damgası dâhil) sürükle-bırakla veya *Dosya* menüsünden çevrimdışı açıp doğrulayın.
+* **3 Adımlı İlk Kullanım Turu & Yerleşik Çevrimdışı Kullanım Kılavuzu (`F1`, ücretsiz):** Yeni kurulumlarda rahatsız etmeyen 3 adımlı görsel tur (*Yardım* ve *Ayarlar → Genel*’den her zaman yeniden başlatılabilir) ve 6 kategorili, canlı aramalı çevrimdışı Kullanım Kılavuzu (`F1`) eklendi.
+* **Pro — Sürüm Karşılaştırma (*PDF Diff · Beta*):** İki PDF sürümünü akıllı sayfa eşleştirmeyle (araya eklenen/silinen sayfaları hizalayarak) **Yan Yana** veya **Soğan Zarı** görünümünde karşılaştırın; kelime ve görsel farkları tüm belge ya da yalnızca bulunduğunuz sayfa bazında inceleyin (mevcut Pro sahiplerine ücretsiz).
+* **Pro — Toplu İşlem (*Batch Workflow*):** Onlarca PDF’ye tek kuyrukta üstveri temizleme, filigran, kesintisiz sürekli Bates numaralandırma, AES parola koruması, sıkıştırma, vektör düzleştirme veya OCR uygulayın; asıl dosyalar asla değiştirilmez.
+* **Pro — Teslim Paketi Özelleştirme & Eko Baskı:** Birleştirme Tuvali’ndeki Teslim Paketi’ne 3 kapak şablonu, kurum logosu, özel üst etiket ve vurgu rengi (`#RRGGBB`), tıklayınca büyütülebilen canlı kapak önizlemesi, kaynak belgelerin 1. düzey yer imlerini içeren tıklanabilir İçindekiler, `.folioboard` proje hatırlaması ve mürekkep tasarruflu **Eko Baskı** modu eklendi.
+* **Arayüz, Karartma ve Güvenlik İyileştirmeleri:** Genişliği sürüklenerek ayarlanabilir sol kenar çubuğu, yer imi paneli kırpılma düzeltmesi, karartma sonrası OCR metin hizalaması ve tek-örnek IPC / dış bağlantı / `.eyp` / PDF `/ByteRange` güvenlik sertleştirmeleri yapıldı.
 
 ## v1.9.0 — 2026-12-10
 
