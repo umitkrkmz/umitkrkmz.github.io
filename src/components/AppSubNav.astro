@@ -2,22 +2,26 @@
 import type { Locale } from '../data/site';
 import { UI_STRINGS, getLocalePath } from '../data/ui';
 
-export type AppTab = 'overview' | 'privacy' | 'support' | 'changelog';
+export type AppTab = 'overview' | 'features' | 'support' | 'privacy' | 'changelog';
 
 interface Props {
   slug: string;
   locale: Locale;
   activeTab: AppTab;
   accentColor: string;
+  hasFeaturesPage?: boolean;
 }
 
-const { slug, locale, activeTab, accentColor } = Astro.props;
+const { slug, locale, activeTab, accentColor, hasFeaturesPage = false } = Astro.props;
 const ui = UI_STRINGS[locale];
 
 const tabs: { id: AppTab; label: string; href: string }[] = [
   { id: 'overview', label: ui.appTabs.overview, href: getLocalePath(locale, `/apps/${slug}/`) },
-  { id: 'privacy', label: ui.appTabs.privacy, href: getLocalePath(locale, `/apps/${slug}/privacy/`) },
+  ...(hasFeaturesPage
+    ? [{ id: 'features' as const, label: ui.appTabs.features, href: getLocalePath(locale, `/apps/${slug}/features/`) }]
+    : []),
   { id: 'support', label: ui.appTabs.support, href: getLocalePath(locale, `/apps/${slug}/support/`) },
+  { id: 'privacy', label: ui.appTabs.privacy, href: getLocalePath(locale, `/apps/${slug}/privacy/`) },
   { id: 'changelog', label: ui.appTabs.changelog, href: getLocalePath(locale, `/apps/${slug}/changelog/`) },
 ];
 ---

@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import AppFeaturesPage from '../../../../components/views/AppFeaturesPage.astro';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps
+    .filter((entry) => Boolean(entry.data.en.featureGroups?.length))
+    .map((entry) => ({
+      params: { slug: entry.data.slug },
+      props: { app: entry.data },
+    }));
+}
+
+const { app } = Astro.props;
+---
+
+<AppFeaturesPage app={app} locale="en" />

@@ -17,6 +17,23 @@ const pricingTierSchema = z.object({
   label: z.string(),
   price: z.string(),
   note: z.string().optional(),
+  highlights: z.array(z.string()).min(1).optional(),
+});
+
+const featureItemSchema = z.object({
+  name: z.string(),
+  summary: z.string(),
+  tier: z.enum(['free', 'pro', 'both']),
+  technical: z.string().optional(),
+  badge: z.string().optional(),
+});
+
+const featureGroupSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string(),
+  summary: z.string(),
+  defaultOpen: z.boolean().optional(),
+  items: z.array(featureItemSchema).min(1),
 });
 
 const appThemeSchema = z.object({
@@ -39,6 +56,8 @@ const appLocaleSchema = z.object({
   pricingTiers: z.array(pricingTierSchema).min(1),
   requirements: z.array(z.string()).min(1),
   features: z.array(z.string()).min(1),
+  featureGroups: z.array(featureGroupSchema).min(1).optional(),
+  featuresPageDescription: z.string().optional(),
   privacyHighlights: z.array(z.string()).min(1),
   cardImage: z.string(),
   cardImageAlt: z.string(),

@@ -25,20 +25,33 @@
   },
   "tr": {
     "tagline": "PDF’leriniz için hızlı, sade ve tamamen yerel bir çalışma masası.",
-    "shortDescription": "PDF’lerinizi açın, not alın, imzalayın, birleştirin ve düzenleyin; hepsi ücretsiz ve tamamen bu bilgisayarda. Kalıcı karartma, yazı tanıma ve parola tek seferlik Pro’da.",
+    "shortDescription": "PDF’lerinizi açın, not alın, imzalayın, birleştirin ve düzenleyin — hesap, reklam veya abonelik olmadan, tamamen kendi bilgisayarınızda.",
     "description": "Bir sözleşmeyi imzalamak, iki dosyayı tek PDF yapmak ya da bir rapora not düşmek için belgelerinizi bir web sitesine yüklemeniz, hesap açmanız veya abonelik ödemeniz gerekmez. FolioPeek internete hiç bağlanmaz; uygulama paketinde ağ erişim yetkisi bile yoktur.",
+    "featuresPageDescription": "FolioPeek’in tüm özelliklerini 6 kategoride ve Ücretsiz / Pro karşılaştırmasıyla inceleyin.",
     "priceBadge": "Ücretsiz · Pro ₺350",
-    "pricingSummary": "Temel PDF okuma, not alma, imzalama, birleştirme tuvali ve sayfa düzenleme araçları ücretsiz ve sınırsızdır. İş belgeleri için Pro eklentisi tek seferlik satın almadır; abonelik yoktur.",
+    "pricingSummary": "Günlük tüm PDF işleri ücretsiz ve sınırsızdır. İş belgeleri için Pro tek seferliktir; abonelik yoktur.",
     "pricingTiers": [
       {
         "label": "FolioPeek (Microsoft Store)",
         "price": "Ücretsiz",
-        "note": "Özellik ve komut arama (Ctrl + K), sekmeli ve sesli okuma, içindekiler düzenleyici, tam ekran ve bölünmüş görünüm, klasörde çevrimdışı arama, not/şekil/damga, PDF inceleme (F6), kişisel PAdES dijital imza ve çevrimdışı .p7s/.p7m/.imz/.eyp doğrulama, form doldurma ve vektör düzleştirme, .folioboard projeli birleştirme tuvali, kayıpsız kırpma/bölme, canlı önizlemeli yazdırma ve yerleşik F1 kılavuzu sınırsız."
+        "note": "Günlük okuma, inceleme, imzalama, birleştirme ve düzenleme araçları sınırsız.",
+        "highlights": [
+          "Sekmeli okuma, tam ekran, bölünmüş görünüm, sesli okuma ve Ctrl + K komut arama",
+          "Vurgu, şekil, damga, F6 yorum paneli ve klasörde çevrimdışı PDF arama",
+          "Form doldurma, görsel/dijital imza, çevrimdışı e-İmza doğrulama ve vektör düzleştirme",
+          "Görsel birleştirme tuvali, sayfa düzenleme, kırpma, bölme ve canlı önizlemeli yazdırma"
+        ]
       },
       {
         "label": "FolioPeek Pro (Tek Seferlik)",
         "price": "₺350",
-        "note": "Sürüm Karşılaştırma (PDF Diff · Beta), Toplu İşlem (Batch Workflow), özelleştirilebilir Teslim Paketi (3 kapak şablonu, logo ve Eko Baskı), doğrulanmış kalıcı karartma, Gizlilik Röntgeni (Privacy X-Ray), çevrimdışı yazı tanıma (tam sayfa, seçili alan OCR ve aranabilir PDF), PDF sıkıştırma ve portal boyutuna sığdırma (hedef MB / maks. MB bölme), Notlarım alıntı defteri, AES-128 parola, meta veri temizleme, filigran, sayfa numarası ve Bates numaralandırma (mevcut Pro sahiplerine ücretsiz)."
+        "note": "İş belgeleri için gelişmiş güvenlik, OCR ve toplu iş akışı (mevcut Pro sahiplerine ücretsiz).",
+        "highlights": [
+          "Doğrulanmış kalıcı karartma, Gizlilik Röntgeni, AES-128 parola ve meta veri temizleme",
+          "Çevrimdışı OCR (tam sayfa, seçili alan ve aranabilir PDF) ile Notlarım alıntı defteri",
+          "Sürüm karşılaştırma (PDF Diff · Beta) ve çoklu belge için Toplu İşlem kuyruğu",
+          "Portal boyutuna sığdıran hedef MB sıkıştırma, kapaklı Teslim Paketi ve Bates numaralandırma"
+        ]
       }
     ],
     "requirements": [
@@ -69,6 +82,238 @@
       "Pro: Gizlilik Röntgeni (Privacy X-Ray / Göndermeden Önce Kontrol) — siyah kutu veya uygulanmamış /Redact altındaki sahte karartmaları, gömülü JavaScript, gizli meta veri/XMP, yorumlar, ekler ve düzenlenebilir form alanlarını çevrimdışı tarayıp tek tıkla temiz teslim kopyası oluşturma",
       "Pro: Windows’un yerleşik yazı tanımasıyla tam sayfadan veya seçili alandan çevrimdışı metin kopyalama, görünmez metin katmanlı aranabilir PDF, AES-128 parola, meta veri temizleme, filigran, sayfa numarası ve ardışık Bates numaralandırma (büyütülebilir canlı önizlemeyle)",
       "Pro: PDF sıkıştırma ve portal boyutuna sığdırma — üç hazır ayardan birini veya hedef MB sınırını (1/2/5/10 MB ya da özel MB, uyarlanabilir veya yalnızca kayıpsız) seçme; tek dosya sığmazsa tek tıkla hedef MB’nin altındaki parçalara bölme (dijital imzalı PDF’ler korunur)"
+    ],
+    "featureGroups": [
+      {
+        "id": "reading-review",
+        "title": "Okuma ve inceleme",
+        "summary": "Hızlı okuma, arama, sesli okuma, not/şekil/damga, F6 yorum paneli ve sürüm karşılaştırma.",
+        "defaultOpen": true,
+        "items": [
+          {
+            "name": "Özellik ve komut arama",
+            "summary": "Üst menüdeki arama kutusundan her araca, sayfa numarasına, içindekiler başlıklarına, açık sekmelere ve ayarlara anında ulaşın.",
+            "tier": "free",
+            "technical": "Ctrl + K / Alt + Q · Aksansız Türkçe ve İngilizce arama, son kullanılan eylemler ve bağlama göre öneriler"
+          },
+          {
+            "name": "Sekmeli okuma, okuma modları ve bölünmüş görünüm",
+            "summary": "Sürükle-sırala sekmeler, Özgün / Sepya / Koyu modları, çift sayfa yan yana görünüm, tam ekran ve aynı belgede bağımsız iki bölmeli okuma.",
+            "tier": "free",
+            "technical": "F11 tam ekran · Ctrl + 9 sayfaya sığdır · Ctrl + Shift + + / - geçici görünüm döndürme · Split View (üst/alt veya yan yana)"
+          },
+          {
+            "name": "Açık belgelerde ve klasörde çevrimdışı arama",
+            "summary": "Tek belgede, açık tüm PDF’lerde veya seçtiğiniz klasör ve alt klasörlerdeki PDF metinleri ile yorumlarda çevrimdışı arama yapın.",
+            "tier": "free",
+            "technical": "Ctrl + F (açık PDF’ler) · Ctrl + Shift + F (klasör ve alt klasörler, salt okunur ve yerel)"
+          },
+          {
+            "name": "Sesli okuma",
+            "summary": "Geçerli sayfayı veya seçili metni Windows’un yüklü sesleriyle çevrimdışı dinleyin; okunan kelimeyi ekranda takip edip hız ve ses düzeyini ayarlayın.",
+            "tier": "free",
+            "technical": "Windows yerleşik konuşma sesleri · Tamamen çevrimdışı"
+          },
+          {
+            "name": "Not alma, inceleme şekilleri, damgalar ve hızlı seçim çubuğu",
+            "summary": "Metin seçince açılan çubukla tek tıkla vurgulayın, altını/üstünü çizin; şekil, belirtme kutusu, tarihli damga, biçimlendirilebilir metin notu ve kalem/silgi kullanın.",
+            "tier": "free",
+            "technical": "/Square · /Circle · /Line · /FreeTextCallout · /Stamp (Onaylandı, Taslak, Gizli, İncelendi, Kopya) · Çizgi/alan silgisi"
+          },
+          {
+            "name": "Tüm Yorumlar yan paneli ve inceleme özeti",
+            "summary": "Diğer PDF okuyuculardan gelen vurgu, şekil ve damga yorumlarını okuyup düzenleyin; yanıt zincirleri ekleyin, durum atayın, fareyle önizleyin ve tek tıkla özet alın.",
+            "tier": "free",
+            "technical": "F6 paneli · Adobe Acrobat uyumlu · Tamamlandı / Kabul / Red / İptal durumları · Markdown (.md) ve TXT dışa aktarma"
+          },
+          {
+            "name": "İçindekiler (yer imi) düzenleyici ve iç bağlantı önizleme",
+            "summary": "Yer imi olmayan PDF’lerde bile başlık ve alt başlık oluşturup düzenleyin; belge içi bağlantıların üzerine gelince hedef sayfayı yerel olarak önizleyin.",
+            "tier": "free",
+            "technical": "Ctrl + Z / Y destekli · /GoTo ve /Dest yerel önizleme (web bağlantılarında çalışmaz)"
+          },
+          {
+            "name": "Canlı önizlemeli yazdırma ve yerleşik rehber",
+            "summary": "Yaprak başına 1–9 sayfa, kitap/takvim çift taraflı baskı ve yazıcı başına ayar hatırlama; 3 adımlı ilk kullanım turu ve aranabilir çevrimdışı kılavuz.",
+            "tier": "free",
+            "technical": "Ctrl + P canlı önizleme · Ctrl + Shift + P Windows yazdırma · F1 çevrimdışı Kullanım Kılavuzu"
+          },
+          {
+            "name": "Notlarım — yerel alıntı defteri",
+            "summary": "Farklı PDF’lerden alıntıları dosya ve sayfa bağlantısıyla tek yerel not defterinde toplayın, yorum ekleyin, Sayfaya git ile parlatın ve dışa aktarın.",
+            "tier": "pro",
+            "technical": "Ctrl + Shift + N · Markdown (.md) / TXT dışa aktarma · Kayıtlı notları okuma, silme ve dışa aktarma her zaman ücretsiz"
+          },
+          {
+            "name": "Sürüm karşılaştırma (PDF Diff)",
+            "summary": "İki PDF sürümünü araya eklenen veya silinen sayfaları akıllıca hizalayarak Yan Yana veya Soğan Zarı görünümünde karşılaştırın.",
+            "tier": "pro",
+            "badge": "Beta",
+            "technical": "Kelime ve görsel fark taraması · Tüm belge veya geçerli sayfa filtresi"
+          }
+        ]
+      },
+      {
+        "id": "forms-signing",
+        "title": "Formlar ve dijital imza",
+        "summary": "PDF form doldurma, görsel ve kişisel dijital imza, çevrimdışı e-İmza doğrulama ve vektör düzleştirme.",
+        "items": [
+          {
+            "name": "Etkileşimli PDF form doldurma",
+            "summary": "Metin kutuları, onay kutuları, seçim düğmeleri, açılır listeler ve seçim listelerini doğrudan sayfa üzerinde doldurup kaydedin.",
+            "tier": "free",
+            "technical": "AcroForm · Text, CheckBox, Radio, ComboBox, ListBox"
+          },
+          {
+            "name": "Görsel imza, paraf ve hızlı işaretler",
+            "summary": "İmzanızı veya parafınızı çizin, yazın ya da görselden ekleyin; hızlı onay/çarpı işaretleri, bugünün tarihi ve kısa metin yerleştirin.",
+            "tier": "free",
+            "technical": "Hızlı semboller (✓ ✕ • ○) · Varsayılan olarak bellekte tutulur; isteğe bağlı Windows DPAPI şifreli yerel imza kasası (signatures.dat)"
+          },
+          {
+            "name": "Kişisel dijital imza / bütünlük mührü",
+            "summary": "Yeni kişisel dijital kimlik oluşturun veya mevcut sertifikanızla görünmez ya da görünür dijital imzalı yeni bir kopya kaydedin.",
+            "tier": "free",
+            "technical": "PAdES (2048-bit RSA + SHA-256) · .pfx / .p12 veya Windows Sertifika Deposu · Parola saklanmaz; 5070 sayılı Kanun kapsamındaki resmi NES yerine geçmez"
+          },
+          {
+            "name": "Çevrimdışı dijital imza ve e-İmza doğrulama",
+            "summary": "İmzalı PDF’lerde, harici imza dosyalarında ve kamu/EBYS paketlerinde imzalayanı, tarihi ve belge bütünlüğünü internete bağlanmadan doğrulayın.",
+            "tier": "free",
+            "technical": "Gömülü PAdES · Harici .p7s / .p7m / .imz · Zarf dosyaları ve .eyp paketleri (ekler, seri imzalar, gömülü RFC 3161 TSA) · CRL/OCSP ağı yok"
+          },
+          {
+            "name": "Paylaşım için vektör düzleştirme (Flatten Copy)",
+            "summary": "Form alanlarını, vurguları, çizimleri, şekilleri ve damgaları metin aranabilirliğini koruyarak salt okunur yeni PDF kopyasına sabitleyin.",
+            "tier": "free",
+            "technical": "Bağlantılar ve içindekiler korunur · İsteğe bağlı yapışkan yorum/yanıt temizliği · Asıl dosya değişmez"
+          }
+        ]
+      },
+      {
+        "id": "pages-merge",
+        "title": "Sayfa düzenleme ve birleştirme",
+        "summary": "Görsel birleştirme tuvali, proje kaydetme, kırpma/bölme, masaüstüne sayfa çekme ve profesyonel teslim paketleri.",
+        "items": [
+          {
+            "name": "Görsel birleştirme tuvali ve proje kaydetme",
+            "summary": "Birden çok PDF’yi deste kartları hâlinde görün, sayfaları sürükleyip kablolarla sırayı kurun ve çalışmanızı yerel proje olarak kaydedip devam edin.",
+            "tier": "free",
+            "technical": ".folioboard proje dosyası · Çıktı sırası paneli · Taşınan kaynakları tek tıkla yeniden bağlama · Klasik liste modu · Parolalar diske yazılmaz"
+          },
+          {
+            "name": "Sayfa düzenleme, boş sayfa, kayıpsız kırpma ve bölme",
+            "summary": "Sayfaları döndürün, sıralayın, silin, ayırın, boş sayfa ekleyin, görsel çerçeveyle kayıpsız kırpın veya otomatik çoklu PDF’lere bölün.",
+            "tier": "free",
+            "technical": "Kayıpsız CropBox kırpma (tek tıkla /MediaBox sıfırlama) · Her N sayfada bir, üst düzey yer imlerine göre veya özel aralıklarla bölme"
+          },
+          {
+            "name": "Masaüstüne sayfa çekme ve belge ekleri",
+            "summary": "Sol kenar çubuğundan tek veya çoklu sayfayı doğrudan Masaüstüne sürükleyip temiz PDF oluşturun; belge ve sayfa eklerini tek sekmeden yönetin.",
+            "tier": "free",
+            "technical": "Ctrl / Shift çoklu seçim · Birleşik Ekler sekmesi (/Names/EmbeddedFiles ve sayfa ekleri)"
+          },
+          {
+            "name": "Teslim paketi özelleştirme ve Eko Baskı",
+            "summary": "Tuvaldeki belgeleri kurum logosu, kapak şablonu, tıklanabilir içindekiler tablosu ve hiyerarşik yer imleriyle düzenli teslim PDF’sine dönüştürün.",
+            "tier": "pro",
+            "technical": "3 kapak şablonu · Özel #RRGGBB vurgu rengi · Canlı kapak önizlemesi · /GoTo içindekiler + 1. düzey kaynak yer imleri · Mürekkep tasarruflu Eko Baskı"
+          },
+          {
+            "name": "Filigran, sayfa numarası, üst/alt bilgi ve Bates",
+            "summary": "Önizlemeli metin filigranı, sayfa numaraları, üst/alt bilgi ve hukuk/arşiv belgeleri için ardışık Bates damgaları ekleyin.",
+            "tier": "pro",
+            "technical": "Önek, başlangıç numarası, 4–8 basamak sıfır doldurma, sonek, 6 kenar konumu, özel sayfa aralığı ve büyütülebilir canlı önizleme"
+          }
+        ]
+      },
+      {
+        "id": "ocr-convert",
+        "title": "OCR ve dönüştürme",
+        "summary": "Görsellerden aranabilir PDF üretme, sayfa dışa aktarma ve Windows yerleşik motoruyla çevrimdışı yazı tanıma.",
+        "items": [
+          {
+            "name": "Görsellerden aranabilir PDF oluşturma",
+            "summary": "PNG, JPEG ve BMP görselleri tek PDF’de birleştirin; Windows yazı tanıma dili yüklüyse metinler otomatik olarak seçilebilir ve aranabilir olur.",
+            "tier": "free",
+            "technical": "Windows yerleşik OCR diliyle çevrimdışı · Seçilebilir ve aranabilir metin katmanı"
+          },
+          {
+            "name": "PDF sayfalarını görsele aktarma",
+            "summary": "Seçtiğiniz PDF sayfalarını yüksek çözünürlüklü resim dosyaları olarak dışa aktarın.",
+            "tier": "free",
+            "technical": "PNG veya JPEG · 150 veya 300 DPI"
+          },
+          {
+            "name": "Taranmış sayfadan ve seçili alandan yazı tanıma (OCR)",
+            "summary": "Taranmış bir sayfanın tamamından veya kutu çizdiğiniz herhangi bir alandan çevrimdışı metin tanıyıp kopyalayın ya da Notlarım’a kaydedin.",
+            "tier": "pro",
+            "technical": "Windows yerleşik OCR motoru · Tam sayfa ve seçili alan yazı tanıma"
+          },
+          {
+            "name": "Taranmış PDF’yi aranabilir yapma",
+            "summary": "Sayfanın özgün görsel görünümünü koruyarak arkasına hizalı, görünmez ve seçilebilir bir metin katmanı ekleyin.",
+            "tier": "pro",
+            "technical": "Görünmez metin katmanı · Çevrimdışı sayfa işleme"
+          }
+        ]
+      },
+      {
+        "id": "privacy-security",
+        "title": "Gizlilik ve belge güvenliği",
+        "summary": "Ağ izni olmayan çevrimdışı mimari, doğrulanmış kalıcı karartma, Gizlilik Röntgeni ve şifreleme.",
+        "items": [
+          {
+            "name": "Ağ izni olmayan çevrimdışı mimari ve güvenli kayıt",
+            "summary": "Uygulama internete hiç bağlanmaz; hesap, reklam ve telemetri içermez. Siz kaydetmedikçe açık dosyanızda değişiklik yapılmaz.",
+            "tier": "free",
+            "technical": "Uygulama paketinde internetClient yetkisi yok · Önce geçici dosya yazıp doğrulayarak atomik kayıt"
+          },
+          {
+            "name": "Bağlantı onay penceresi ve belge özellikleri",
+            "summary": "Web ve e-posta bağlantılarını açmadan önce hedef alan adını ve tam adresi güvenle görün; belgenin gizli başlık ve yazar bilgilerini inceleyin.",
+            "tier": "free",
+            "technical": "Ctrl + D belge özellikleri · Web’de ara (Bing / Google / DuckDuckGo) yalnızca siz tıklayınca varsayılan tarayıcınızda açılır"
+          },
+          {
+            "name": "Doğrulanmış kalıcı karartma",
+            "summary": "İşaretlediğiniz alanların veya seçili metnin altındaki yazı, çizim ve görselleri dosyadan gerçekten silin ve sonucu otomatik doğrulayın.",
+            "tier": "pro",
+            "technical": "Karartılan sayfalar güvenli görüntüye dönüştürülür · Alan dışındaki metin aranabilir, bağlantılar tıklanabilir kalır · Asıl belge değişmez"
+          },
+          {
+            "name": "Gizlilik Röntgeni (Göndermeden Önce Kontrol)",
+            "summary": "PDF’yi paylaşmadan önce siyah kutu altında unutulmuş gizli metinleri (sahte karartma), betikleri, ekleri ve gizli kayıtları tarayıp tek tıkla temiz kopya üretin.",
+            "tier": "pro",
+            "technical": "Uygulanmamış /Redact ve siyah kutu taraması · Gömülü JavaScript/otomatik eylem · XMP / /PieceInfo · Form ve yorum denetimi"
+          },
+          {
+            "name": "Parola koruması ve meta veri temizleme",
+            "summary": "Belgeleri parolayla şifreleyin, parolayı kaldırın veya başlık, yazar ve oluşturan uygulama izlerini düzenleyip temizleyin.",
+            "tier": "pro",
+            "technical": "AES-128 şifreleme · Yeni kopyaya kayıt (asıl belge değişmez)"
+          }
+        ]
+      },
+      {
+        "id": "compression-batch",
+        "title": "Sıkıştırma ve toplu işlem",
+        "summary": "Portal boyut limitlerine uygun akıllı PDF sıkıştırma, otomatik MB bölme ve çoklu belge kuyruğu.",
+        "items": [
+          {
+            "name": "PDF sıkıştırma ve portal boyutuna sığdırma",
+            "summary": "Üç hazır sıkıştırma ayarından birini veya kesin bir hedef MB sınırı seçin; dosya tek parça sığmazsa tek tıkla sınırın altındaki parçalara bölün.",
+            "tier": "pro",
+            "technical": "Kaliteyi koru / Dengeli / En küçük dosya · 1 / 2 / 5 / 10 MB veya özel hedef · Uyarlanabilir (/ICCBased destekli) ya da yalnızca kayıpsız · Dijital imzalı PDF’ler korunur"
+          },
+          {
+            "name": "Toplu işlem (Batch Workflow)",
+            "summary": "Onlarca PDF’ye tek kuyrukta üstveri temizleme, filigran, kesintisiz sürekli Bates numaralandırma, parola, sıkıştırma, düzleştirme veya OCR uygulayın.",
+            "tier": "pro",
+            "technical": "Sıralı çoklu belge kuyruğu · Asıl dosyalar asla değiştirilmez"
+          }
+        ]
+      }
     ],
     "privacyHighlights": [
       "İnternete hiç bağlanmaz; uygulama paketinde internetClient izni bulunmaz.",
@@ -141,20 +386,33 @@
   },
   "en": {
     "tagline": "A fast, simple, local-first desk for your PDFs.",
-    "shortDescription": "Open, annotate, sign, merge, and organize PDFs—all free and entirely on your PC. Permanent redaction, offline OCR, and passwords come with a one-time Pro upgrade.",
+    "shortDescription": "Open, annotate, sign, merge, and organize PDFs—with no accounts, no ads, and no subscriptions, strictly on your own PC.",
     "description": "Signing a contract, merging two files into one PDF, or marking up a report should not require uploading documents to a website, creating an account, or paying a monthly subscription. FolioPeek never connects to the internet—its package does not even declare network capability.",
+    "featuresPageDescription": "Explore all FolioPeek features across 6 categories with a clear Free vs. Pro comparison.",
     "priceBadge": "Free · Pro $14.99",
-    "pricingSummary": "Core PDF reading, notes, fill and sign, visual merge board, and page organization are free without limits. Pro for business documents is a one-time purchase with no subscription.",
+    "pricingSummary": "Everyday PDF tools are free without limits. Pro for business workflows is a one-time purchase with no subscription.",
     "pricingTiers": [
       {
         "label": "FolioPeek (Microsoft Store)",
         "price": "Free",
-        "note": "Feature & command search (Ctrl + K), tabbed reading and read aloud, bookmark editor, full screen and Split View, offline folder search, notes/shapes/stamps, PDF review (F6), personal PAdES digital signing & offline .p7s/.p7m/.imz/.eyp verification, fill, sign & vector Flatten Copy, .folioboard Merge Board projects, lossless cropping/splitting, live-preview printing, and built-in F1 User Guide without limits."
+        "note": "Unlimited everyday reading, review, signing, merging, and editing tools.",
+        "highlights": [
+          "Tabbed reading, Full Screen, Split View, read aloud, and Ctrl + K command search",
+          "Highlights, shapes, stamps, F6 Comments panel, and offline folder search",
+          "Form filling, visual & personal digital signing, offline signature verification, and vector Flatten Copy",
+          "Visual merge board, page editing, lossless cropping/splitting, and live-preview printing"
+        ]
       },
       {
         "label": "FolioPeek Pro (One-Time)",
         "price": "$14.99",
-        "note": "Compare PDF Versions (PDF Diff · Beta), Batch Workflow, customizable Delivery Package (3 cover templates, logo & Eco Print), verified permanent redaction, Privacy X-Ray pre-send audit, offline OCR (full-page, selected-area OCR & searchable PDFs), PDF compression & fit-to-portal target MB (with max-MB splitting), My notes quote notebook, AES-128 password protection, metadata cleanup, watermarks, page numbers, and Bates numbering (free for existing Pro owners)."
+        "note": "Advanced security, OCR, and batch workflows for business documents (free for existing Pro owners).",
+        "highlights": [
+          "Verified permanent redaction, Privacy X-Ray pre-send audit, AES-128 passwords, and metadata cleanup",
+          "Offline OCR (full-page, selected-area, and searchable PDFs) plus My notes quote notebook",
+          "Compare PDF versions (PDF Diff · Beta) and multi-document Batch Workflow queue",
+          "Fit-to-target MB compression & auto-splitting, customizable Delivery Packages, and Bates numbering"
+        ]
       }
     ],
     "requirements": [
@@ -185,6 +443,238 @@
       "Pro: Privacy X-Ray (pre-send audit) — scan locally for fake redactions (selectable text hidden under solid dark boxes or unapplied /Redact marks), embedded JavaScript, hidden metadata/XMP, comments, attachments, and editable forms, then create a verified clean delivery copy in one click",
       "Pro: Offline Windows OCR to copy text from an entire scanned page or a selected area, save searchable PDFs with an invisible text layer, plus AES-128 encryption, metadata editing, watermarks, page numbers, and sequential Bates numbering (with click-to-enlarge live preview)",
       "Pro: PDF compression & fit-to-target MB — choose from three presets or a target MB limit (1/2/5/10 MB or custom, adaptive or lossless-only), with one-click auto-splitting into parts under the limit whenever a single file cannot fit (digitally signed PDFs are skipped to preserve signatures)"
+    ],
+    "featureGroups": [
+      {
+        "id": "reading-review",
+        "title": "Reading & review",
+        "summary": "Fast reading, search, read aloud, notes/shapes/stamps, the F6 Comments panel, and version comparison.",
+        "defaultOpen": true,
+        "items": [
+          {
+            "name": "Feature & command search",
+            "summary": "Jump straight to any tool, page number, active PDF bookmark heading, open tab, recent document, or Settings page from the menu bar.",
+            "tier": "free",
+            "technical": "Ctrl + K / Alt + Q · Accent-insensitive bilingual search, recent actions, and context-aware suggestions"
+          },
+          {
+            "name": "Tabbed reading, themes, and Split View",
+            "summary": "Drag-to-reorder tabs, Original / Sepia / Dark modes, facing pages, Full Screen, and independent dual-pane scrolling inside the same PDF.",
+            "tier": "free",
+            "technical": "F11 Full Screen · Ctrl + 9 Fit Page · Ctrl + Shift + + / - temporary view rotation · Horizontal or vertical Split View"
+          },
+          {
+            "name": "Offline search across open PDFs and folders",
+            "summary": "Search one PDF, all open tabs, or every PDF and comment across a local folder and its subfolders without going online.",
+            "tier": "free",
+            "technical": "Ctrl + F (open PDFs) · Ctrl + Shift + F (folder and subfolders, strictly read-only and local)"
+          },
+          {
+            "name": "Read aloud",
+            "summary": "Listen to the current page or selected text offline using installed Windows voices, follow the highlighted word, and adjust speed or volume.",
+            "tier": "free",
+            "technical": "Installed Windows speech voices · Strictly offline"
+          },
+          {
+            "name": "Notes, review shapes, stamps, and floating selection bar",
+            "summary": "Highlight, underline, or strikethrough from the selection bar; add shapes, callouts, dated rubber stamps, styled text notes, and ink/eraser edits.",
+            "tier": "free",
+            "technical": "/Square · /Circle · /Line · /FreeTextCallout · /Stamp (Approved, Draft, Confidential, Reviewed, Copy) · Whole-stroke/area eraser"
+          },
+          {
+            "name": "Comments side panel and one-click review summary",
+            "summary": "Read and edit highlight, shape, and stamp comments from other viewers; add threaded replies, assign review statuses, hover-preview, and export summaries.",
+            "tier": "free",
+            "technical": "F6 panel · Adobe Acrobat compatible · Completed / Accepted / Rejected / Cancelled · Markdown (.md) and TXT export"
+          },
+          {
+            "name": "Bookmark editor and internal link live preview",
+            "summary": "Create and organize bookmarks and child headings even on PDFs without outlines; hover internal links to preview the target section locally.",
+            "tier": "free",
+            "technical": "Ctrl + Z / Y undo/redo · /GoTo and /Dest local preview (never triggers for web links)"
+          },
+          {
+            "name": "Live-preview printing and built-in offline guide",
+            "summary": "Print 1–9 pages per sheet with book/calendar duplex and per-printer memory; includes a calm 3-step tour and searchable offline User Guide.",
+            "tier": "free",
+            "technical": "Ctrl + P live preview · Ctrl + Shift + P Windows print dialog · F1 offline User Guide"
+          },
+          {
+            "name": "My notes — local quote notebook",
+            "summary": "Collect quotes from your PDFs with file and page links in one local notebook, add comments, jump & highlight on the page, and export.",
+            "tier": "pro",
+            "technical": "Ctrl + Shift + N · Markdown (.md) / TXT export · Reading, deleting, and exporting saved notes are always free"
+          },
+          {
+            "name": "Compare PDF versions (PDF Diff)",
+            "summary": "Compare two revisions with smart page alignment for inserted or removed pages in Side-by-Side or Onion Skin overlay modes.",
+            "tier": "pro",
+            "badge": "Beta",
+            "technical": "Word and visual diff · Filter by whole document or current page"
+          }
+        ]
+      },
+      {
+        "id": "forms-signing",
+        "title": "Forms & digital signatures",
+        "summary": "Interactive PDF forms, visual and personal digital signing, offline e-Signature verification, and vector flattening.",
+        "items": [
+          {
+            "name": "Interactive PDF form filling",
+            "summary": "Fill text fields, checkboxes, radio buttons, dropdown menus, and list boxes directly on the page and save cleanly.",
+            "tier": "free",
+            "technical": "AcroForm · Text, CheckBox, Radio, ComboBox, ListBox"
+          },
+          {
+            "name": "Visual signatures, initials, and quick marks",
+            "summary": "Draw, type, or import a signature or initials; drop quick check/cross marks, today’s date, and short text onto any page.",
+            "tier": "free",
+            "technical": "Quick marks (✓ ✕ • ○) · Held in memory by default; optional Windows DPAPI encrypted local vault (signatures.dat)"
+          },
+          {
+            "name": "Personal digital signature / integrity seal",
+            "summary": "Generate a personal digital ID or use an existing certificate to save an invisible or visible digitally signed copy.",
+            "tier": "free",
+            "technical": "PAdES (RSA-2048 + SHA-256) · .pfx / .p12 or Windows Personal store · Passwords never stored; cryptographic integrity seal, not a legally qualified e-signature"
+          },
+          {
+            "name": "Offline digital signature & package verification",
+            "summary": "Inspect signers, timestamps, and document integrity for signed PDFs, external signature files, and signed packages without going online.",
+            "tier": "free",
+            "technical": "Embedded PAdES · External .p7s / .p7m / .imz · Envelopes and .eyp packages (attachments, counter-signers, embedded RFC 3161 TSA) · No CRL/OCSP network queries"
+          },
+          {
+            "name": "Vector Flatten Copy for sharing",
+            "summary": "Bake form fields, highlights, ink, shapes, text notes, and stamps into a read-only copy while keeping text searchable.",
+            "tier": "free",
+            "technical": "Preserves links and bookmarks · Optional sticky comment/reply removal · Original file stays untouched"
+          }
+        ]
+      },
+      {
+        "id": "pages-merge",
+        "title": "Page editing & merging",
+        "summary": "Visual merge board, resumable projects, lossless cropping/splitting, drag-out pages, and packaged deliverables.",
+        "items": [
+          {
+            "name": "Visual merge board and resumable projects",
+            "summary": "View source PDFs as decks, drag pages across decks, wire the final order with cables, and save your workspace as a local project.",
+            "tier": "free",
+            "technical": ".folioboard project file · Output order panel · One-click relinking for moved sources · Classic list mode · Passwords never saved"
+          },
+          {
+            "name": "Page editing, blank pages, lossless crop, and auto-split",
+            "summary": "Rotate, reorder, delete, extract, insert blank pages, crop losslessly with an interactive frame, or split automatically into multiple PDFs.",
+            "tier": "free",
+            "technical": "Lossless CropBox crop (one-click reset to /MediaBox) · Split every N pages, by top-level bookmarks, or by custom ranges"
+          },
+          {
+            "name": "Drag pages to Desktop and unified attachments",
+            "summary": "Drag single or multi-selected thumbnails straight to your Desktop or apps as a clean PDF; manage document and page attachments together.",
+            "tier": "free",
+            "technical": "Ctrl / Shift multi-select · Unified Attachments tab (/Names/EmbeddedFiles and page attachments)"
+          },
+          {
+            "name": "Delivery Package customization & Eco Print",
+            "summary": "Export linked board decks as a polished deliverable with cover templates, your logo, clickable Table of Contents, and nested bookmarks.",
+            "tier": "pro",
+            "technical": "3 cover templates · Custom #RRGGBB accent colour · Click-to-enlarge live cover preview · /GoTo TOC + 1st-level source bookmarks · Low-ink Eco Print"
+          },
+          {
+            "name": "Watermarks, page numbers, headers/footers & Bates",
+            "summary": "Add text watermarks, page numbers, headers/footers, and sequential Bates stamps for legal or archival sets with live preview.",
+            "tier": "pro",
+            "technical": "Prefix, start number, 4–8 zero-padded digits, suffix, 6 edge positions, custom page ranges, and click-to-enlarge preview"
+          }
+        ]
+      },
+      {
+        "id": "ocr-convert",
+        "title": "OCR & conversion",
+        "summary": "Searchable Images-to-PDF conversion, high-DPI page export, and offline Windows text recognition.",
+        "items": [
+          {
+            "name": "Images to searchable PDF",
+            "summary": "Combine PNG, JPEG, and BMP images into one PDF—with selectable, searchable text automatically added when a Windows OCR language is installed.",
+            "tier": "free",
+            "technical": "Offline Windows OCR language pack · Invisible selectable text layer"
+          },
+          {
+            "name": "Export PDF pages as images",
+            "summary": "Save selected PDF pages as crisp image files ready for slides or documents.",
+            "tier": "free",
+            "technical": "PNG or JPEG · 150 or 300 DPI"
+          },
+          {
+            "name": "Full-page and selected-area OCR",
+            "summary": "Recognize and copy text offline from an entire scanned page or any box you draw, or save recognized text straight to My notes.",
+            "tier": "pro",
+            "technical": "Built-in Windows OCR engine · Full-page and region extraction"
+          },
+          {
+            "name": "Make scanned PDFs searchable",
+            "summary": "Add an aligned, invisible, selectable text layer behind scanned pages while leaving their visual appearance untouched.",
+            "tier": "pro",
+            "technical": "Invisible aligned text layer · Strictly offline processing"
+          }
+        ]
+      },
+      {
+        "id": "privacy-security",
+        "title": "Privacy & document security",
+        "summary": "Zero-network architecture, verified permanent redaction, Privacy X-Ray pre-send audits, and encryption.",
+        "items": [
+          {
+            "name": "Zero-network offline architecture & safe saving",
+            "summary": "FolioPeek never connects to the internet—with no accounts, ads, or telemetry—and never modifies your open file until you save.",
+            "tier": "free",
+            "technical": "No internetClient capability declared · Verified atomic write via temporary file"
+          },
+          {
+            "name": "Link confirmation dialog & document properties",
+            "summary": "Inspect the destination domain and full address before opening web or email links, and view hidden document metadata.",
+            "tier": "free",
+            "technical": "Ctrl + D properties · Optional browser web search (Bing / Google / DuckDuckGo) runs only when you click"
+          },
+          {
+            "name": "Verified permanent redaction",
+            "summary": "Permanently remove text, drawings, and images beneath marked areas or selected text, with automatic post-redaction verification.",
+            "tier": "pro",
+            "technical": "Marked pages rasterized cleanly · Outside text remains searchable and links stay clickable · Original stays unchanged"
+          },
+          {
+            "name": "Privacy X-Ray (pre-send audit)",
+            "summary": "Scan PDFs locally before sharing to catch selectable text trapped under dark boxes (fake redactions), scripts, attachments, and hidden data, then create a clean copy.",
+            "tier": "pro",
+            "technical": "Fake redaction & unapplied /Redact scan · Embedded JavaScript/auto-actions · XMP / /PieceInfo · Form and comment audit"
+          },
+          {
+            "name": "Password protection & metadata cleanup",
+            "summary": "Encrypt documents with a password, remove existing passwords, or edit and strip hidden author, title, and creator metadata.",
+            "tier": "pro",
+            "technical": "AES-128 encryption · Always saves a new copy (original unchanged)"
+          }
+        ]
+      },
+      {
+        "id": "compression-batch",
+        "title": "Compression & batch tools",
+        "summary": "Target-MB compression for upload portals, automatic size-limit splitting, and multi-PDF batch queues.",
+        "items": [
+          {
+            "name": "PDF compression & fit-to-portal target MB",
+            "summary": "Pick from three presets or set an exact MB limit; if a single file cannot fit, split it automatically into parts under the limit in one click.",
+            "tier": "pro",
+            "technical": "Preserve quality / Balanced / Smallest file · 1 / 2 / 5 / 10 MB or custom target · Adaptive (/ICCBased supported) or lossless-only · Signed PDFs skipped"
+          },
+          {
+            "name": "Batch Workflow",
+            "summary": "Run metadata scrubbing, watermarks, continuous Bates numbering, AES passwords, compression, vector flattening, or OCR across multiple PDFs in one queue.",
+            "tier": "pro",
+            "technical": "Sequential multi-PDF queue · Original files are never altered"
+          }
+        ]
+      }
     ],
     "privacyHighlights": [
       "Never connects to the internet; declares no internetClient capability.",

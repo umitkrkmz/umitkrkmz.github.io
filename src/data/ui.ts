@@ -14,6 +14,7 @@ export interface UiStrings {
   };
   appTabs: {
     overview: string;
+    features: string;
     privacy: string;
     support: string;
     changelog: string;
@@ -89,6 +90,7 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
     },
     appTabs: {
       overview: 'Genel Bakış',
+      features: 'Özellikler',
       privacy: 'Gizlilik',
       support: 'Destek',
       changelog: 'Sürüm Notları',
@@ -162,6 +164,7 @@ export const UI_STRINGS: Record<Locale, UiStrings> = {
     },
     appTabs: {
       overview: 'Overview',
+      features: 'Features',
       privacy: 'Privacy',
       support: 'Support',
       changelog: 'Changelog',

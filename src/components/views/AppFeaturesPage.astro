@@ -1,0 +1,338 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../../data/site';
+import { UI_STRINGS, getLocalePath } from '../../data/ui';
+import AppLayout from '../../layouts/AppLayout.astro';
+import StoreBadge from '../StoreBadge.astro';
+
+interface Props {
+  app: CollectionEntry<'apps'>['data'];
+  locale: Locale;
+}
+
+const { app, locale } = Astro.props;
+const ui = UI_STRINGS[locale];
+const localized = app[locale];
+const { theme } = app;
+const groups = localized.featureGroups ?? [];
+
+const freeTier = localized.pricingTiers[0];
+const proTier = localized.pricingTiers[1];
+
+const totalItems = groups.reduce((sum, g) => sum + g.items.length, 0);
+const freeCount = groups.reduce(
+  (sum, g) => sum + g.items.filter((i) => i.tier === 'free' || i.tier === 'both').length,
+  0
+);
+const proOnlyCount = groups.reduce(
+  (sum, g) => sum + g.items.filter((i) => i.tier === 'pro').length,
+  0
+);
+
+const copy =
+  locale === 'tr'
+    ? {
+        pageTitle: `${app.name} — Özellikler`,
+        heading: 'Özellikler ve Sürüm Karşılaştırması',
+        freeCol: 'Ücretsiz',
+        proCol: 'Pro',
+        proSubtitle: proTier ? `${proTier.price} · tek seferlik` : 'Tek seferlik',
+        includedLabel: 'Dâhil',
+        notIncludedLabel: 'Dâhil değil',
+        categoriesNavLabel: 'Özellik kategorileri',
+        summaryStats: (total: number, free: number, pro: number) =>
+          `${groups.length} kategoride ${total} özellik · ${free} Ücretsiz, ${pro} Pro`,
+        groupMeta: (free: number, pro: number) =>
+          pro > 0 && free > 0
+            ? `${free} Ücretsiz · ${pro} Pro`
+            : pro > 0
+              ? `${pro} Pro`
+              : `${free} Ücretsiz`,
+        techToggle: 'Teknik ayrıntı',
+        ctaTitle: `${app.name} v${app.version} hazır`,
+        ctaBody:
+          'Günlük PDF işlerinin tamamı ücretsiz ve çevrimdışıdır. Pro eklentisini yalnızca ihtiyacınız olduğunda uygulama içinden tek seferlik açabilirsiniz.',
+        supportLink: 'Destek ve SSS',
+        changelogLink: 'Sürüm Notları',
+        privacyLink: 'Gizlilik Politikası',
+      }
+    : {
+        pageTitle: `${app.name} — Features`,
+        heading: 'Features & Edition Comparison',
+        freeCol: 'Free',
+        proCol: 'Pro',
+        proSubtitle: proTier ? `${proTier.price} · one-time` : 'One-time',
+        includedLabel: 'Included',
+        notIncludedLabel: 'Not included',
+        categoriesNavLabel: 'Feature categories',
+        summaryStats: (total: number, free: number, pro: number) =>
+          `${total} features across ${groups.length} categories · ${free} Free, ${pro} Pro`,
+        groupMeta: (free: number, pro: number) =>
+          pro > 0 && free > 0
+            ? `${free} Free · ${pro} Pro`
+            : pro > 0
+              ? `${pro} Pro`
+              : `${free} Free`,
+        techToggle: 'Technical details',
+        ctaTitle: `${app.name} v${app.version} is ready`,
+        ctaBody:
+          'All everyday PDF tools are free and strictly offline. Upgrade to Pro inside the app whenever you need business workflows—one-time purchase, no subscription.',
+        supportLink: 'Support & FAQ',
+        changelogLink: 'Changelog',
+        privacyLink: 'Privacy Policy',
+      };
+---
+
+<AppLayout
+  app={app}
+  locale={locale}
+  activeTab="features"
+  pageTitle={copy.pageTitle}
+  pageDescription={localized.featuresPageDescription ?? localized.pricingSummary}
+>
+  <!-- 1. Editorial Page Header + Compact Tier Legend -->
+  <header class="border-b border-border-subtle pb-7">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <h1 class="text-2xl font-semibold tracking-[-0.03em] text-ink-primary sm:text-[32px]">
+          {copy.heading}
+        </h1>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+          {localized.pricingSummary}
+        </p>
+        <p class="mt-2 text-xs font-medium text-ink-secondary">
+          {copy.summaryStats(totalItems, freeCount, proOnlyCount)}
+        </p>
+      </div>
+
+      <!-- Compact Edition Legend -->
+      <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-[13px]">
+        <span class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-surface-google px-3.5 py-1.5 font-medium text-ink-primary">
+          <span aria-hidden="true" class="h-2 w-2 rounded-full bg-emerald-600"></span>
+          <span>{freeTier?.price ?? copy.freeCol}</span>
+        </span>
+        {proTier && (
+          <span
+            style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText}; border-color: ${theme.borderTint};`}
+            class="inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 font-semibold"
+          >
+            <span aria-hidden="true" style={`background-color: ${theme.accent};`} class="h-2 w-2 rounded-full"></span>
+            <span>{copy.proCol} · {copy.proSubtitle}</span>
+          </span>
+        )}
+      </div>
+    </div>
+
+    <!-- Category Quick-Jump Pill Strip (0 KB JS) -->
+    <nav aria-label={copy.categoriesNavLabel} class="mt-6 flex flex-wrap gap-1.5 sm:gap-2">
+      {groups.map((group, idx) => (
+        <a
+          href={`#${group.id}`}
+          class="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-white px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-ink-primary/25 hover:text-ink-primary"
+        >
+          <span class="text-[11px] font-semibold tabular-nums opacity-55">{idx + 1}.</span>
+          <span>{group.title}</span>
+        </a>
+      ))}
+    </nav>
+  </header>
+
+  <!-- 2. Six Collapsible Feature Categories with Free / Pro Comparison Matrix (Pure 0 KB JS) -->
+  <section aria-label={ui.appTabs.features} class="mt-8 space-y-4">
+    {groups.map((group, gIdx) => {
+      const gFree = group.items.filter((i) => i.tier === 'free' || i.tier === 'both').length;
+      const gPro = group.items.filter((i) => i.tier === 'pro').length;
+
+      return (
+        <details
+          id={group.id}
+          open={group.defaultOpen}
+          class="group/cat scroll-mt-24 overflow-hidden rounded-3xl border border-border-subtle bg-white transition-colors open:border-black/12"
+        >
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4 bg-surface-google/75 px-5 py-4.5 transition-colors select-none hover:bg-surface-google sm:items-center sm:px-7 sm:py-5 [&::-webkit-details-marker]:hidden">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span
+                  style={`background-color: ${theme.badgeBg}; color: ${theme.badgeText};`}
+                  class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums"
+                >
+                  {gIdx + 1}
+                </span>
+                <h2 class="text-base font-semibold tracking-[-0.015em] text-ink-primary sm:text-lg">
+                  {group.title}
+                </h2>
+                <span class="rounded-full border border-border-subtle bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink-secondary">
+                  {copy.groupMeta(gFree, gPro)}
+                </span>
+              </div>
+              <p class="mt-1.5 pl-0 text-xs leading-relaxed text-ink-secondary sm:pl-8.5 sm:text-sm">
+                {group.summary}
+              </p>
+            </div>
+
+            <span
+              aria-hidden="true"
+              class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-white text-ink-secondary transition-transform duration-200 group-open/cat:rotate-180 sm:mt-0"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
+          </summary>
+
+          <div class="border-t border-border-subtle">
+            <!-- Desktop Comparison Header Row -->
+            <div class="hidden grid-cols-[minmax(0,1fr)_96px_96px] items-center border-b border-border-subtle bg-surface-google/40 px-7 py-2.5 text-[11px] font-semibold tracking-[0.04em] text-ink-secondary uppercase sm:grid">
+              <span>{ui.appTabs.features}</span>
+              <span class="text-center">{copy.freeCol}</span>
+              <span class="text-center" style={`color: ${theme.accent};`}>{copy.proCol}</span>
+            </div>
+
+            <ul class="divide-y divide-border-subtle">
+              {group.items.map((item) => {
+                const inFree = item.tier === 'free' || item.tier === 'both';
+                return (
+                  <li class="px-5 py-4 sm:grid sm:grid-cols-[minmax(0,1fr)_96px_96px] sm:items-start sm:gap-4 sm:px-7 sm:py-4.5">
+                    <div class="min-w-0">
+                      <div class="flex items-start justify-between gap-3 sm:block">
+                        <div class="flex min-w-0 flex-wrap items-center gap-2">
+                          <h3 class="text-sm font-semibold text-ink-primary sm:text-[15px]">
+                            {item.name}
+                          </h3>
+                          {item.badge && (
+                            <span class="rounded-full border border-border-subtle bg-surface-apple px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
+                        <!-- Mobile Tier Pill -->
+                        <span
+                          style={
+                            !inFree
+                              ? `background-color: ${theme.badgeBg}; color: ${theme.badgeText};`
+                              : undefined
+                          }
+                          class:list={[
+                            'mt-0.5 shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:hidden',
+                            inFree && 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200/80',
+                          ]}
+                        >
+                          {inFree ? copy.freeCol : copy.proCol}
+                        </span>
+                      </div>
+
+                      <p class="mt-1 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+                        {item.summary}
+                      </p>
+
+                      {item.technical && (
+                        <p class="mt-1.5 text-[11.5px] leading-relaxed text-ink-secondary/80 sm:text-xs">
+                          <span class="font-medium text-ink-secondary">{copy.techToggle}:</span> {item.technical}
+                        </p>
+                      )}
+                    </div>
+
+                    <!-- Desktop Free Column -->
+                    <div class="hidden justify-center pt-0.5 sm:flex">
+                      {inFree ? (
+                        <span
+                          role="img"
+                          aria-label={`${copy.freeCol}: ${copy.includedLabel}`}
+                          class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/80"
+                        >
+                          <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                        </span>
+                      ) : (
+                        <span
+                          role="img"
+                          aria-label={`${copy.freeCol}: ${copy.notIncludedLabel}`}
+                          class="inline-flex h-6 w-6 items-center justify-center text-sm text-ink-secondary/40"
+                        >
+                          —
+                        </span>
+                      )}
+                    </div>
+
+                    <!-- Desktop Pro Column (Pro includes all Free features + Pro-only features) -->
+                    <div class="hidden justify-center pt-0.5 sm:flex">
+                      <span
+                        role="img"
+                        aria-label={`${copy.proCol}: ${copy.includedLabel}`}
+                        style={
+                          !inFree
+                            ? `background-color: ${theme.badgeBg}; color: ${theme.accent}; border-color: ${theme.borderTint};`
+                            : undefined
+                        }
+                        class:list={[
+                          'inline-flex h-6 w-6 items-center justify-center rounded-full',
+                          !inFree
+                            ? 'border'
+                            : 'bg-surface-google text-ink-secondary/75 ring-1 ring-border-subtle',
+                        ]}
+                      >
+                        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </details>
+      );
+    })}
+  </section>
+
+  <!-- 3. Bottom Compact Store CTA & Cross-Navigation -->
+  <section
+    style={`background: linear-gradient(155deg, ${theme.surfaceFrom} 0%, ${theme.surfaceTo} 100%); border-color: ${theme.borderTint};`}
+    class="mt-10 rounded-3xl border p-6 sm:p-8"
+  >
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-xl">
+        <h2 class="text-lg font-semibold tracking-[-0.02em] text-ink-primary sm:text-xl">
+          {copy.ctaTitle}
+        </h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+          {copy.ctaBody}
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium sm:text-sm">
+          <a
+            href={getLocalePath(locale, `/apps/${app.slug}/support/`)}
+            class="text-accent-link hover:underline"
+          >
+            {copy.supportLink} →
+          </a>
+          <span aria-hidden="true" class="text-border-subtle">·</span>
+          <a
+            href={getLocalePath(locale, `/apps/${app.slug}/changelog/`)}
+            class="text-ink-secondary transition-colors hover:text-ink-primary"
+          >
+            {copy.changelogLink} (v{app.version}) →
+          </a>
+          <span aria-hidden="true" class="text-border-subtle">·</span>
+          <a
+            href={getLocalePath(locale, `/apps/${app.slug}/privacy/`)}
+            class="text-ink-secondary transition-colors hover:text-ink-primary"
+          >
+            {copy.privacyLink} →
+          </a>
+        </div>
+      </div>
+
+      <div class="shrink-0">
+        <StoreBadge
+          href={app.storeUrl}
+          locale={locale}
+          slug={app.slug}
+          accentColor={theme.accent}
+          showMascot={false}
+        />
+      </div>
+    </div>
+  </section>
+</AppLayout>

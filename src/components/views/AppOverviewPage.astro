@@ -23,10 +23,17 @@ const rawShots =
     ? localized.screenshots
     : [{ src: localized.heroImage, alt: localized.heroAlt, caption: '' }];
 
-// Use clean text-free cardImage for the lead gallery slide so headline copy never duplicates inside the frame
-const shots = rawShots.map((shot, idx) =>
-  idx === 0 ? { ...shot, src: localized.cardImage, alt: localized.cardImageAlt } : shot
-);
+const hasFeaturesPage = Boolean(localized.featureGroups?.length);
+const featureGroupCount = localized.featureGroups?.length ?? 0;
+
+// Use clean text-free cardImage for the lead gallery slide on apps with cropped catalog hero images;
+// for apps with refreshed full-set screenshots (e.g. FolioPeek v2.0), show the lead screenshot directly.
+const shots =
+  app.slug === 'foliopeek'
+    ? rawShots
+    : rawShots.map((shot, idx) =>
+        idx === 0 ? { ...shot, src: localized.cardImage, alt: localized.cardImageAlt } : shot
+      );
 
 const hasTierComparison = app.slug === 'foliopeek' || app.sourceModel === 'open-source';
 const isOpenSource = app.sourceModel === 'open-source';
@@ -106,6 +113,11 @@ const copy =
         inspectApp: 'İncele',
         fullSupportGuide: 'Tüm destek kılavuzu',
         githubRepoLink: isOpenSource ? 'GitHub deposu' : 'GitHub belgeleri',
+        exploreAllFeatures: 'Tüm özellikleri incele',
+        compareFeaturesCta: `${featureGroupCount} kategoride tüm özellikleri ve Ücretsiz / Pro karşılaştırmasını incele`,
+        trustHeadline: 'Belgeleriniz bilgisayarınızdan çıkmaz.',
+        trustBody: 'Ağ erişim izni, hesap, reklam veya telemetri yok; siz kaydetmedikçe dosyanız değişmez.',
+        supportFaqLink: 'Destek ve SSS',
       }
     : {
         zoomLabel: 'Enlarge screenshot',
@@ -130,6 +142,11 @@ const copy =
         inspectApp: 'Explore',
         fullSupportGuide: 'Full support guide',
         githubRepoLink: isOpenSource ? 'GitHub repository' : 'GitHub docs',
+        exploreAllFeatures: 'Explore all features',
+        compareFeaturesCta: `Compare all features across ${featureGroupCount} categories (Free vs. Pro)`,
+        trustHeadline: 'Your files never leave this PC.',
+        trustBody: 'No network permission, no accounts, no ads, and no telemetry—your document changes only when you save.',
+        supportFaqLink: 'Support & FAQ',
       };
 ---
 
@@ -171,6 +188,15 @@ const copy =
             <span aria-hidden="true" class="text-xs text-ink-secondary">↗</span>
           </a>
         )}
+        {hasFeaturesPage && (
+          <a
+            href={getLocalePath(locale, `/apps/${app.slug}/features/`)}
+            class="inline-flex h-[48px] items-center justify-center gap-1.5 rounded-[14px] border border-border-subtle bg-white px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-apple"
+          >
+            <span>{copy.exploreAllFeatures}</span>
+            <span aria-hidden="true" class="text-xs text-ink-secondary">→</span>
+          </a>
+        )}
       </div>
 
       <!-- Compact Fact Strip -->
@@ -187,9 +213,11 @@ const copy =
         </p>
       </div>
 
-      <p class="mt-5 border-t border-border-subtle pt-4 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
-        {localized.description}
-      </p>
+      {!hasFeaturesPage && (
+        <p class="mt-5 border-t border-border-subtle pt-4 text-xs leading-relaxed text-ink-secondary sm:text-[13px]">
+          {localized.description}
+        </p>
+      )}
     </div>
 
     <!-- Right Column: Interactive Screenshot Gallery + Native <dialog> Lightbox -->
@@ -421,8 +449,33 @@ const copy =
                       {tier.price}
                     </span>
                   </div>
-                  {tier.note && (
-                    <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">{tier.note}</p>
+                  {tier.highlights && tier.highlights.length > 0 ? (
+                    <ul class="mt-3.5 space-y-2 text-sm leading-relaxed text-ink-secondary">
+                      {tier.highlights.map((bullet) => (
+                        <li class="flex gap-2.5">
+                          <svg
+                            aria-hidden="true"
+                            width="15"
+                            height="15"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            style={isHighlighted ? `color: ${theme.accent};` : undefined}
+                            class:list={['mt-1 shrink-0', !isHighlighted && 'text-emerald-700']}
+                          >
+                            <path d="M20 6 9 17l-5-5" />
+                          </svg>
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    tier.note && (
+                      <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary">{tier.note}</p>
+                    )
                   )}
                 </div>
 
@@ -443,6 +496,19 @@ const copy =
             );
           })}
         </div>
+
+        {hasFeaturesPage && (
+          <div class="mt-4 flex justify-start sm:justify-end">
+            <a
+              href={getLocalePath(locale, `/apps/${app.slug}/features/`)}
+              style={`color: ${theme.accent};`}
+              class="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80"
+            >
+              <span>{copy.compareFeaturesCta}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        )}
       </div>
     ) : (
       <div>
@@ -485,156 +551,210 @@ const copy =
     )}
   </section>
 
-  <!-- 3. Key Features (Open, Clean, Scannable 2-Column Checklist) -->
-  <section class="mt-12 border-t border-border-subtle pt-10">
-    <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
-      {ui.sections.featuresTitle}
-    </h2>
-    <ul class="mt-5 grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2">
-      {localized.features.map((feat) => (
-        <li class="flex gap-3 text-sm leading-relaxed text-ink-secondary">
-          <svg
+  {hasFeaturesPage ? (
+    <section class="mt-10">
+      <div class="flex flex-col gap-4 rounded-3xl border border-border-subtle bg-surface-google px-6 py-5 sm:px-7 sm:py-6 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex items-start gap-3.5">
+          <span
             aria-hidden="true"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            style={`color: ${theme.accent};`}
-            class="mt-1 shrink-0"
+            style={`background-color: ${theme.badgeBg}; color: ${theme.accent};`}
+            class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl"
           >
-            <path d="M20 6 9 17l-5-5" />
-          </svg>
-          <span>{feat}</span>
-        </li>
-      ))}
-    </ul>
-  </section>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-sm font-semibold text-ink-primary sm:text-[15px]">
+              {copy.trustHeadline}
+            </h2>
+            <p class="mt-0.5 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+              {copy.trustBody}
+            </p>
+          </div>
+        </div>
 
-  <!-- 4. Privacy at a Glance + Technical Details (Equal-Height 2 Columns) -->
-  <section class="mt-12 grid grid-cols-1 gap-6 border-t border-border-subtle pt-10 lg:grid-cols-2">
-    <!-- Left Card: Privacy at a Glance -->
-    <div class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-7">
-      <div>
-        <h2 class="text-lg font-semibold tracking-[-0.015em] text-ink-primary">
-          {copy.privacyHeading}
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium sm:text-sm lg:shrink-0">
+          <a
+            href={getLocalePath(locale, `/apps/${app.slug}/privacy/`)}
+            style={`color: ${theme.accent};`}
+            class="inline-flex items-center gap-1 font-semibold transition-opacity hover:opacity-80"
+          >
+            <span>{copy.fullPrivacyLink}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <span aria-hidden="true" class="text-border-subtle">·</span>
+          <a
+            href={getLocalePath(locale, `/apps/${app.slug}/support/`)}
+            class="text-accent-link hover:underline"
+          >
+            {copy.supportFaqLink} →
+          </a>
+          <span aria-hidden="true" class="text-border-subtle">·</span>
+          <a
+            href={getLocalePath(locale, `/apps/${app.slug}/changelog/`)}
+            class="text-ink-secondary transition-colors hover:text-ink-primary"
+          >
+            {ui.appTabs.changelog} (v{app.version}) →
+          </a>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <>
+      <!-- 3. Key Features (Open, Clean, Scannable 2-Column Checklist) -->
+      <section class="mt-12 border-t border-border-subtle pt-10">
+        <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
+          {ui.sections.featuresTitle}
         </h2>
-        <ul class="mt-4 space-y-2.5 rounded-2xl border border-border-subtle bg-white p-5 text-sm leading-relaxed text-ink-secondary">
-          {localized.privacyHighlights.map((item) => (
-            <li class="flex gap-2.5">
-              <span
+        <ul class="mt-5 grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2">
+          {localized.features.map((feat) => (
+            <li class="flex gap-3 text-sm leading-relaxed text-ink-secondary">
+              <svg
                 aria-hidden="true"
-                style={`background-color: ${theme.accent};`}
-                class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full opacity-80"
-              ></span>
-              <span>{item}</span>
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                style={`color: ${theme.accent};`}
+                class="mt-1 shrink-0"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span>{feat}</span>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
 
-      <div class="mt-5 pt-1">
-        <a
-          href={getLocalePath(locale, `/apps/${app.slug}/privacy/`)}
-          style={`color: ${theme.accent};`}
-          class="inline-flex items-center gap-1 text-sm font-semibold transition-opacity hover:opacity-80"
-        >
-          <span>{copy.fullPrivacyLink}</span>
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Right Card: Technical Details -->
-    <div class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-7">
-      <div>
-        <h2 class="text-lg font-semibold tracking-[-0.015em] text-ink-primary">
-          {copy.techHeading}
-        </h2>
-        <dl class="mt-4 divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-white px-5 text-sm">
-          <div class="py-2.5">
-            <dt class="text-xs font-medium text-ink-secondary">{copy.platformLabel}</dt>
-            <dd class="mt-0.5 font-medium text-ink-primary">{localized.requirements[0]}</dd>
+      <!-- 4. Privacy at a Glance + Technical Details (Equal-Height 2 Columns) -->
+      <section class="mt-12 grid grid-cols-1 gap-6 border-t border-border-subtle pt-10 lg:grid-cols-2">
+        <!-- Left Card: Privacy at a Glance -->
+        <div class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-7">
+          <div>
+            <h2 class="text-lg font-semibold tracking-[-0.015em] text-ink-primary">
+              {copy.privacyHeading}
+            </h2>
+            <ul class="mt-4 space-y-2.5 rounded-2xl border border-border-subtle bg-white p-5 text-sm leading-relaxed text-ink-secondary">
+              {localized.privacyHighlights.map((item) => (
+                <li class="flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    style={`background-color: ${theme.accent};`}
+                    class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full opacity-80"
+                  ></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div class="py-2.5">
-            <dt class="text-xs font-medium text-ink-secondary">{copy.versionLabel}</dt>
-            <dd class="mt-0.5 font-medium text-ink-primary">v{app.version} · {app.releaseDate}</dd>
-          </div>
-          <div class="py-2.5">
-            <dt class="text-xs font-medium text-ink-secondary">{copy.networkLabel}</dt>
-            <dd class="mt-0.5 font-medium text-ink-primary">{networkDetail}</dd>
-          </div>
-          <div class="py-2.5">
-            <dt class="text-xs font-medium text-ink-secondary">{copy.sourceLabel}</dt>
-            <dd class="mt-0.5 font-medium text-ink-primary">{sourceDetail}</dd>
-          </div>
-          {localized.requirements.length > 1 && (
-            <div class="py-2.5">
-              <dt class="text-xs font-medium text-ink-secondary">{copy.requirementsLabel}</dt>
-              <dd class="mt-0.5 text-xs leading-relaxed text-ink-secondary">
-                {localized.requirements.slice(1).join(' · ')}
-              </dd>
-            </div>
-          )}
-        </dl>
-      </div>
 
-      <div class="mt-5 flex flex-wrap items-center gap-3 pt-1 text-sm">
-        <a
-          href={getLocalePath(locale, `/apps/${app.slug}/changelog/`)}
-          class="font-medium text-accent-link hover:underline"
-        >
-          {ui.appTabs.changelog} (v{app.version}) →
-        </a>
-        <span aria-hidden="true" class="text-border-subtle">·</span>
-        <a
-          href={app.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-ink-secondary transition-colors hover:text-ink-primary"
-        >
-          {copy.githubRepoLink} ↗
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Zero-JS FAQ Accordion -->
-  <section class="mt-12 border-t border-border-subtle pt-10">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
-        {ui.sections.faqTitle}
-      </h2>
-      <a
-        href={getLocalePath(locale, `/apps/${app.slug}/support/`)}
-        class="text-sm font-medium text-accent-link hover:underline"
-      >
-        {copy.fullSupportGuide} →
-      </a>
-    </div>
-
-    <div class="mt-5 max-w-3xl divide-y divide-border-subtle rounded-3xl border border-border-subtle bg-white">
-      {localized.faqs.map((faq) => (
-        <details class="group p-5 sm:px-6">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink-primary sm:text-[15px] [&::-webkit-details-marker]:hidden">
-            <span>{faq.question}</span>
-            <span
-              aria-hidden="true"
-              class="shrink-0 text-ink-secondary transition-transform duration-200 group-open:rotate-45"
+          <div class="mt-5 pt-1">
+            <a
+              href={getLocalePath(locale, `/apps/${app.slug}/privacy/`)}
+              style={`color: ${theme.accent};`}
+              class="inline-flex items-center gap-1 text-sm font-semibold transition-opacity hover:opacity-80"
             >
-              +
-            </span>
-          </summary>
-          <p class="mt-3 max-w-[64ch] text-sm leading-relaxed text-ink-secondary">
-            {faq.answer}
-          </p>
-        </details>
-      ))}
-    </div>
-  </section>
+              <span>{copy.fullPrivacyLink}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Card: Technical Details -->
+        <div class="flex flex-col justify-between rounded-3xl border border-border-subtle bg-surface-google p-6 sm:p-7">
+          <div>
+            <h2 class="text-lg font-semibold tracking-[-0.015em] text-ink-primary">
+              {copy.techHeading}
+            </h2>
+            <dl class="mt-4 divide-y divide-border-subtle rounded-2xl border border-border-subtle bg-white px-5 text-sm">
+              <div class="py-2.5">
+                <dt class="text-xs font-medium text-ink-secondary">{copy.platformLabel}</dt>
+                <dd class="mt-0.5 font-medium text-ink-primary">{localized.requirements[0]}</dd>
+              </div>
+              <div class="py-2.5">
+                <dt class="text-xs font-medium text-ink-secondary">{copy.versionLabel}</dt>
+                <dd class="mt-0.5 font-medium text-ink-primary">v{app.version} · {app.releaseDate}</dd>
+              </div>
+              <div class="py-2.5">
+                <dt class="text-xs font-medium text-ink-secondary">{copy.networkLabel}</dt>
+                <dd class="mt-0.5 font-medium text-ink-primary">{networkDetail}</dd>
+              </div>
+              <div class="py-2.5">
+                <dt class="text-xs font-medium text-ink-secondary">{copy.sourceLabel}</dt>
+                <dd class="mt-0.5 font-medium text-ink-primary">{sourceDetail}</dd>
+              </div>
+              {localized.requirements.length > 1 && (
+                <div class="py-2.5">
+                  <dt class="text-xs font-medium text-ink-secondary">{copy.requirementsLabel}</dt>
+                  <dd class="mt-0.5 text-xs leading-relaxed text-ink-secondary">
+                    {localized.requirements.slice(1).join(' · ')}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center gap-3 pt-1 text-sm">
+            <a
+              href={getLocalePath(locale, `/apps/${app.slug}/changelog/`)}
+              class="font-medium text-accent-link hover:underline"
+            >
+              {ui.appTabs.changelog} (v{app.version}) →
+            </a>
+            <span aria-hidden="true" class="text-border-subtle">·</span>
+            <a
+              href={app.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-ink-secondary transition-colors hover:text-ink-primary"
+            >
+              {copy.githubRepoLink} ↗
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Zero-JS FAQ Accordion -->
+      <section class="mt-12 border-t border-border-subtle pt-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-xl font-semibold tracking-[-0.02em] text-ink-primary sm:text-2xl">
+            {ui.sections.faqTitle}
+          </h2>
+          <a
+            href={getLocalePath(locale, `/apps/${app.slug}/support/`)}
+            class="text-sm font-medium text-accent-link hover:underline"
+          >
+            {copy.fullSupportGuide} →
+          </a>
+        </div>
+
+        <div class="mt-5 max-w-3xl divide-y divide-border-subtle rounded-3xl border border-border-subtle bg-white">
+          {localized.faqs.map((faq) => (
+            <details class="group p-5 sm:px-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink-primary sm:text-[15px] [&::-webkit-details-marker]:hidden">
+                <span>{faq.question}</span>
+                <span
+                  aria-hidden="true"
+                  class="shrink-0 text-ink-secondary transition-transform duration-200 group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 max-w-[64ch] text-sm leading-relaxed text-ink-secondary">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </>
+  )}
 
   <!-- 6. Cross-Discovery Strip: Other Windows Applications -->
   {otherApps.length > 0 && (
