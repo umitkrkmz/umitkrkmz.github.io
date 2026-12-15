@@ -117,6 +117,7 @@ const projectLocaleSchema = z.object({
   summary: z.string(),
   highlights: z.array(z.string()).min(1),
   badge: z.string().optional(),
+  archiveNote: z.string().optional(),
   previewImage: z.string().optional(),
   previewAlt: z.string().optional(),
 });
@@ -130,6 +131,8 @@ const projects = defineCollection({
     repoUrl: z.string().url(),
     license: z.string(),
     version: z.string().optional(),
+    archived: z.boolean().optional(),
+    archivedDate: z.string().optional(),
     tags: z.array(z.string()).min(1),
     paper: z
       .object({

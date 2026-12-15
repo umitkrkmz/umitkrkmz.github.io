@@ -5,11 +5,14 @@
   "repoUrl": "https://github.com/umitkrkmz/sqlSchema",
   "license": "MIT",
   "version": "0.15.3",
+  "archived": true,
+  "archivedDate": "2026-12-15",
   "tags": ["JavaScript", "HTML/CSS", "Zero-Dependency", "Database", "ER Diagram", "SQL"],
   "tr": {
     "title": "sqlSchema",
     "subtitle": "Sıfır bağımlılıklı, yerelde tarayıcıda çalışan yıldız haritası şema görselleştiricisi",
     "badge": "v0.15.3 · Sıfır Bağımlılık",
+    "archiveNote": "Salt okunur arşiv · Aktif bakım sona erdi, indirip tarayıcıda yerelde kullanabilirsiniz.",
     "summary": "Saf HTML, CSS ve JavaScript ile yazılmış; hiçbir derleme veya sunucu gerektirmeden doğrudan indirip tarayıcıda çalıştırabileceğiniz veritabanı şema görselleştiricisi. 2 900 tablolu şemaları bile bir saniyenin altında Galaksi, Takımyıldız ve Yakın Plan katmanlarında çizer.",
     "highlights": [
       "8 veritabanı desteği: Oracle, SQL Server, MySQL, MariaDB, PostgreSQL, SQLite, Cassandra ve MongoDB",
@@ -24,6 +27,7 @@
     "title": "sqlSchema",
     "subtitle": "Zero-dependency, local in-browser database schema viewer drawn as a star map",
     "badge": "v0.15.3 · Zero-Dependency",
+    "archiveNote": "Read-only archive · Active maintenance has ended; download and run locally in your browser anytime.",
     "summary": "An open-source database schema explorer built purely in vanilla HTML, CSS, and JavaScript—download and open index.html locally with no build step or server upload. Parses and lays out 2,900-table schemas in under a second across Galaxy, Constellation, and Close-up zoom levels.",
     "highlights": [
       "Supports 8 database engines: Oracle, SQL Server, MySQL, MariaDB, PostgreSQL, SQLite, Cassandra, and MongoDB",
