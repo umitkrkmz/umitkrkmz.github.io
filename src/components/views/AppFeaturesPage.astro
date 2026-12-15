@@ -19,6 +19,8 @@ const groups = localized.featureGroups ?? [];
 const freeTier = localized.pricingTiers[0];
 const proTier = localized.pricingTiers[1];
 const isOpenSource = app.sourceModel === 'open-source';
+const isArchived = Boolean(app.archived);
+const downloadHref = app.releasesUrl ?? app.githubUrl;
 
 const totalItems = groups.reduce((sum, g) => sum + g.items.length, 0);
 const freeCount = groups.reduce(
@@ -40,7 +42,7 @@ const copy =
         proCol: 'Pro',
         proSubtitle: proTier ? `${proTier.price} · tek seferlik` : 'Tek seferlik',
         allIncludedBadge: 'Tüm özellikler dâhil',
-        openSourceBadge: 'Açık Kaynak · GPL-3.0',
+        openSourceBadge: isArchived ? 'Arşivlendi · GPL-3.0' : 'Açık Kaynak · GPL-3.0',
         includedLabel: 'Dâhil',
         notIncludedLabel: 'Dâhil değil',
         categoriesNavLabel: 'Özellik kategorileri',
@@ -57,12 +59,17 @@ const copy =
             : `${count} özellik`,
         techToggle: 'Teknik ayrıntı',
         freeOnGithub: 'GitHub’da ücretsiz',
-        ctaTitle: `${app.name} v${app.version} hazır`,
+        githubArchiveBtn: 'GitHub arşivi',
+        ctaTitle: isArchived
+          ? `${app.name} v${app.version} · GitHub Arşivi`
+          : `${app.name} v${app.version} hazır`,
         ctaBody: hasProComparison
           ? 'Günlük PDF işlerinin tamamı ücretsiz ve çevrimdışıdır. Pro eklentisini yalnızca ihtiyacınız olduğunda uygulama içinden tek seferlik açabilirsiniz.'
-          : isOpenSource
-            ? 'Microsoft Store ve GitHub sürümleri %100 aynı özelliklere sahiptir. Store tek tıkla kurulum ve otomatik güncellemeler sunar; GitHub sürümü ücretsiz ve açık kaynaktır.'
-            : 'Tek seferlik satın almayla tüm özellikler kalıcı olarak sizindir; abonelik veya özellik kilidi yoktur.',
+          : isArchived
+            ? 'Aktif geliştirme ve Microsoft Store dağıtımı sona erdi; ancak Windows kurulum dosyası (MediaGrabSetup.exe) ve Docker imajı GitHub’da ücretsizdir ve uygulama içi yt-dlp güncellemeleriyle kullanılabilir.'
+            : isOpenSource
+              ? 'Microsoft Store ve GitHub sürümleri %100 aynı özelliklere sahiptir. Store tek tıkla kurulum ve otomatik güncellemeler sunar; GitHub sürümü ücretsiz ve açık kaynaktır.'
+              : 'Tek seferlik satın almayla tüm özellikler kalıcı olarak sizindir; abonelik veya özellik kilidi yoktur.',
         supportLink: 'Destek ve SSS',
         changelogLink: 'Sürüm Notları',
         privacyLink: 'Gizlilik Politikası',
@@ -74,7 +81,7 @@ const copy =
         proCol: 'Pro',
         proSubtitle: proTier ? `${proTier.price} · one-time` : 'One-time',
         allIncludedBadge: 'All features included',
-        openSourceBadge: 'Open Source · GPL-3.0',
+        openSourceBadge: isArchived ? 'Archived · GPL-3.0' : 'Open Source · GPL-3.0',
         includedLabel: 'Included',
         notIncludedLabel: 'Not included',
         categoriesNavLabel: 'Feature categories',
@@ -93,12 +100,17 @@ const copy =
               : `${count} features`,
         techToggle: 'Technical details',
         freeOnGithub: 'Free on GitHub',
-        ctaTitle: `${app.name} v${app.version} is ready`,
+        githubArchiveBtn: 'GitHub archive',
+        ctaTitle: isArchived
+          ? `${app.name} v${app.version} · GitHub Archive`
+          : `${app.name} v${app.version} is ready`,
         ctaBody: hasProComparison
           ? 'All everyday PDF tools are free and strictly offline. Upgrade to Pro inside the app whenever you need business workflows—one-time purchase, no subscription.'
-          : isOpenSource
-            ? 'The Microsoft Store and GitHub editions share the exact same features. Store offers one-click install and automatic updates; GitHub is free and open source.'
-            : 'One-time purchase unlocks every feature permanently—no subscriptions and no locked core tools.',
+          : isArchived
+            ? 'Active development and Microsoft Store distribution have ended, while the Windows installer (MediaGrabSetup.exe) and Docker image remain free on GitHub and continue working with in-app yt-dlp updates.'
+            : isOpenSource
+              ? 'The Microsoft Store and GitHub editions share the exact same features. Store offers one-click install and automatic updates; GitHub is free and open source.'
+              : 'One-time purchase unlocks every feature permanently—no subscriptions and no locked core tools.',
         supportLink: 'Support & FAQ',
         changelogLink: 'Changelog',
         privacyLink: 'Privacy Policy',
@@ -403,13 +415,25 @@ const copy =
       </div>
 
       <div class="flex shrink-0 flex-wrap items-center gap-3">
-        <StoreBadge
-          href={app.storeUrl}
-          locale={locale}
-          slug={app.slug}
-          accentColor={theme.accent}
-          showMascot={false}
-        />
+        {app.storeUrl ? (
+          <StoreBadge
+            href={app.storeUrl}
+            locale={locale}
+            slug={app.slug}
+            accentColor={theme.accent}
+            showMascot={false}
+          />
+        ) : (
+          <StoreBadge
+            variant="github"
+            version={app.version}
+            href={downloadHref}
+            locale={locale}
+            slug={app.slug}
+            accentColor={theme.accent}
+            showMascot={false}
+          />
+        )}
         {isOpenSource && (
           <a
             href={app.githubUrl}
@@ -417,7 +441,7 @@ const copy =
             rel="noopener noreferrer"
             class="inline-flex h-[48px] items-center justify-center gap-1.5 rounded-[14px] border border-border-subtle bg-white px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-apple"
           >
-            <span>{copy.freeOnGithub}</span>
+            <span>{isArchived ? copy.githubArchiveBtn : copy.freeOnGithub}</span>
             <span aria-hidden="true" class="text-xs text-ink-secondary">↗</span>
           </a>
         )}

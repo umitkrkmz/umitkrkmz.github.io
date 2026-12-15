@@ -20,6 +20,7 @@ const localized = app[locale];
 const { theme } = app;
 const hasFeaturesPage = Boolean(localized.featureGroups?.length);
 const isOpenSource = app.sourceModel === 'open-source';
+const isArchived = Boolean(app.archived);
 const { Content, headings } = await render(doc);
 
 const changelogGroups =
@@ -71,6 +72,8 @@ const copy =
         privacyTabLink: 'Gizlilik',
         supportGuideLink: 'GitHub Destek Sayfası',
         githubRepoLink: isOpenSource ? 'GitHub deposu' : 'GitHub belgeleri',
+        releasesLink: `GitHub Releases (v${app.version})`,
+        archivedBadge: 'Arşivlendi',
         reportIssue: 'Sorun Bildir',
         emailLink: 'E-posta Gönder',
         latestBadge: 'Güncel sürüm',
@@ -96,6 +99,8 @@ const copy =
         privacyTabLink: 'Privacy',
         supportGuideLink: 'GitHub Support Page',
         githubRepoLink: isOpenSource ? 'GitHub repository' : 'GitHub docs',
+        releasesLink: `GitHub Releases (v${app.version})`,
+        archivedBadge: 'Archived',
         reportIssue: 'Report an Issue',
         emailLink: 'Send Email',
         latestBadge: 'Latest',
@@ -149,8 +154,25 @@ const emailHref = `mailto:${SITE_OWNER.email}?subject=${encodeURIComponent(app.n
             </>
           )}
           <span>{app.name} v{app.version}</span>
+          {isArchived && (
+            <>
+              <span aria-hidden="true" class="opacity-45">·</span>
+              <span class="rounded-full border border-amber-300/80 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-900">
+                {copy.archivedBadge}
+              </span>
+            </>
+          )}
         </p>
       </header>
+
+      {isArchived && activeTab === 'changelog' && localized.archiveNotice && (
+        <div
+          role="note"
+          class="mt-5 rounded-2xl border border-amber-300/75 bg-amber-50/80 px-4 py-3 text-xs leading-relaxed text-amber-950 sm:text-[13px]"
+        >
+          {localized.archiveNotice}
+        </div>
+      )}
 
       <!-- Mobile Collapsible TOC (Zero-JS Native HTML <details>, Right Above Article) -->
       {tocItems.length >= 2 && (
@@ -420,6 +442,19 @@ const emailHref = `mailto:${SITE_OWNER.email}?subject=${encodeURIComponent(app.n
               </a>
             </li>
           )}
+          {app.releasesUrl && (
+            <li>
+              <a
+                href={app.releasesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-accent-link hover:underline"
+              >
+                <span>{copy.releasesLink}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
           {app.supportUrl && (
             <li>
               <a
@@ -433,17 +468,19 @@ const emailHref = `mailto:${SITE_OWNER.email}?subject=${encodeURIComponent(app.n
               </a>
             </li>
           )}
-          <li>
-            <a
-              href={app.issuesUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-ink-secondary transition-colors hover:text-ink-primary"
-            >
-              <span>{copy.reportIssue}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </li>
+          {app.issuesUrl && !isArchived && (
+            <li>
+              <a
+                href={app.issuesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-ink-secondary transition-colors hover:text-ink-primary"
+              >
+                <span>{copy.reportIssue}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          )}
           <li>
             <a
               href={emailHref}

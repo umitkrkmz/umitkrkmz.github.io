@@ -34,6 +34,9 @@ const copy =
     ? {
         inspectDetails: 'Ayrıntıları incele',
         storeShort: 'Store',
+        githubShort: 'GitHub',
+        archivedShort: 'Arşiv',
+        archivedBadge: 'Arşivlendi',
         queueLabel: 'Diğer uygulamaları öne çıkar',
         bringToSpotlight: 'Öne çıkar',
         pauseApps: 'Uygulama geçişini duraklat',
@@ -44,6 +47,9 @@ const copy =
     : {
         inspectDetails: 'Explore details',
         storeShort: 'Store',
+        githubShort: 'GitHub',
+        archivedShort: 'Archived',
+        archivedBadge: 'Archived',
         queueLabel: 'Bring another app into focus',
         bringToSpotlight: 'Preview app',
         pauseApps: 'Pause app rotation',
@@ -172,11 +178,22 @@ const copy =
                       >
                         v{app.version}
                       </span>
+                      {app.archived && (
+                        <span class="rounded-md border border-amber-300/80 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                          {copy.archivedBadge}
+                        </span>
+                      )}
                     </div>
 
                     <p class="mt-2.5 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
                       {loc.tagline}
                     </p>
+
+                    {app.archived && loc.archiveNoticeShort && (
+                      <p class="mt-3 rounded-xl border border-amber-300/75 bg-amber-50/90 px-3 py-2 text-xs leading-snug text-amber-950">
+                        {loc.archiveNoticeShort}
+                      </p>
+                    )}
                   </div>
 
                   <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -189,15 +206,27 @@ const copy =
                       <span aria-hidden="true" class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
                     </a>
 
-                    <a
-                      href={app.storeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-0.5 text-xs font-medium text-ink-secondary transition-colors hover:text-ink-primary"
-                    >
-                      <span>{copy.storeShort}</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
+                    {app.storeUrl ? (
+                      <a
+                        href={app.storeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-0.5 text-xs font-medium text-ink-secondary transition-colors hover:text-ink-primary"
+                      >
+                        <span>{copy.storeShort}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <a
+                        href={app.releasesUrl ?? app.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-0.5 text-xs font-medium text-ink-secondary transition-colors hover:text-ink-primary"
+                      >
+                        <span>{copy.githubShort}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -279,9 +308,16 @@ const copy =
                   class="h-[42px] w-[42px] shrink-0 [filter:drop-shadow(0_4px_8px_rgba(0,0,0,0.12))]"
                 />
                 <div class="min-w-0">
-                  <p class="text-[15px] font-semibold tracking-[-0.015em] text-ink-primary">
-                    {app.name}
-                  </p>
+                  <div class="flex items-center gap-1.5">
+                    <p class="text-[15px] font-semibold tracking-[-0.015em] text-ink-primary">
+                      {app.name}
+                    </p>
+                    {app.archived && (
+                      <span class="rounded border border-amber-300/80 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-amber-900">
+                        {copy.archivedShort}
+                      </span>
+                    )}
+                  </div>
                   <p class="mt-0.5 line-clamp-2 text-xs leading-snug text-ink-secondary">
                     {loc.tagline}
                   </p>

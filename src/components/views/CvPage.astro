@@ -35,10 +35,11 @@ const copy =
         printCta: 'Yazdır / PDF Kaydet',
         roleLine: 'Bilgisayar Mühendisi · Ankara, Türkiye',
         summary:
-          'Microsoft Store’da dört Windows uygulaması yayımladım. Yazılım mimarisi, yerel yapay zekâ ve doğrulanabilir mühendislik araçları üzerine açık kaynak projeler geliştiriyorum.',
+          'Üçü Microsoft Store’da aktif, biri GitHub’da açık kaynak arşivlenen dört Windows masaüstü uygulaması geliştirdim. Yazılım mimarisi, yerel yapay zekâ ve doğrulanabilir mühendislik araçları üzerine açık kaynak projeler üretiyorum.',
         appsHeading: 'Windows Uygulamaları',
-        appsSub: 'Microsoft Store · Windows 10 & 11',
+        appsSub: 'Windows 10 & 11 · Microsoft Store & GitHub',
         appDetailLabel: 'Detay',
+        archivedShort: 'Arşiv',
         appBlurbs: {
           foliopeek: 'PDF’lerde okuma, not alma, imzalama ve görsel birleştirme.',
           tablepeek: 'Ekrandaki tabloları okuyup gerçek değerlerle Excel’e aktarma.',
@@ -76,10 +77,11 @@ const copy =
         printCta: 'Print / Save PDF',
         roleLine: 'Computer Engineer · Ankara, Turkey',
         summary:
-          'I published four Windows desktop applications on the Microsoft Store and build open-source projects across software architecture, local AI, and verifiable engineering tooling.',
+          'I built four Windows desktop applications (three active on the Microsoft Store and one archived open-source on GitHub) and develop open-source projects across software architecture, local AI, and verifiable engineering tooling.',
         appsHeading: 'Windows Applications',
-        appsSub: 'Microsoft Store · Windows 10 & 11',
+        appsSub: 'Windows 10 & 11 · Microsoft Store & GitHub',
         appDetailLabel: 'Details',
+        archivedShort: 'Archived',
         appBlurbs: {
           foliopeek: 'Offline PDF reading, annotations, signing, and visual merging.',
           tablepeek: 'Capture tables off your screen and send real values to Excel.',
@@ -304,6 +306,11 @@ const copy =
                         >
                           v{app.version}
                         </span>
+                        {app.archived && (
+                          <span class="rounded border border-amber-300/80 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900">
+                            {copy.archivedShort}
+                          </span>
+                        )}
                       </div>
 
                       <div class="flex items-center gap-2 text-[11px] font-medium">
@@ -313,14 +320,25 @@ const copy =
                         >
                           {copy.appDetailLabel} →
                         </a>
-                        <a
-                          href={app.storeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          class="text-ink-secondary transition-colors hover:text-ink-primary"
-                        >
-                          Store ↗
-                        </a>
+                        {app.storeUrl ? (
+                          <a
+                            href={app.storeUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-ink-secondary transition-colors hover:text-ink-primary"
+                          >
+                            Store ↗
+                          </a>
+                        ) : (
+                          <a
+                            href={app.releasesUrl ?? app.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-ink-secondary transition-colors hover:text-ink-primary"
+                          >
+                            GitHub ↗
+                          </a>
+                        )}
                       </div>
                     </div>
 

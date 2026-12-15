@@ -61,7 +61,7 @@ export const SITE_DATA: Record<Locale, SiteLocaleData> = {
     aboutIntro:
       'Kullanıcı verisini cihazda tutan, sade ve güvenilir masaüstü yazılımları ile ölçülebilir mühendislik araçları tasarlıyorum.',
     aboutDetails: [
-      'Microsoft Store üzerinde yayımlanan Windows uygulamaları geliştiriyorum: açık kaynaklı MediaGrab ve QRPeek’in yanında, kapalı kaynaklı ve tamamen çevrimdışı çalışan TablePeek ile FolioPeek üzerinde çalışıyorum.',
+      'Windows için dört masaüstü uygulaması geliştirdim: Microsoft Store’da aktif olarak sunduğum FolioPeek, TablePeek ve açık kaynaklı QRPeek’in yanında, GitHub’da açık kaynak arşivlediğim MediaGrab yer alıyor.',
       'Backend ve kurumsal yazılım tarafında .NET / ASP.NET Core, Clean Architecture ve CQRS mimarileriyle; araştırma tarafında ise Python, sayısal hesaplama ve yapay zekâ ajanlarının güvenilirliği üzerine üretiyorum.',
     ],
     education: {
@@ -114,7 +114,7 @@ export const SITE_DATA: Record<Locale, SiteLocaleData> = {
     aboutIntro:
       'I design straightforward, dependable desktop software that keeps user data on the device, alongside verifiable engineering tools.',
     aboutDetails: [
-      'I publish Windows desktop applications on the Microsoft Store—from open-source tools like MediaGrab and QRPeek to closed-source, strictly offline utilities like TablePeek and FolioPeek.',
+      'I built four Windows desktop applications: FolioPeek, TablePeek, and open-source QRPeek actively published on the Microsoft Store, alongside MediaGrab preserved as an open-source archive on GitHub.',
       'On the backend and engineering side, I work with .NET / ASP.NET Core, Clean Architecture, and CQRS; on the research side, I focus on Python, scientific computing, and deterministic guardrails for AI coding agents.',
     ],
     education: {

@@ -13,12 +13,35 @@ interface Props {
   slug: string;
   accentColor: string;
   showMascot?: boolean;
+  variant?: 'store' | 'github';
+  version?: string;
 }
 
-const { href, locale, slug, accentColor, showMascot = false } = Astro.props;
+const {
+  href,
+  locale,
+  slug,
+  accentColor,
+  showMascot = false,
+  variant = 'store',
+  version,
+} = Astro.props;
 
-const copy =
-  locale === 'tr'
+const isGithub = variant === 'github';
+
+const copy = isGithub
+  ? locale === 'tr'
+    ? {
+        eyebrow: version ? `GitHub Releases · v${version}` : 'GitHub Releases',
+        label: 'Ücretsiz İndir',
+        aria: version ? `GitHub Releases üzerinden v${version} sürümünü ücretsiz indirin` : 'GitHub Releases üzerinden ücretsiz indirin',
+      }
+    : {
+        eyebrow: version ? `GitHub Releases · v${version}` : 'GitHub Releases',
+        label: 'Download Free',
+        aria: version ? `Download v${version} free from GitHub Releases` : 'Download free from GitHub Releases',
+      }
+  : locale === 'tr'
     ? {
         eyebrow: 'Microsoft Store’dan',
         label: 'İndirin',
@@ -45,40 +68,55 @@ const copy =
     <!-- Single-pass diagonal glass shimmer sheen on hover/focus -->
     <span aria-hidden="true" class="store-badge-sheen pointer-events-none absolute inset-0"></span>
 
-    <!-- Official 4-Color Microsoft Store Shopping Bag Icon (Inline SVG, Zero External Requests) -->
-    <svg
-      aria-hidden="true"
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      class="relative z-10 h-[22px] w-[22px] shrink-0"
-    >
-      <!-- Bag handle -->
-      <path
-        d="M8.5 7V5.6A3.5 3.5 0 0 1 12 2.1a3.5 3.5 0 0 1 3.5 3.5V7"
-        stroke="#e5e7eb"
-        stroke-width="1.75"
+    {isGithub ? (
+      <svg
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="#f3f4f6"
+        stroke-width="1.85"
         stroke-linecap="round"
-      />
-      <!-- Bag body -->
-      <rect
-        x="3"
-        y="7"
-        width="18"
-        height="15"
-        rx="2.2"
-        fill="#2b2d31"
-        stroke="#ffffff"
-        stroke-opacity="0.22"
-        stroke-width="1"
-      />
-      <!-- 4-color Microsoft emblem -->
-      <rect x="7.5" y="10.2" width="4" height="4" fill="#f25022" />
-      <rect x="12.5" y="10.2" width="4" height="4" fill="#7fba00" />
-      <rect x="7.5" y="15.2" width="4" height="4" fill="#00a4ef" />
-      <rect x="12.5" y="15.2" width="4" height="4" fill="#ffb900" />
-    </svg>
+        stroke-linejoin="round"
+        class="relative z-10 h-[21px] w-[21px] shrink-0"
+      >
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M5 20h14" />
+      </svg>
+    ) : (
+      <svg
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        class="relative z-10 h-[22px] w-[22px] shrink-0"
+      >
+        <path
+          d="M8.5 7V5.6A3.5 3.5 0 0 1 12 2.1a3.5 3.5 0 0 1 3.5 3.5V7"
+          stroke="#e5e7eb"
+          stroke-width="1.75"
+          stroke-linecap="round"
+        />
+        <rect
+          x="3"
+          y="7"
+          width="18"
+          height="15"
+          rx="2.2"
+          fill="#2b2d31"
+          stroke="#ffffff"
+          stroke-opacity="0.22"
+          stroke-width="1"
+        />
+        <rect x="7.5" y="10.2" width="4" height="4" fill="#f25022" />
+        <rect x="12.5" y="10.2" width="4" height="4" fill="#7fba00" />
+        <rect x="7.5" y="15.2" width="4" height="4" fill="#00a4ef" />
+        <rect x="12.5" y="15.2" width="4" height="4" fill="#ffb900" />
+      </svg>
+    )}
 
     <span class="relative z-10 flex flex-col justify-center leading-none">
       <span class="text-[10px] font-medium tracking-[0.015em] text-white/80">

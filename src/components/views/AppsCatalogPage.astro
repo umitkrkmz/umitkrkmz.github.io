@@ -24,8 +24,13 @@ const copy =
         subtitle:
           'Windows 10 ve 11 için dört masaüstü aracı. Abonelik yok, hesap yok, telemetri yok.',
         openInStore: 'Store’da aç',
+        downloadOnGithub: 'GitHub’dan indir',
         detailsCta: 'Ayrıntılar',
         freeOnGithub: 'GitHub’da ücretsiz',
+        githubArchive: 'GitHub arşivi',
+        archivedBadge: 'Arşivlendi',
+        archivedShort: 'Arşiv',
+        releasesShort: 'Releases',
         offlineLabel: 'Tamamen çevrimdışı',
         docsDrawerTitle: 'Belgeler ve destek',
         docsDrawerHint: 'Gizlilik · Destek · Sürüm Notları',
@@ -40,8 +45,13 @@ const copy =
         subtitle:
           'Four desktop tools for Windows 10 and 11. No subscriptions, no accounts, no telemetry.',
         openInStore: 'Open in Store',
+        downloadOnGithub: 'Download on GitHub',
         detailsCta: 'Details',
         freeOnGithub: 'Free on GitHub',
+        githubArchive: 'GitHub archive',
+        archivedBadge: 'Archived',
+        archivedShort: 'Archived',
+        releasesShort: 'Releases',
         offlineLabel: 'Fully offline',
         docsDrawerTitle: 'Docs & support',
         docsDrawerHint: 'Privacy · Support · Changelog',
@@ -115,6 +125,11 @@ const copy =
                     >
                       v{app.version}
                     </span>
+                    {app.archived && (
+                      <span class="rounded-md border border-amber-300/80 bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                        {copy.archivedBadge}
+                      </span>
+                    )}
                   </div>
                   <p class="mt-1 inline-flex items-center rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-medium text-ink-secondary ring-1 ring-black/[0.06]">
                     {loc.priceBadge}
@@ -161,34 +176,62 @@ const copy =
               </a>
             </div>
 
-            <!-- Clean Bottom Action Bar: Store + Details + Direct Free GitHub Link (when open-source) -->
+            <!-- Clean Bottom Action Bar: Store/GitHub Release + Details + Secondary Link/Status -->
             <div class="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-black/[0.06] pt-3.5">
               <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-sm">
-                <a
-                  href={app.storeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 font-medium text-accent-link transition-opacity hover:opacity-80"
-                >
-                  <svg
-                    aria-hidden="true"
-                    width="15"
-                    height="15"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.9"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="shrink-0"
+                {app.storeUrl ? (
+                  <a
+                    href={app.storeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 font-medium text-accent-link transition-opacity hover:opacity-80"
                   >
-                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-                    <path d="M3 6h18" />
-                    <path d="M16 10a4 4 0 0 1-8 0" />
-                  </svg>
-                  <span>{copy.openInStore}</span>
-                  <span aria-hidden="true" class="text-xs">↗</span>
-                </a>
+                    <svg
+                      aria-hidden="true"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="shrink-0"
+                    >
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                      <path d="M3 6h18" />
+                      <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                    <span>{copy.openInStore}</span>
+                    <span aria-hidden="true" class="text-xs">↗</span>
+                  </a>
+                ) : (
+                  <a
+                    href={app.releasesUrl ?? app.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 font-medium text-accent-link transition-opacity hover:opacity-80"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="15"
+                      height="15"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="shrink-0"
+                    >
+                      <path d="M12 3v12" />
+                      <path d="m7 10 5 5 5-5" />
+                      <path d="M5 20h14" />
+                    </svg>
+                    <span>{copy.downloadOnGithub}</span>
+                    <span aria-hidden="true" class="text-xs">↗</span>
+                  </a>
+                )}
 
                 <span aria-hidden="true" class="h-3.5 w-px bg-black/12"></span>
 
@@ -208,7 +251,7 @@ const copy =
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white/90 px-2.5 py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-black/15 hover:text-ink-primary"
                 >
-                  <span>{copy.freeOnGithub}</span>
+                  <span>{app.archived ? copy.githubArchive : copy.freeOnGithub}</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               ) : (
@@ -291,6 +334,11 @@ const copy =
                   {app.name}
                 </a>
                 <span class="text-xs text-ink-secondary">v{app.version}</span>
+                {app.archived && (
+                  <span class="rounded border border-amber-300/80 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-amber-900">
+                    {copy.archivedShort}
+                  </span>
+                )}
               </div>
 
               <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-ink-secondary sm:gap-x-2.5 sm:text-sm">
@@ -322,15 +370,31 @@ const copy =
                     </a>
                   </>
                 )}
-                <span aria-hidden="true" class="hidden opacity-45 sm:inline">·</span>
-                <a
-                  href={app.storeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-accent-link hover:underline"
-                >
-                  Store ↗
-                </a>
+                {app.storeUrl ? (
+                  <>
+                    <span aria-hidden="true" class="hidden opacity-45 sm:inline">·</span>
+                    <a
+                      href={app.storeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-accent-link hover:underline"
+                    >
+                      Store ↗
+                    </a>
+                  </>
+                ) : app.releasesUrl ? (
+                  <>
+                    <span aria-hidden="true" class="hidden opacity-45 sm:inline">·</span>
+                    <a
+                      href={app.releasesUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-accent-link hover:underline"
+                    >
+                      {copy.releasesShort} ↗
+                    </a>
+                  </>
+                ) : null}
               </div>
             </li>
           ))}

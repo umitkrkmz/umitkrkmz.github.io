@@ -151,6 +151,11 @@ const copy =
                   class="h-[18px] w-[18px] shrink-0 rounded-[4px]"
                 />
                 <span class="truncate">{data.name}</span>
+                {data.archived && (
+                  <span class="shrink-0 rounded bg-black/[0.06] px-1.5 py-0.5 text-[10px] font-medium leading-none text-ink-secondary">
+                    {locale === 'tr' ? 'Arşiv' : 'Archived'}
+                  </span>
+                )}
               </a>
 
               <div class="flex shrink-0 items-center gap-2 text-xs text-ink-secondary">

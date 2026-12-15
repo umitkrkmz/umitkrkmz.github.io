@@ -36,6 +36,8 @@ const fullTitle = pageTitle
 const fullDescription = pageDescription ?? localized.shortDescription;
 
 const backToAppsLabel = locale === 'tr' ? 'Tüm Uygulamalar' : 'All Applications';
+const archivedLabel = locale === 'tr' ? 'Arşivlendi' : 'Archived';
+const releasesLabel = locale === 'tr' ? `Sürüm v${app.version}` : `Release v${app.version}`;
 const isOverview = activeTab === 'overview';
 const AppHeadingTag = isOverview ? 'h1' : 'p';
 ---
@@ -93,6 +95,11 @@ const AppHeadingTag = isOverview ? 'h1' : 'p';
             >
               v{app.version}
             </span>
+            {app.archived && (
+              <span class="rounded-full border border-amber-300/80 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-900">
+                {archivedLabel}
+              </span>
+            )}
           </div>
         </div>
 
@@ -108,15 +115,27 @@ const AppHeadingTag = isOverview ? 'h1' : 'p';
               <span aria-hidden="true">↗</span>
             </a>
           )}
-          <a
-            href={app.storeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 text-accent-link transition-opacity hover:opacity-80"
-          >
-            <span>Microsoft Store</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          {app.storeUrl ? (
+            <a
+              href={app.storeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-accent-link transition-opacity hover:opacity-80"
+            >
+              <span>Microsoft Store</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : app.releasesUrl ? (
+            <a
+              href={app.releasesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-accent-link transition-opacity hover:opacity-80"
+            >
+              <span>{releasesLabel}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
         </div>
       </div>
 

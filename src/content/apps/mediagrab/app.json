@@ -4,10 +4,10 @@
   "order": 4,
   "version": "2.5.5",
   "releaseDate": "2026-12-14",
-  "storeId": "9PPKZMBMHTH9",
-  "storeUrl": "https://apps.microsoft.com/detail/9PPKZMBMHTH9",
+  "archived": true,
+  "archivedDate": "2026-12-15",
+  "releasesUrl": "https://github.com/umitkrkmz/mediagrab/releases/tag/v2.5.5",
   "githubUrl": "https://github.com/umitkrkmz/mediagrab",
-  "issuesUrl": "https://github.com/umitkrkmz/mediagrab/issues/new/choose",
   "supportUrl": "https://github.com/umitkrkmz/mediagrab/blob/master/SUPPORT.md",
   "sourceModel": "open-source",
   "licenseLabel": "GPL-3.0-or-later (Açık Kaynak)",
@@ -30,27 +30,29 @@
     "featuresPageDescription": "MediaGrab’ın 1700+ site indirme, çalma listesi, kanal takibi, yerleşik oynatıcı ve yerel ağdan telefon erişimi özelliklerini inceleyin.",
     "trustHeadline": "Arşiviniz yalnızca kendi cihazınızda kalır.",
     "trustBody": "Geliştirici sunucusu, hesap, reklam veya telemetri yok; uzaktan erişim yalnızca yerel ağınızla sınırlıdır (GPL-3.0).",
-    "priceBadge": "Store ₺100 · GitHub’da ücretsiz",
-    "pricingSummary": "GitHub’daki Windows kurulum dosyası, Docker imajı ve kaynak kod tamamen ücretsizdir (GPL-3.0). Microsoft Store sürümü aynı uygulamadır; tek tıkla kurulum, SmartScreen uyarısız çalıştırma ve otomatik güncellemeler sunar.",
+    "archiveNotice": "Bu açık kaynak sürümün aktif geliştirmesi ve Microsoft Store dağıtımı 15 Aralık 2026’da sona erdi. Depo GitHub’da salt okunur arşiv durumundadır; ancak v2.5.5 Windows kurulum dosyası (MediaGrabSetup.exe) ve Docker imajı hâlâ ücretsiz indirilebilir ve uygulama içi yt-dlp güncellemeleriyle kullanılmaya devam edilebilir.",
+    "archiveNoticeShort": "Arşivlendi · Store dağıtımı sona erdi; GitHub (v2.5.5) veya Docker ile ücretsiz kullanılabilir.",
+    "priceBadge": "GitHub & Docker · Ücretsiz",
+    "pricingSummary": "Aktif geliştirme ve Microsoft Store dağıtımı sona erdi. Windows kurulum dosyası (MediaGrabSetup.exe), Docker imajı ve tam kaynak kodu GitHub’da GPL-3.0-or-later lisansıyla ücretsiz olarak erişilebilir.",
     "pricingTiers": [
       {
-        "label": "Microsoft Store (Otomatik Güncelleme)",
-        "price": "₺100",
-        "note": "Tek seferlik satın alma. Tek tıkla kurulum, SmartScreen uyarısı yok, güncellemeler Store’dan gelir.",
+        "label": "Windows Kurulumu (MediaGrabSetup.exe)",
+        "price": "Ücretsiz · v2.5.5",
+        "note": "Hepsi bir arada kurulum programı. Yönetici izni gerektirmez; uygulama içinden yt-dlp güncellemeleriyle kullanılabilir.",
         "highlights": [
-          "Tek tıkla kurulum ve Windows SmartScreen uyarısız güvenli çalıştırma",
-          "Uygulama ve paketlenen yt-dlp güncellemeleri Store üzerinden otomatik gelir",
-          "Tüm indirme, kanal takibi, oynatıcı ve telefon erişimi özellikleri eksiksiz"
+          "Hepsi bir arada MediaGrabSetup.exe (Python, FFmpeg ve Deno paketli)",
+          "Ayarlar → Sürüm Kontrolleri bölümünden yt-dlp güncellemelerini doğrudan kontrol edebilme",
+          "Sürüm notlarında SHA256 doğrulama kodu ve VirusTotal taraması (SmartScreen’de Ek bilgi → Yine de çalıştır)"
         ]
       },
       {
-        "label": "GitHub & Docker (Açık Kaynak)",
-        "price": "Ücretsiz",
-        "note": "MediaGrabSetup.exe, Docker Compose (amd64/arm64) ve tam kaynak kodu GPL-3.0-or-later lisansıyla açık.",
+        "label": "Docker & Kaynak Kod (Çoklu Platform)",
+        "price": "GPL-3.0",
+        "note": "Linux, macOS, Windows ve Raspberry Pi için Docker Compose desteği ile salt okunur GitHub kaynak arşivi.",
         "highlights": [
-          "Hepsi bir arada MediaGrabSetup.exe (Python, FFmpeg ve Deno dâhil)",
-          "Linux, macOS ve Raspberry Pi için Docker Compose (amd64 / arm64) desteği",
-          "Store sürümüyle %100 aynı özellik seti ve açık kaynak (GPL-3.0-or-later)"
+          "Linux, macOS ve Raspberry Pi için hazır Docker Compose (amd64 / arm64) desteği",
+          "Aynı Wi-Fi ağındaki telefon tarayıcısından QR kodla yerel ağ erişimi",
+          "Salt okunur GitHub arşivinde tam kaynak kodu (GPL-3.0-or-later; yeni issue açılamaz)"
         ]
       }
     ],
@@ -205,8 +207,8 @@
     ],
     "faqs": [
       {
-        "question": "Microsoft Store sürümü ile GitHub sürümü arasındaki fark nedir?",
-        "answer": "İndirme, çalma listesi, kanal takibi ve yerleşik oynatıcı gibi tüm özellikler aynıdır. Store sürümü tek tıkla kurulur, SmartScreen uyarısı göstermez ve güncellemeleri (yt-dlp dâhil) Store üzerinden otomatik alır. GitHub sürümü ücretsizdir ve yt-dlp’yi uygulama içinden güncelleyebilir."
+        "question": "Microsoft Store dağıtımı neden sona erdi, eski sürüm kuruluysa ne yapmalıyım?",
+        "answer": "MediaGrab’ın aktif geliştirmesi ve Microsoft Store dağıtımı 15 Aralık 2026’da sona erdi; depo GitHub’da salt okunur arşiv olarak duruyor. Eski Store sürümü hâlâ kuruluysa kaldırmadan önce Ayarlar → Yedekle bölümünden ayarlarınızı ve kanal takip listenizi dışa aktarın (indirdiğiniz dosyalar seçtiğiniz klasörde kalır). Aynı yedeği GitHub’daki ücretsiz v2.5.5 sürümüne içe aktararak kullanmaya devam edebilirsiniz."
       },
       {
         "question": "Telefondan nasıl kullanabilirim?",
@@ -218,7 +220,7 @@
       },
       {
         "question": "Bir video inmiyor ya da yarıda kalıyor, ne yapmalıyım?",
-        "answer": "Video siteleri zaman zaman değiştiği için indirme motorunun güncel kalması gerekir. Microsoft Store sürümünde önce Kitaplık → Güncellemeleri al ile en son sürümü yükleyin. Sorun sürerse Ayarlar → Geri Bildirim → Tanılama bilgisini kopyala çıktısını ve video bağlantısını e-postayla gönderebilirsiniz."
+        "answer": "Video siteleri zaman zaman değiştiği için indirme motorunun güncel kalması gerekir. GitHub ve Docker sürümlerinde Ayarlar → Sürüm Kontrolleri bölümünden yt-dlp güncellemesini kontrol edip güncelleyebilirsiniz."
       },
       {
         "question": "Yasal kullanım kapsamı nedir?",
@@ -234,27 +236,29 @@
     "featuresPageDescription": "Explore MediaGrab’s 1700+ site downloads, playlists, channel following, built-in player, and local phone access features.",
     "trustHeadline": "Your archive stays strictly on your own device.",
     "trustBody": "No developer server, no accounts, no ads, and no telemetry; optional Remote Access stays on your local network (GPL-3.0).",
-    "priceBadge": "Store $4.99 · Free on GitHub",
-    "pricingSummary": "The Windows installer, Docker image, and full source code on GitHub are free under GPL-3.0-or-later. The Microsoft Store edition is the exact same app with one-click install, no SmartScreen warning, and automatic updates.",
+    "archiveNotice": "Active development and Microsoft Store distribution of this open-source version ended on Dec 15, 2026. The GitHub repository is now a read-only public archive, while the v2.5.5 Windows installer (MediaGrabSetup.exe) and Docker image remain free to download and continue working with in-app yt-dlp updates.",
+    "archiveNoticeShort": "Archived · Store distribution ended; still free on GitHub (v2.5.5) or via Docker.",
+    "priceBadge": "Free on GitHub & Docker",
+    "pricingSummary": "Active development and Microsoft Store distribution have ended. The Windows installer (MediaGrabSetup.exe), Docker image, and full source code remain freely available on GitHub under GPL-3.0-or-later.",
     "pricingTiers": [
       {
-        "label": "Microsoft Store (Auto-Updates)",
-        "price": "$4.99",
-        "note": "One-time purchase. One-click install, no SmartScreen warning, automatic updates through the Store.",
+        "label": "Windows Installer (MediaGrabSetup.exe)",
+        "price": "Free · v2.5.5",
+        "note": "All-in-one standalone installer with no admin privileges required; keep yt-dlp current from inside Settings.",
         "highlights": [
-          "One-click install with no Windows SmartScreen warnings",
-          "Automatic app and bundled yt-dlp updates delivered through the Store",
-          "Every download, channel following, player, and local phone feature included"
+          "All-in-one MediaGrabSetup.exe (bundles Python, FFmpeg, and Deno)",
+          "Update yt-dlp directly from Settings → Version Checks to keep sites working",
+          "SHA256 checksum & VirusTotal scan in release notes (for SmartScreen click More info → Run anyway)"
         ]
       },
       {
-        "label": "GitHub & Docker (Open Source)",
-        "price": "Free",
-        "note": "Windows installer, Docker Compose (amd64/arm64), and full source code under GPL-3.0-or-later.",
+        "label": "Docker & Source Code (Cross-Platform)",
+        "price": "GPL-3.0",
+        "note": "Docker Compose support for Linux, macOS, Windows, and Raspberry Pi alongside the read-only GitHub archive.",
         "highlights": [
-          "All-in-one MediaGrabSetup.exe (bundles Python, FFmpeg, and Deno)",
-          "Docker Compose support (amd64 / arm64) for Linux, macOS, and Raspberry Pi",
-          "100% identical feature set to Store and full source code (GPL-3.0-or-later)"
+          "Ready-to-use Docker Compose support (amd64 / arm64) for Linux, macOS, and Raspberry Pi",
+          "Local phone access via QR code over your home Wi-Fi with no mobile app needed",
+          "Full open-source repository preserved in read-only GitHub archive (GPL-3.0-or-later)"
         ]
       }
     ],
@@ -409,8 +413,8 @@
     ],
     "faqs": [
       {
-        "question": "What is the difference between the Microsoft Store and GitHub versions?",
-        "answer": "All downloading, playlist, channel following, and player features are identical. The Store edition offers one-click installation, no SmartScreen warning, and automatic Store updates (including yt-dlp). The GitHub edition is free and supports in-app yt-dlp updates."
+        "question": "Why did Microsoft Store distribution end, and what if I still have it installed?",
+        "answer": "Active development and Microsoft Store distribution of MediaGrab ended on Dec 15, 2026; the repository is now a read-only public archive on GitHub. If you still have the Store edition installed, export your settings and followed channels from Settings → Backup before uninstalling (your downloaded files stay intact). You can import that backup straight into the free v2.5.5 GitHub release and keep using it."
       },
       {
         "question": "How do I use MediaGrab from my phone?",
@@ -422,7 +426,7 @@
       },
       {
         "question": "A video does not download or stops halfway—what should I do?",
-        "answer": "Media sites change periodically and require an updated download engine. In the Microsoft Store edition, check Library → Get updates first. If the issue persists, copy the output from Settings → Feedback → Copy diagnostic info and email it along with the video link."
+        "answer": "Media sites change periodically and require an updated download engine. In the GitHub and Docker editions, check for and install a yt-dlp update under Settings → Version Checks."
       },
       {
         "question": "What is the intended legal use?",

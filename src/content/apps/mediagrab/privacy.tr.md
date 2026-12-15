@@ -4,13 +4,13 @@ docType: privacy
 lang: tr
 title: MediaGrab — Gizlilik Politikası
 description: MediaGrab kendi cihazınızda çalışır; hesap, reklam, analiz veya telemetri içermez.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-15"
 ---
 
 ## Kısaca
 
 * **Hesap yok, telemetri yok, reklam yok, analiz yok.** MediaGrab’ın geliştiricinin işlettiği bir sunucusu yoktur; uygulama size ait hiçbir veriyi geliştiriciye göndermez.
-* Tüm veriler **sizin cihazınızda** kalır. Bu politika Microsoft Store, GitHub ve Docker sürümleri için geçerlidir.
+* Tüm veriler **sizin cihazınızda** kalır. Bu politika GitHub ve Docker sürümleri ile daha önce Microsoft Store üzerinden dağıtılan sürüm için geçerlidir.
 
 ## Cihazınızda tutulan veriler
 
@@ -22,7 +22,7 @@ Uygulama yalnızca çalışması için gerekenleri kendi veri klasöründe sakla
 * **Uzaktan erişim şifresi (açarsanız):** Şifrenin kendisi değil, yalnızca geri çevrilemez bir özeti (`PBKDF2`) saklanır; oturumlar yalnızca bellekte tutulur.
 * **Çerezler (açarsanız):** Yalnızca ilgili siteye istek yapılırken kullanılır; başka hiçbir yere gönderilmez.
 
-Microsoft Store sürümünde uygulama verileri Windows’un ayırdığı klasördedir ve **uygulamayı kaldırdığınızda silinir** (indirilen medya dosyalarınız seçtiğiniz klasörde kalır). Ayarlarınızı Ayarlar sayfasından yedekleyebilirsiniz.
+Eski Microsoft Store sürümü hâlâ kuruluysa uygulama verileri Windows’un ayırdığı klasördedir ve **uygulamayı kaldırdığınızda silinir** (indirilen medya dosyalarınız seçtiğiniz klasörde kalır). Ayarlarınızı Ayarlar sayfasından dışa aktarıp yedekleyebilirsiniz.
 
 ## Uygulamanın kurduğu ağ bağlantıları
 
@@ -32,4 +32,4 @@ Microsoft Store sürümünde uygulama verileri Windows’un ayırdığı klasör
 
 ## Paylaşım, çocuklar ve iletişim
 
-Geliştirici hiçbir veri toplamaz ve üçüncü taraflarla paylaşmaz; Microsoft Store ödemelerini Microsoft yürütür. MediaGrab çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz. Sorularınız için [destek sayfasındaki](/apps/mediagrab/support/) e-posta adresi ([zeynelumitkorkmaz@gmail.com](mailto:zeynelumitkorkmaz@gmail.com?subject=MediaGrab)) veya [GitHub Issues](https://github.com/umitkrkmz/mediagrab/issues) üzerinden ulaşabilirsiniz; tüm bunları açık kaynak [depoda](https://github.com/umitkrkmz/mediagrab) doğrulayabilirsiniz.
+Geliştirici kişisel veri toplamaz veya paylaşmaz. Uygulama Microsoft Store’da sunulduğu dönemde ödeme ve lisans işlemleri Microsoft’un gizlilik bildirimine tabiydi. MediaGrab çocuklara yönelik değildir ve kimseden bilerek kişisel veri toplamaz. Sorularınız için [destek sayfasındaki](/apps/mediagrab/support/) e-posta adresi ([zeynelumitkorkmaz@gmail.com](mailto:zeynelumitkorkmaz@gmail.com?subject=MediaGrab)) üzerinden ulaşabilir; tüm bunları salt okunur açık kaynak [GitHub arşivinde](https://github.com/umitkrkmz/mediagrab) doğrulayabilirsiniz.

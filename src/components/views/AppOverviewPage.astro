@@ -40,6 +40,8 @@ const shots =
 
 const hasTierComparison = app.slug === 'foliopeek' || app.sourceModel === 'open-source';
 const isOpenSource = app.sourceModel === 'open-source';
+const isArchived = Boolean(app.archived);
+const downloadHref = app.releasesUrl ?? app.githubUrl;
 
 const networkBadge =
   app.networkModel === 'offline' ? ui.badges.offline : ui.badges.localFirst;
@@ -101,8 +103,16 @@ const copy =
         nextImage: 'Sonraki ekran görüntüsü',
         thumbsLabel: 'Ekran görüntüsü önizlemeleri',
         freeOnGithub: 'GitHub’da ücretsiz',
+        githubArchiveBtn: 'GitHub arşivi',
+        downloadReleaseLink: `GitHub Releases (v${app.version})`,
+        archiveBannerTitle: 'Herkese açık arşiv (salt okunur)',
         howItWorksTitle: 'Nasıl Çalışır?',
-        pricingHeading: app.slug === 'foliopeek' ? 'Ücretsiz ve Pro' : 'Microsoft Store ve GitHub',
+        pricingHeading:
+          app.slug === 'foliopeek'
+            ? 'Ücretsiz ve Pro'
+            : isArchived
+              ? 'GitHub ve Docker (Arşiv)'
+              : 'Microsoft Store ve GitHub',
         privacyHeading: 'Gizlilik Özeti',
         fullPrivacyLink: 'Gizlilik politikasının tamamı',
         techHeading: 'Teknik Bilgiler',
@@ -134,8 +144,16 @@ const copy =
         nextImage: 'Next screenshot',
         thumbsLabel: 'Screenshot thumbnails',
         freeOnGithub: 'Free on GitHub',
+        githubArchiveBtn: 'GitHub archive',
+        downloadReleaseLink: `GitHub Releases (v${app.version})`,
+        archiveBannerTitle: 'Public archive (read-only)',
         howItWorksTitle: 'How It Works',
-        pricingHeading: app.slug === 'foliopeek' ? 'Free and Pro' : 'Microsoft Store and GitHub',
+        pricingHeading:
+          app.slug === 'foliopeek'
+            ? 'Free and Pro'
+            : isArchived
+              ? 'GitHub and Docker (Archived)'
+              : 'Microsoft Store and GitHub',
         privacyHeading: 'Privacy at a Glance',
         fullPrivacyLink: 'Read full privacy policy',
         techHeading: 'Technical Details',
@@ -162,7 +180,35 @@ const copy =
 ---
 
 <AppLayout app={app} locale={locale} activeTab="overview">
-  <!-- 1. Split Product Hero (Left Value + StoreBadge/Mascot) & Interactive Gallery (Right) -->
+  {isArchived && localized.archiveNotice && (
+    <div
+      role="note"
+      class="mb-7 flex items-start gap-3 rounded-2xl border border-amber-300/75 bg-amber-50/80 px-4 py-3.5 text-xs leading-relaxed text-amber-950 sm:px-5 sm:text-sm"
+    >
+      <svg
+        aria-hidden="true"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        class="mt-0.5 shrink-0 text-amber-700"
+      >
+        <rect width="20" height="5" x="2" y="3" rx="1" />
+        <path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" />
+        <path d="M10 12h4" />
+      </svg>
+      <p>
+        <strong class="font-semibold">{copy.archiveBannerTitle}:</strong>{' '}
+        {localized.archiveNotice}
+      </p>
+    </div>
+  )}
+
+  <!-- 1. Split Product Hero (Left Value + Download CTA/Mascot) & Interactive Gallery (Right) -->
   <section
     aria-label={ui.sections.screenshotsTitle}
     data-app-gallery
@@ -178,15 +224,27 @@ const copy =
         {localized.shortDescription}
       </p>
 
-      <!-- Primary Store Download CTA (with Signature Pixel Mascot Peek) + Direct Free GitHub Option -->
+      <!-- Primary Download CTA (with Signature Pixel Mascot Peek) + Secondary Link -->
       <div class="mt-8 flex flex-wrap items-center gap-3 pt-3">
-        <StoreBadge
-          href={app.storeUrl}
-          locale={locale}
-          slug={app.slug}
-          accentColor={theme.accent}
-          showMascot={true}
-        />
+        {app.storeUrl ? (
+          <StoreBadge
+            href={app.storeUrl}
+            locale={locale}
+            slug={app.slug}
+            accentColor={theme.accent}
+            showMascot={true}
+          />
+        ) : (
+          <StoreBadge
+            variant="github"
+            version={app.version}
+            href={downloadHref}
+            locale={locale}
+            slug={app.slug}
+            accentColor={theme.accent}
+            showMascot={true}
+          />
+        )}
 
         {isOpenSource && (
           <a
@@ -195,7 +253,7 @@ const copy =
             rel="noopener noreferrer"
             class="inline-flex h-[48px] items-center justify-center gap-1.5 rounded-[14px] border border-border-subtle bg-white px-4 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-apple"
           >
-            <span>{copy.freeOnGithub}</span>
+            <span>{isArchived ? copy.githubArchiveBtn : copy.freeOnGithub}</span>
             <span aria-hidden="true" class="text-xs text-ink-secondary">↗</span>
           </a>
         )}
@@ -490,6 +548,20 @@ const copy =
                   )}
                 </div>
 
+                {isArchived && tIdx === 0 && (
+                  <div class="mt-4">
+                    <a
+                      href={downloadHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-accent-link hover:underline sm:text-sm"
+                    >
+                      <span>{copy.downloadReleaseLink}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                )}
+
                 {isOpenSource && tIdx === 1 && (
                   <div class="mt-4">
                     <a
@@ -498,7 +570,7 @@ const copy =
                       rel="noopener noreferrer"
                       class="inline-flex items-center gap-1 text-xs font-semibold text-accent-link hover:underline sm:text-sm"
                     >
-                      <span>{copy.freeOnGithub}</span>
+                      <span>{isArchived ? copy.githubArchiveBtn : copy.freeOnGithub}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
                   </div>
@@ -819,9 +891,16 @@ const copy =
                     class="h-10 w-10 shrink-0 [filter:drop-shadow(0_5px_10px_rgba(0,0,0,0.14))]"
                   />
                   <div class="min-w-0">
-                    <h3 class="text-base font-semibold tracking-[-0.015em] text-ink-primary">
-                      {other.name}
-                    </h3>
+                    <div class="flex items-center gap-2">
+                      <h3 class="text-base font-semibold tracking-[-0.015em] text-ink-primary">
+                        {other.name}
+                      </h3>
+                      {other.archived && (
+                        <span class="rounded border border-amber-300/80 bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-amber-900">
+                          {locale === 'tr' ? 'Arşiv' : 'Archived'}
+                        </span>
+                      )}
+                    </div>
                     <p class="truncate text-xs text-ink-secondary">
                       {oLoc.priceBadge}
                     </p>

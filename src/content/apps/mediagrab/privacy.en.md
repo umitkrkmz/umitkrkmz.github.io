@@ -4,13 +4,13 @@ docType: privacy
 lang: en
 title: MediaGrab — Privacy Policy
 description: MediaGrab runs locally on your own device with no account, ads, analytics, or telemetry.
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-15"
 ---
 
 ## In short
 
 * **No account, no telemetry, no ads, no analytics.** MediaGrab has no developer-operated server and sends none of your data to the developer.
-* All data stays **on your device**. This policy covers the Microsoft Store, GitHub, and Docker editions.
+* All data stays **on your device**. This policy covers the GitHub and Docker editions and the version previously distributed through Microsoft Store.
 
 ## Data kept on your device
 
@@ -22,7 +22,7 @@ The app stores only what it needs in its local data folder:
 * **Remote Access password (optional):** Stored only as a one-way `PBKDF2` hash; active sessions live in memory only.
 * **Cookies (optional):** Used strictly for requests to the matching site and never sent elsewhere.
 
-In the Microsoft Store version, app settings reside in the Windows app container and **are deleted on uninstall** (your downloaded media files remain in your chosen folder). You can back up settings from the Settings page.
+If you still have the Microsoft Store version installed, app settings reside in the Windows app container and **are deleted on uninstall** (your downloaded media files remain in your chosen folder). You can export a backup from the Settings page.
 
 ## Network connections
 
@@ -32,4 +32,4 @@ In the Microsoft Store version, app settings reside in the Windows app container
 
 ## Sharing, children, and contact
 
-The developer collects and shares no data; Microsoft handles Store payments and licensing. MediaGrab is not directed at children and does not knowingly collect personal information. Questions: use the email address on the [support page](/en/apps/mediagrab/support/) ([zeynelumitkorkmaz@gmail.com](mailto:zeynelumitkorkmaz@gmail.com?subject=MediaGrab)) or [GitHub Issues](https://github.com/umitkrkmz/mediagrab/issues); you can verify all of the above in the open-source [repository](https://github.com/umitkrkmz/mediagrab).
+The developer does not collect or share personal data. While the app was available through Microsoft Store, Microsoft’s privacy statement applied to payment and licensing. MediaGrab is not directed at children and does not knowingly collect personal information. Questions: use the email address on the [support page](/en/apps/mediagrab/support/) ([zeynelumitkorkmaz@gmail.com](mailto:zeynelumitkorkmaz@gmail.com?subject=MediaGrab)); you can verify all of the above in the read-only open-source [GitHub archive](https://github.com/umitkrkmz/mediagrab).
